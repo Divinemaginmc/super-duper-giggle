@@ -305,7 +305,8 @@ class ConversationRuntime(
     internal suspend fun enqueueEnvelope(envelope: CommandEnvelope<out ChatCommand>): SubmitResult {
         if (!sessionJob.isActive) return reject(envelope, "Runtime unavailable")
         if (_hydrationState.value == HydrationState.Failed) {
-            return reject(envelope, "Conversation hydration failed")
+            complete(envelope, CommandOutcome.Rejected("Conversation hydration failed"), persistDurable = false)
+            return SubmitResult.Accepted(envelope.id)
         }
         activePetInteractionJob?.cancel(CancellationException("Pet interaction preempted by chat command"))
         // Acceptance is one linearized decision. Without this short critical section,

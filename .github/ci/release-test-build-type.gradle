@@ -8,9 +8,12 @@ gradle.beforeProject { project ->
             def android = project.extensions.getByName('android')
             // Must be set before AGP's afterEvaluate creates connected Android test tasks.
             android.testBuildType = 'release'
-            def release = android.buildTypes.getByName('release')
-            release.minifyEnabled = false
-            release.shrinkResources = false
+            // Applied after app/build.gradle.kts so CI overrides its release minify settings.
+            project.afterEvaluate {
+                def release = android.buildTypes.getByName('release')
+                release.minifyEnabled = false
+                release.shrinkResources = false
+            }
         }
     }
 }
