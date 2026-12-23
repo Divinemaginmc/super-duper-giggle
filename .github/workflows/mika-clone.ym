@@ -1,0 +1,52 @@
+name: Seed Mika Handoff & Optional Mirror
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_repo:
+        description: "Optional owner/repo to mirror into docs/mika-handoff/upstream (leave blank to skip)"
+        required: false
+        default: ""
+      target_branch:
+        description: "Branch to open PR against"
+        required: false
+        default: "main"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  mika-setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create handoff folder
+        run: |
+          mkdir -p docs/mika-handoff
+          cat <<'EOF' > docs/mika-handoff/README.md
+          # Mika Handoff — Zovex Kaze (`dev.vexia.zovex`)
+
+          - Base repo: `Divinemaginmc/super-duper-giggle`
+          - Merged PR #1 (`1ed2b3e`): `web-ui` and `locale-tui` English pass
+          - Current workflows dir: `.github/workflows/sync-rikka.yml` (`abc11b7`)
+          EOF
+
+      - name: Optional shallow clone into docs/mika-handoff/upstream
+        if: inputs.source_repo != ''
+        env:
+          SOURCE_REPO: ${{ inputs.source_repo }}
+        run: |
+          rm -rf /tmp/mika-src docs/mika-handoff/upstream
+          git clone --depth 1 "https://github.com/${SOURCE_REPO}.git" /tmp/mika-src
+          mkdir -p docs/mika-handoff/upstream
+          cp -R /tmp/mika-src/docs /tmp/mika-src/README.md docs/mika-handoff/upstream/ 2>/dev/null || true
+
+      - name: Open PR with handoff folder
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/mika-handoff
+          base: ${{ inputs.target_branch }}
+          title: "docs: add Mika handoff folder"
+          body: "Adds docs/mika-handoff/README.md and optional upstream snapshot."
