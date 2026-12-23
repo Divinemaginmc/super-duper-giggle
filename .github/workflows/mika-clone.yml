@@ -32,15 +32,26 @@ jobs:
         env:
           UPSTREAM_REPO: ${{ inputs.upstream_repo }}
           UPSTREAM_REF: ${{ inputs.upstream_ref }}
+          MIKA_SYNC_TOKEN: ${{ secrets.MIKA_SYNC_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
         run: |
           set -euo pipefail
           if [[ "$UPSTREAM_REPO" == http* ]]; then
             REPO_URL="$UPSTREAM_REPO"
+          elif [[ -n "$MIKA_SYNC_TOKEN" ]]; then
+            REPO_URL="https://x-access-token:${MIKA_SYNC_TOKEN}@github.com/${UPSTREAM_REPO}.git"
           else
             REPO_URL="https://github.com/${UPSTREAM_REPO}.git"
           fi
           rm -rf /tmp/mika-src
-          git clone --depth 1 --branch "$UPSTREAM_REF" "$REPO_URL" /tmp/mika-src
+          if git clone --depth 1 --branch "$UPSTREAM_REF" "$REPO_URL" /tmp/mika-src; then
+            :
+          else
+            rm -rf /tmp/mika-src
+            git clone --depth 1 "$REPO_URL" /tmp/mika-src
+            git -C /tmp/mika-src fetch --depth 1 origin "$UPSTREAM_REF"
+            git -C /tmp/mika-src checkout FETCH_HEAD
+          fi
           rm -rf /tmp/mika-src/.git
 
       - name: Mirror into target folder
