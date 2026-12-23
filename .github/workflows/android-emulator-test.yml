@@ -46,7 +46,8 @@ jobs:
 
   instrumented-tests:
     name: Emulator instrumented tests
-    runs-on: ubuntu-latest
+    # ubuntu-24.04 provides /dev/kvm for hardware-accelerated Android emulation
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout Code
         uses: actions/checkout@v6
