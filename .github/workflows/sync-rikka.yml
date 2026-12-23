@@ -1,9 +1,7 @@
 name: Sync Rikka Pro Max
 
 on:
-  workflow_dispatch: # Allows you to trigger this manually from the Actions tab
-  # schedule:
-  #   - cron: '0 0 * * *' # Uncomment to auto-sync daily at midnight UTC
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,29 +10,25 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout target repo (super-duper-giggle)
+      - name: Checkout target repo
         uses: actions/checkout@v4
         with:
           path: target-repo
 
-      - name: Clone Rikka Pro Max
+      - name: Clone RikkaHub Agent ProMax
         run: |
-          git clone --depth 1 https://github.com/<OWNER>/<REPO>.git source-repo
-          # If it's a private repo, use a secret token instead:
-          # git clone --depth 1 https://x-access-token:${{ secrets.GH_PAT }}@github.com/<OWNER>/<REPO>.git source-repo
+          git clone --depth 1 --branch master https://github.com/AAAelina/rikkahub-agent-ProMax.git source-repo
 
-      - name: Copy files into this repo
+      - name: Mirror source files into target repo
         run: |
-          rm -rf source-repo/.git
-          cp -r source-repo/* target-repo/
-          # Preserve existing hidden files if needed, or copy them too:
-          # cp -r source-repo/.[^.]* target-repo/ 2>/dev/null || true
+          find target-repo -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
+          rsync -a --exclude='.git' --exclude='.github' source-repo/ target-repo/
 
-      - name: Commit and push changes
+      - name: Commit and push
         working-directory: target-repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Sync Rikka Pro Max via GitHub Actions" || echo "No changes to commit"
-          git push origin main
+          git diff --cached --quiet && echo "No changes to commit" || git commit -m "Sync AAAelina/rikkahub-agent-ProMax (master)"
+          git push origin HEAD:main
