@@ -70,6 +70,8 @@ jobs:
 
   instrumented-tests:
     name: Emulator instrumented tests
+    # Run after the release build so CPU contention doesn't flake timing-sensitive unit tests
+    needs: release-build
     # ubuntu-24.04 provides /dev/kvm for hardware-accelerated Android emulation
     runs-on: ubuntu-24.04
     steps:

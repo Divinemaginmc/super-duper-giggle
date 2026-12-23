@@ -98,8 +98,3 @@
 # Shizuku loads the UserService class and its constructors from the installed APK.
 -keep class me.rerere.rikkahub.privilege.ExternalPrivilegeUserService { public <init>(...); *; }
 -keep class me.rerere.rikkahub.privilege.IExternalPrivilegeBridgeService** { *; }
-
-# AndroidJUnitRunner (androidx.test:runner 1.7.x) calls androidx.tracing.Trace.beginSection
-# statically when instrumenting a minified release APK. If R8 removes that member the
-# runner crashes in onCreate before any instrumented test executes.
--keep class androidx.tracing.Trace { *; }

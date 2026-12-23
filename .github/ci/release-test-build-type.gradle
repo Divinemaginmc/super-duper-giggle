@@ -1,9 +1,17 @@
-// CI-only init script: build instrumentation tests against the release build type
-// so emulator runs use the normal (non-debug) APK without editing app/build.gradle.kts.
+// CI-only init script for the emulator job: run instrumentation tests against the
+// release variant (not debug), with R8 minification disabled so the release app APK
+// and androidTest APK share an un-obfuscated runtime for AndroidJUnitRunner.
+// The shipped release APK is still built and minified in the release-build job.
 gradle.beforeProject { project ->
     if (project.name == 'app') {
         project.plugins.withId('com.android.application') {
-            project.extensions.getByName('android').testBuildType = 'release'
+            project.afterEvaluate {
+                def android = project.extensions.getByName('android')
+                android.testBuildType = 'release'
+                def release = android.buildTypes.getByName('release')
+                release.minifyEnabled = false
+                release.shrinkResources = false
+            }
         }
     }
 }
