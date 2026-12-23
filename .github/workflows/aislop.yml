@@ -1,0 +1,32 @@
+---
+# aislop — AI Code Quality Gate
+# https://github.com/marketplace/actions/aislop-ai-code-quality-gate
+name: aislop
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: aislop quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run aislop quality gate
+        uses: scanaislop/aislop@v0.25.1
+        with:
+          strict-coverage: "false"
