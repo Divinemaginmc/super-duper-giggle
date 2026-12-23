@@ -123,7 +123,7 @@ const COLOR_THEME_OPTIONS: Array<{
 ];
 
 const LANGUAGE_OPTIONS = [
-  { value: "zh-CN", label: "简体中文" },
+  { value: "zh-CN", label: "Chinese (Simplified)" },
   { value: "en-US", label: "English" },
 ] as const;
 
