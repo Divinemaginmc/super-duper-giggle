@@ -8,6 +8,7 @@ ci:
 rules:
   ai-slop/swallowed-exception: warning
   security/innerhtml: warning
+  security/hardcoded-secret: warning
 
 exclude:
   - node_modules
