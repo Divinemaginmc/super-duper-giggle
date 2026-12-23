@@ -19,6 +19,8 @@ jobs:
   release-build:
     name: Release APK + JVM unit tests
     runs-on: ubuntu-latest
+    env:
+      CI_KEYSTORE_FILE: ${{ runner.temp }}/ci-debug.keystore
     steps:
       - name: Checkout Code
         uses: actions/checkout@v6
@@ -41,12 +43,20 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Generate disposable CI signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$CI_KEYSTORE_FILE" \
+            -storepass android -keypass android -alias androiddebugkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
 
       - name: Build release APK and run unit tests
         run: >-
-          ./gradlew -I .github/ci/pnpm-web-ui.gradle
+          ./gradlew -I .github/ci/pnpm-web-ui.gradle -I .github/ci/ci-signing.gradle
           -Dorg.gradle.jvmargs="-Xmx5g -XX:MaxMetaspaceSize=1g"
           -Pkotlin.daemon.jvmargs=-Xmx5g
           assembleRelease test --no-daemon
@@ -62,6 +72,8 @@ jobs:
     name: Emulator instrumented tests
     # ubuntu-24.04 provides /dev/kvm for hardware-accelerated Android emulation
     runs-on: ubuntu-24.04
+    env:
+      CI_KEYSTORE_FILE: ${{ runner.temp }}/ci-debug.keystore
     steps:
       - name: Checkout Code
         uses: actions/checkout@v6
@@ -87,6 +99,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Generate disposable CI signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$CI_KEYSTORE_FILE" \
+            -storepass android -keypass android -alias androiddebugkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
 
@@ -101,6 +121,7 @@ jobs:
             ./gradlew
             -I .github/ci/pnpm-web-ui.gradle
             -I .github/ci/release-test-build-type.gradle
+            -I .github/ci/ci-signing.gradle
             -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=768m"
             -Pkotlin.daemon.jvmargs=-Xmx4g
             connectedReleaseAndroidTest --no-daemon
