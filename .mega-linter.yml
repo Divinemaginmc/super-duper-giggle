@@ -1,0 +1,8 @@
+---
+# MegaLinter configuration
+# https://megalinter.io/latest/config-file/
+ENABLE_LINTERS: ACTION_ACTIONLINT,JSON_JSONLINT,YAML_YAMLLINT,PYTHON_RUFF,BASH_SHELLCHECK
+DISABLE: COPYPASTE,SPELL
+VALIDATE_ALL_CODEBASE: false
+APPLY_FIXES: none
+FILTER_REGEX_EXCLUDE: (^|/)(build|dist|node_modules|\.git)/|.*\.(png|jpe?g|ico|svg|webp)$
