@@ -125,7 +125,7 @@ class WorkspaceProcessManagerTest {
         first.complete(0)
 
         withTimeout(3_000L) {
-            while (fixture.launcher.launchCount < 2) delay(20L)
+            while (fixture.manager.status(started.process!!.processId).process?.alive != true) delay(20L)
         }
         assertTrue(fixture.manager.status(started.process!!.processId).process?.alive == true)
     }
