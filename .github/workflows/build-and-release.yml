@@ -1,0 +1,79 @@
+name: Build & Release Vexia Zovex APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0-kaze)"
+        required: true
+        default: "v1.0.0-kaze"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Setup Java 17 (for Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Install dependencies & sync Capacitor
+        run: |
+          npm install
+          npx cap sync android
+
+      - name: Decode PKCS12 release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.VEXIA_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+
+      - name: Build & sign release APK
+        env:
+          KEYSTORE_PASS: ${{ secrets.VEXIA_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.VEXIA_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.VEXIA_KEY_PASS }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file=release.keystore \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+
+      - name: Rename signed APK
+        run: |
+          mv android/app/build/outputs/apk/release/app-release.apk Vexia-Zovex-Kaze.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vexia-Zovex-Kaze-APK
+          path: Vexia-Zovex-Kaze.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: "Vexia Zovex — ${{ github.event.inputs.tag || github.ref_name }}"
+          files: Vexia-Zovex-Kaze.apk
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
