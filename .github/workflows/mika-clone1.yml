@@ -1,0 +1,68 @@
+name: Sync Mika to Folder
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_repo:
+        description: "Upstream Mika repo (owner/repo or full HTTPS URL)"
+        required: true
+        default: "owner/mika"
+      upstream_ref:
+        description: "Branch, tag, or commit SHA"
+        required: false
+        default: "main"
+      target_folder:
+        description: "Destination folder in this repo"
+        required: true
+        default: "mika"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-mika:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fetch Mika into scratch folder
+        env:
+          UPSTREAM_REPO: ${{ inputs.upstream_repo }}
+          UPSTREAM_REF: ${{ inputs.upstream_ref }}
+        run: |
+          set -euo pipefail
+          if [[ "$UPSTREAM_REPO" == http* ]]; then
+            REPO_URL="$UPSTREAM_REPO"
+          else
+            REPO_URL="https://github.com/${UPSTREAM_REPO}.git"
+          fi
+          rm -rf /tmp/mika-src
+          git clone --depth 1 --branch "$UPSTREAM_REF" "$REPO_URL" /tmp/mika-src
+          rm -rf /tmp/mika-src/.git
+
+      - name: Mirror into target folder
+        env:
+          TARGET_FOLDER: ${{ inputs.target_folder }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$TARGET_FOLDER"
+          rsync -a --delete --exclude '.git' /tmp/mika-src/ "${TARGET_FOLDER}/"
+
+      - name: Commit and push changes
+        env:
+          UPSTREAM_REPO: ${{ inputs.upstream_repo }}
+          TARGET_FOLDER: ${{ inputs.target_folder }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$TARGET_FOLDER"
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Sync ${UPSTREAM_REPO} into ${TARGET_FOLDER}/"
+          git push origin main
