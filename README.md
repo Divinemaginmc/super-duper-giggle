@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="docs/showcase.png" width="100%" alt="Zovex Kaze — AI Companion ProMax Showcase" />
+  <img src="docs/showcase.png" width="100%" alt="Zovex Kaze — AI Companion Showcase" />
 
   # Zovex Kaze
 
-  **Your assistant, always present — persistent memory, companion mode, and device automation on Android.**
+  **An Android AI companion built for quiet speed, persistent memory, and hands-on device control.**
 
   <p>
     <a href="https://github.com/Divinemaginmc/super-duper-giggle/releases">
@@ -22,35 +22,29 @@
 
 ## Overview
 
-**Zovex Kaze** is an Android AI companion and agent distribution maintained under **Vexia Studio** in [super-duper-giggle](https://github.com/Divinemaginmc/super-duper-giggle). It pairs a dark, low-noise mobile interface with companion chat, screen/context awareness, overlay widgets, and device-level workflows.
+**Zovex Kaze** is the `v1.x` (Awakening) release line from **Vexia Studio** in [`super-duper-giggle`](https://github.com/Divinemaginmc/super-duper-giggle). It focuses on a pure dark mobile workspace, low-friction voice and text chat, context-aware overlays, and repeatable automation workflows without visual clutter.
 
-## UI & Feature Breakdown (From Showcase)
+## Interface & Capabilities
 
-| Screen / Module | What It Shows | Core Capabilities |
+| Module | Focus | What It Delivers |
 | :--- | :--- | :--- |
-| **Companion Canvas** | AI Companion header, avatar state, live voice waveform, and composer | Conversational replies, screen-context analysis, voice/text input |
-| **Overlay & Widgets** | Floating AI Assistant overlay widgets and automation bubbles | Quick-launch actions, system-wide task execution cards, app shortcuts |
-| **Command & Learning Deck** | Agent Command & Learning Dashboard with real-time process chart | Process telemetry, task migration, tool integration, memory/learning toggles |
-| **System Controls** | Toggleable automation rows and device routing switches | Background execution, Shizuku/ADB-style helpers, guarded action triggers |
+| **Companion Canvas** | Primary conversation view | Live waveform feedback, screen-context prompts, and instant replies |
+| **Overlay Bubbles** | Floating quick actions | On-demand triggers and task cards without leaving your active app |
+| **Command Deck** | Process & learning view | Live telemetry, task routing, tool toggles, and memory controls |
+| **System Controls** | Execution guardrails | Background switches, ADB/Shizuku-style helpers, and profile states |
 
-## Architecture & Build Pipeline
+## Architecture & Workflow
 
-* **Repository Sync:** Mirrored from `AAAelina/rikkahub-agent-ProMax` (`master`) into `main` via [Actions](https://github.com/Divinemaginmc/super-duper-giggle/actions) while preserving `.github/` workflows.
-* **Target Runtime:** Android package `dev.vexia.zovex` (re-ID and keystore signing handled in CI).
-* **Recommended CI Builds:** Run Gradle and `web-ui` (`Bun`) tasks on `ubuntu-latest` runners rather than local Termux compilations.
+- **Package Identity:** `dev.vexia.zovex` (`v1.x` Kaze line; major rewrites evolve in place through Kagura, Susanoo, and Absolvex).
+- **Cloud-First Builds:** Target `ubuntu-latest` GitHub Actions runners with Node 24, `Bun` (where web UI assets apply), and the pre-installed Android SDK rather than heavy local device compilations.
+- **Sync Discipline:** Keep `.github/` workflows intact and exclude `README.md` during upstream mirrors so documentation stays consistent.
 
-## Quick Start
+## Setup & Releases
 
-### 1. Sync Upstream Source
-Trigger **Sync Rikka Pro Max** from the [Actions](https://github.com/Divinemaginmc/super-duper-giggle/actions) tab (`workflow_dispatch`) to mirror the latest `master` tree into `main`.
-
-### 2. Add Showcase Assets
-Save your generated banner/screenshot to `docs/showcase.png` (and optional square icon to `docs/icon.png`) so the header renders in GitHub Markdown.
-
-### 3. Build & Release (CI)
-1. Configure release signing secrets in **Settings → Secrets and variables → Actions** if publishing signed APKs.
-2. Run your Android release workflow on `ubuntu-latest` to produce and attach the APK artifact.
+1. **Upload visuals:** Add `docs/showcase.png` (and an optional square `docs/icon.png`) to `main` so header media resolves.
+2. **Configure signing:** Store release keystore secrets under **Settings → Secrets and variables → Actions** before running APK release jobs.
+3. **Ship builds:** Publish tagged APKs to the [Releases](https://github.com/Divinemaginmc/super-duper-giggle/releases) page via [Actions](https://github.com/Divinemaginmc/super-duper-giggle/actions).
 
 ## License
 
-Check the repository's `LICENSE` file and verify third-party obligations before redistribution.
+Review `LICENSE` in this repository and confirm any third-party component obligations before distributing builds.
