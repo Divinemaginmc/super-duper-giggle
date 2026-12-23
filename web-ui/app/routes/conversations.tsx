@@ -15,7 +15,7 @@ import {
 } from "~/components/extended/conversation";
 import { ChatInput } from "~/components/input/chat-input";
 import { ChatMessage } from "~/components/message/chat-message";
-import { Button } from "~/components/ui/button";
+import Logo from "~/components/logo";
 import { Drawer, DrawerContent } from "~/components/ui/drawer";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "~/components/ui/resizable";
 import { TypingIndicator } from "~/components/ui/typing-indicator";
@@ -46,8 +46,6 @@ import {
   type Settings,
   type UIMessagePart,
 } from "~/types";
-import { MessageSquare } from "lucide-react";
-import Logo from "~/components/logo";
 import type { PanelImperativeHandle } from "react-resizable-panels";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -608,7 +606,7 @@ const ConversationTimeline = React.memo(({
       >
         {!activeId && !isHomeRoute && (
           <ConversationEmptyState
-            icon={<MessageSquare className="size-10" />}
+            icon={<Logo className="size-12 rounded-xl zk-brand-glow" />}
             title={t("conversations.empty_state.select_title")}
             description={t("conversations.empty_state.select_description")}
           />
@@ -627,7 +625,7 @@ const ConversationTimeline = React.memo(({
         )}
         {!detailLoading && !detailError && activeId && selectedNodeMessages.length === 0 && (
           <ConversationEmptyState
-            icon={<MessageSquare className="size-10" />}
+            icon={<Logo className="size-12 rounded-xl zk-brand-glow" />}
             title={t("conversations.empty_state.no_message_title")}
             description={t("conversations.empty_state.no_message_description")}
           />
@@ -1022,13 +1020,15 @@ function ConversationsPageInner() {
 
       <div>
         {isNewChat && (
-          <div className="mb-4 text-center">
-            <div className="mb-3 flex justify-center">
-              <div className="[&>svg]:size-16">
-                <Logo className="size-16 text-primary"/>
-              </div>
+          <div className="mb-4 flex flex-col items-center text-center">
+            <div className="relative mb-5 flex justify-center">
+              <div className="absolute inset-0 rounded-full bg-brand-cyan/20 blur-2xl" />
+              <Logo className="relative size-16 rounded-2xl zk-brand-glow" />
             </div>
-            <p className="text-lg text-muted-foreground">{t("conversations.welcome_prompt")}</p>
+            <div className="zk-section-label mb-2">Zovex Kaze · 2026</div>
+            <p className="max-w-md text-lg text-muted-foreground">
+              {t("conversations.welcome_prompt")}
+            </p>
           </div>
         )}
         <ChatInput
@@ -1088,22 +1088,35 @@ function ConversationsPageInner() {
         onDelete={handleDeleteConversation}
         onCreateConversation={handleCreateConversation}
         webAuthEnabled={settings?.webServerJwtEnabled === true}
+        settingsDialogProps={{
+          assistants,
+          currentAssistantId,
+          onAssistantChange: handleAssistantChange,
+          currentModel,
+          currentProviderName: currentProvider?.name ?? null,
+        }}
       />
-      <SidebarInset className="flex min-h-svh flex-col overflow-hidden">
-        <div className="flex items-center gap-2 border-b px-4 py-3">
+      <SidebarInset className="flex min-h-svh flex-col overflow-hidden bg-background">
+        <div className="flex h-14 shrink-0 items-center gap-2 border-b bg-sidebar/40 px-4 backdrop-blur">
           <SidebarTrigger />
+          <Logo className="size-6 rounded-md max-sm:hidden" />
           <div className="min-w-0 flex-1">
-            <div className="truncate text-sm text-muted-foreground">
+            <div className="truncate text-sm font-medium text-foreground">
               {activeConversation
                 ? activeConversation.title
                 : t("conversations.header.select_conversation")}
             </div>
             {currentModel && currentProvider ? (
-              <div className="truncate text-xs text-muted-foreground/80">
-                {`${getAssistantDisplayName(currentAssistant?.name)} / ${getModelDisplayName(currentModel.displayName, currentModel.modelId)} (${currentProvider.name})`}
+              <div className="truncate text-[11px] text-muted-foreground">
+                {`${getAssistantDisplayName(currentAssistant?.name)} / ${getModelDisplayName(currentModel.displayName, currentModel.modelId)} · ${currentProvider.name}`}
               </div>
             ) : null}
           </div>
+          {hasWorkbenchPanel ? (
+            <span className="zk-section-label rounded-full border border-brand-violet/40 bg-brand-violet/15 px-3 py-1">
+              Workbench
+            </span>
+          ) : null}
         </div>
 
         {!isMobile ? (

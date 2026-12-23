@@ -17,6 +17,8 @@ const COLOR_THEME_STORAGE_SUFFIX = "-color";
 const CUSTOM_THEME_LIGHT_STORAGE_SUFFIX = "-custom-light";
 const CUSTOM_THEME_DARK_STORAGE_SUFFIX = "-custom-dark";
 const CUSTOM_THEME_STYLE_ID = "rikkahub-custom-theme";
+const HIGH_CONTRAST_STORAGE_KEY = "zk-high-contrast";
+const REDUCE_MOTION_STORAGE_KEY = "zk-reduce-motion";
 
 type ThemeProviderProps = {
   children: React.ReactNode;
@@ -37,6 +39,10 @@ type ThemeProviderState = {
   setColorTheme: (theme: ColorTheme) => void;
   customThemeCss: CustomThemeCss;
   setCustomThemeCss: (theme: CustomThemeCss) => void;
+  highContrast: boolean;
+  setHighContrast: (enabled: boolean) => void;
+  reduceMotion: boolean;
+  setReduceMotion: (enabled: boolean) => void;
 };
 
 const initialState: ThemeProviderState = {
@@ -46,9 +52,13 @@ const initialState: ThemeProviderState = {
     light: "",
     dark: "",
   },
+  highContrast: false,
+  reduceMotion: false,
   setTheme: () => null,
   setColorTheme: () => null,
   setCustomThemeCss: () => null,
+  setHighContrast: () => null,
+  setReduceMotion: () => null,
 };
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
@@ -171,6 +181,23 @@ export function ThemeProvider({
     root.dataset.theme = colorTheme;
   }, [colorTheme]);
 
+  const [highContrast, setHighContrastState] = useState(
+    () => localStorage.getItem(HIGH_CONTRAST_STORAGE_KEY) === "true",
+  );
+  const [reduceMotion, setReduceMotionState] = useState(
+    () => localStorage.getItem(REDUCE_MOTION_STORAGE_KEY) === "true",
+  );
+
+  useEffect(() => {
+    const root = window.document.documentElement;
+    root.classList.toggle("zk-high-contrast", highContrast);
+  }, [highContrast]);
+
+  useEffect(() => {
+    const root = window.document.documentElement;
+    root.classList.toggle("zk-reduce-motion", reduceMotion);
+  }, [reduceMotion]);
+
   useEffect(() => {
     const lightCss = scopeCustomThemeCss(customThemeCss.light, "light");
     const darkCss = scopeCustomThemeCss(customThemeCss.dark, "dark");
@@ -196,6 +223,8 @@ export function ThemeProvider({
     theme,
     colorTheme,
     customThemeCss,
+    highContrast,
+    reduceMotion,
     setTheme: (theme: ThemeMode) => {
       localStorage.setItem(storageKey, theme);
       setTheme(theme);
@@ -208,6 +237,14 @@ export function ThemeProvider({
       localStorage.setItem(customThemeLightStorageKey, themeCss.light);
       localStorage.setItem(customThemeDarkStorageKey, themeCss.dark);
       setCustomThemeCss(themeCss);
+    },
+    setHighContrast: (enabled: boolean) => {
+      localStorage.setItem(HIGH_CONTRAST_STORAGE_KEY, String(enabled));
+      setHighContrastState(enabled);
+    },
+    setReduceMotion: (enabled: boolean) => {
+      localStorage.setItem(REDUCE_MOTION_STORAGE_KEY, String(enabled));
+      setReduceMotionState(enabled);
     },
   };
 
