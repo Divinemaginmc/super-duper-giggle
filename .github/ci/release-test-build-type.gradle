@@ -1,0 +1,9 @@
+// CI-only init script: build instrumentation tests against the release build type
+// so emulator runs use the normal (non-debug) APK without editing app/build.gradle.kts.
+gradle.beforeProject { project ->
+    if (project.name == 'app') {
+        project.plugins.withId('com.android.application') {
+            project.extensions.getByName('android').testBuildType = 'release'
+        }
+    }
+}
