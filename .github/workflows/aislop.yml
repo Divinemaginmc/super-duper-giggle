@@ -19,12 +19,45 @@ jobs:
   quality-gate:
     name: aislop quality gate
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout Code
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
-          persist-credentials: false
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Apply safe automatic fixes
+        id: fix
+        if: github.event_name == 'pull_request'
+        run: npx --yes aislop@0.25.1 fix --safe --changes --base origin/main
+
+      - name: Check for fix changes
+        id: changes
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit applied lint fixes
+        if: >-
+          steps.changes.outputs.has_changes == 'true' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        uses: EndBug/add-and-commit@v11.1.1
+        with:
+          add: "."
+          message: "[aislop] Apply automatic lint fixes"
+          default_author: github_actions
+          push: true
 
       - name: Run aislop quality gate
         uses: scanaislop/aislop@v0.25.1
