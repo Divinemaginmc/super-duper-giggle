@@ -558,7 +558,9 @@ export const ChatMessage = React.memo(({
             data-message-bubble
             className={cn(
               "flex flex-col gap-2 text-sm",
-              isUser ? "max-w-[85%] rounded-lg bg-muted px-4 py-3" : "w-full",
+              isUser
+                ? "max-w-[85%] rounded-2xl border border-brand-violet/35 border-l-[3px] border-l-brand-cyan bg-gradient-to-br from-brand-surface/90 to-brand-violet/15 px-4 py-3 shadow-[0_0_18px_rgb(30_239_254_/_0.08)]"
+                : "w-full rounded-2xl border border-brand-cyan/20 border-l-[3px] border-l-brand-cyan bg-card/45 px-4 py-3",
             )}
           >
             <MessageParts

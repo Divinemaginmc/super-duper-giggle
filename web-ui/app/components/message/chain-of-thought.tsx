@@ -58,7 +58,7 @@ function ChainOfThought<T>({
   return (
     <Card
       className={cn(
-        "gap-0 border-muted bg-muted/50 px-2 py-2 shadow-none",
+        "gap-0 border-brand-cyan/25 bg-brand-surface/40 px-2 py-2 shadow-none backdrop-blur-sm",
         collapsedAdaptiveWidth && !expanded && "w-fit max-w-full self-start",
         className,
       )}
@@ -68,7 +68,7 @@ function ChainOfThought<T>({
         <button
           type="button"
           className={cn(
-            "text-primary hover:bg-muted/60 focus-visible:ring-ring/50 mb-1 flex items-center gap-2 rounded-md px-1 py-1 text-left text-sm outline-none focus-visible:ring-[3px]",
+            "zk-section-label flex items-center gap-2 rounded-md px-1 py-1 text-left outline-none hover:bg-brand-cyan/10 focus-visible:ring-ring/50 focus-visible:ring-[3px]",
             shouldFillCollapseControlWidth ? "w-full" : "w-fit self-start",
           )}
           onClick={() => setExpanded((prev) => !prev)}
@@ -174,13 +174,13 @@ function ChainOfThoughtStepContent({
   const stepClassName = cn(
     "flex gap-2 rounded-md",
     shouldFillMaxWidth ? "w-full" : "w-fit max-w-full",
-    clickable && "hover:bg-muted/60 focus-within:ring-ring/50 focus-within:ring-[3px]",
+    clickable && "hover:bg-brand-violet/10 focus-within:ring-ring/50 focus-within:ring-[3px]",
   );
 
   const iconContent = icon ? (
     <div className="size-3.5">{icon}</div>
   ) : (
-    <div className="bg-muted-foreground size-2 rounded-full" />
+    <div className="size-2 rounded-full bg-brand-cyan shadow-[0_0_8px_#1eeffe]" />
   );
 
   const indicator = onClick ? (

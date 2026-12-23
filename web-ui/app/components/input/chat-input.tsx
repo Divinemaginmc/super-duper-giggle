@@ -9,7 +9,6 @@ import {
   LoaderCircle,
   Mic,
   Plus,
-  Send,
   Square,
   Video,
   X,
@@ -495,14 +494,14 @@ function ChatInputInner({
   return (
     <div
       className={cn(
-        "bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60",
+        "bg-transparent",
         className,
       )}
     >
       <div className="mx-auto w-full max-w-3xl px-4 py-4">
         <div
           className={cn(
-            "relative flex flex-col gap-2 rounded-lg border bg-muted/50 p-2 shadow-sm transition-shadow focus-within:shadow-md focus-within:ring-1 focus-within:ring-ring",
+            "relative flex flex-col gap-2 rounded-2xl border border-brand-cyan/25 bg-card/70 p-2 shadow-[0_8px_32px_rgb(2_12_27_/_0.45)] backdrop-blur-md transition-shadow focus-within:border-brand-cyan/60 focus-within:shadow-[0_0_28px_rgb(30_239_254_/_0.18)]",
             dragActive &&
               "border-primary/40 bg-primary/5 ring-2 ring-primary/30",
           )}
@@ -514,7 +513,7 @@ function ChatInputInner({
           }}
         >
           {dragActive ? (
-            <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center rounded-2xl border-2 border-dashed border-primary/50 bg-background/80 px-4 text-center text-sm font-medium text-primary">
+            <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center rounded-2xl border-2 border-dashed border-brand-cyan/60 bg-background/80 px-4 text-center text-sm font-medium text-brand-cyan">
               {t("chat.drop_to_upload")}
             </div>
           ) : null}
@@ -542,7 +541,7 @@ function ChatInputInner({
                   type="button"
                   disabled={!canUseQuickMessage}
                   className={cn(
-                    "shrink-0 rounded-lg border bg-background px-3 py-1 text-xs text-foreground transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50",
+                    "shrink-0 rounded-full border border-brand-violet/35 bg-brand-violet/10 px-3 py-1 text-xs text-foreground transition-colors hover:bg-brand-violet/20 disabled:cursor-not-allowed disabled:opacity-50",
                   )}
                   onClick={() => {
                     handleSuggestionSelect(suggestion);
@@ -620,7 +619,7 @@ function ChatInputInner({
               }}
             placeholder={placeholder}
             disabled={!ready || disabled}
-            className="min-h-[60px] max-h-[200px] resize-none border-0 bg-transparent dark:bg-transparent p-2 text-sm shadow-none focus-visible:ring-0"
+            className="min-h-[60px] max-h-[200px] resize-none border-0 bg-transparent p-2 text-sm shadow-none focus-visible:ring-0"
             rows={2}
           />
           <div className="flex items-center justify-between gap-2">
@@ -649,7 +648,7 @@ function ChatInputInner({
                     variant="ghost"
                     size="icon"
                     disabled={!canUpload}
-                    className="size-8 rounded-full text-muted-foreground hover:text-foreground"
+                    className="size-8 rounded-full text-brand-cyan hover:text-brand-cyan hover:bg-brand-cyan/10"
                   >
                     <Plus
                       className={cn(
@@ -727,7 +726,7 @@ function ChatInputInner({
                 "size-9 rounded-full shadow-sm",
                 isGenerating && !submitting
                   ? "bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                  : "bg-primary text-primary-foreground hover:bg-primary/90",
+                  : "bg-brand-cyan text-brand-navy shadow-[0_0_20px_rgb(30_239_254_/_0.45)] hover:bg-brand-cyan/90",
               )}
             >
               {submitting || uploading ? (
@@ -782,7 +781,7 @@ function QuickMessageButton({
           variant="ghost"
           size="icon"
           disabled={disabled}
-          className="size-8 rounded-full text-muted-foreground hover:text-foreground"
+          className="size-8 rounded-full text-muted-foreground hover:text-brand-cyan hover:bg-brand-cyan/10"
         >
           <Zap className="size-4" />
         </Button>

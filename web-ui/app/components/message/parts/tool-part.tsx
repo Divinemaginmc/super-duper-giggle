@@ -327,7 +327,11 @@ function AskUserToolStep({
           <MessageCircleQuestion className="h-4 w-4 text-primary" />
         )
       }
-      label={<span className="text-foreground line-clamp-2 text-sm font-medium">{title}</span>}
+      label={
+        <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-brand-violet/40 bg-brand-violet/15 px-2.5 py-0.5 text-xs font-medium text-foreground">
+          {title}
+        </span>
+      }
     >
       <div className="space-y-3 w-full">
         {questions.map((q) => (
@@ -487,7 +491,11 @@ export function ToolPart({
             <Icon className="h-4 w-4 text-primary" />
           )
         }
-        label={<span className="text-foreground line-clamp-2 text-sm font-medium">{title}</span>}
+        label={
+        <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-brand-violet/40 bg-brand-violet/15 px-2.5 py-0.5 text-xs font-medium text-foreground">
+          {title}
+        </span>
+      }
         extra={
           isPending && onToolApproval ? (
             <div className="flex items-center gap-1">

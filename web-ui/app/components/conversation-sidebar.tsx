@@ -18,6 +18,7 @@ import {
   Plus,
   RefreshCw,
   LogOut,
+  Settings,
   Sun,
   Trash2,
 } from "lucide-react";
@@ -66,6 +67,8 @@ import {
 } from "~/components/theme-provider";
 import { ConversationSearchButton } from "~/components/conversation-search-button";
 import { CustomThemeDialog } from "~/components/custom-theme-dialog";
+import Logo from "~/components/logo";
+import { SettingsDialog, type SettingsDialogProps } from "~/components/settings-dialog";
 import { getAssistantDisplayName } from "~/lib/display";
 import { clearWebAuthToken } from "~/services/api";
 import type { AssistantAvatar, AssistantProfile, AssistantTag, ConversationListDto } from "~/types";
@@ -199,6 +202,7 @@ export interface ConversationSidebarProps {
   onDelete?: (id: string) => Promise<void>;
   onCreateConversation?: () => void;
   webAuthEnabled?: boolean;
+  settingsDialogProps?: Omit<SettingsDialogProps, "open" | "onOpenChange" | "webAuthEnabled">;
 }
 
 interface ConversationListRowProps {
@@ -264,6 +268,7 @@ const ConversationListRow = React.memo(({
       <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
         <SidebarMenuButton
           isActive={isActive}
+          className="zk-rail"
           onClick={() => onSelect(conversation.id)}
           onContextMenu={(event) => {
             if (!hasMenuAction) return;
@@ -487,7 +492,7 @@ function LanguageSwitcher() {
         <Button
           variant="outline"
           size="icon-sm"
-          className="text-foreground"
+          className="border-transparent bg-transparent text-muted-foreground hover:text-foreground"
           type="button"
           aria-label={`Language: ${currentOption.label}`}
           title={`Language: ${currentOption.label}`}
@@ -537,7 +542,9 @@ export const ConversationSidebar = React.memo(({
   onDelete,
   onCreateConversation,
   webAuthEnabled = false,
+  settingsDialogProps,
 }: ConversationSidebarProps) => {
+  const [settingsOpen, setSettingsOpen] = React.useState(false);
   const { t, i18n } = useTranslation();
   const { theme, setTheme, colorTheme, setColorTheme, customThemeCss, setCustomThemeCss } =
     useTheme();
@@ -645,31 +652,38 @@ export const ConversationSidebar = React.memo(({
   return (
     <Sidebar collapsible="offcanvas" variant="sidebar">
       <SidebarHeader>
-        <div className="flex items-center gap-3 rounded-lg px-2.5 py-2.5">
+        <div className="flex items-center gap-3 px-2.5 py-2.5">
+          <Logo className="size-9 shrink-0 rounded-xl zk-brand-glow" />
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-base font-semibold tracking-wide">Zovex Kaze</div>
+            <div className="zk-section-label mt-0.5">Vexia Studio · 2026</div>
+          </div>
+        </div>
+        <div className="flex items-center gap-2.5 rounded-xl border border-sidebar-border bg-card/50 px-2.5 py-2">
           <UIAvatar
-            size="default"
+            size="sm"
             name={userName}
             avatar={userAvatar}
-            className="ring-1 ring-sidebar-border/70"
+            className="ring-1 ring-brand-cyan/30"
           />
           <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-medium leading-none">{userName}</div>
-            <div className="mt-1 truncate text-xs text-muted-foreground">
+            <div className="truncate text-sm font-medium leading-tight">{userName}</div>
+            <div className="truncate text-[11px] text-muted-foreground">
               {t("conversation_sidebar.welcome_back")}
             </div>
           </div>
+          <span className="size-2 rounded-full bg-brand-cyan shadow-[0_0_8px_#1eeffe]" />
         </div>
       </SidebarHeader>
       <SidebarContent className="min-h-0">
         <SidebarGroup>
-          <div className="space-y-1">
+          <div className="space-y-2">
             <Button
-              variant="ghost"
               size="sm"
-              className="w-full justify-start"
+              className="h-9 w-full justify-start gap-2 rounded-xl bg-gradient-to-r from-brand-cyan/25 to-brand-violet/20 text-foreground shadow-[0_0_18px_rgb(30_239_254_/_0.14)] hover:from-brand-cyan/35 hover:to-brand-violet/30"
               onClick={onCreateConversation}
             >
-              <Plus className="size-4" />
+              <Plus className="size-4 text-brand-cyan" />
               {t("conversation_sidebar.new_conversation")}
             </Button>
 
@@ -709,7 +723,7 @@ export const ConversationSidebar = React.memo(({
                 if (listItem.type === "pinned-header") {
                   return (
                     <SidebarMenuItem key="pinned_header">
-                      <div className="flex items-center gap-1.5 px-2 py-1.5 text-xs font-semibold text-primary">
+                      <div className="zk-section-label flex items-center gap-1.5 px-2 py-1.5">
                         <Pin className="size-3" />
                         {t("conversation_sidebar.pinned")}
                       </div>
@@ -719,9 +733,7 @@ export const ConversationSidebar = React.memo(({
                 if (listItem.type === "date-header") {
                   return (
                     <SidebarMenuItem key={`date_${listItem.date}`}>
-                      <div className="px-2 py-1.5 text-xs font-semibold text-primary">
-                        {listItem.label}
-                      </div>
+                      <div className="zk-section-label px-2 py-1.5">{listItem.label}</div>
                     </SidebarMenuItem>
                   );
                 }
@@ -761,6 +773,14 @@ export const ConversationSidebar = React.memo(({
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
+        {settingsDialogProps && (
+          <SettingsDialog
+            open={settingsOpen}
+            onOpenChange={setSettingsOpen}
+            webAuthEnabled={webAuthEnabled}
+            {...settingsDialogProps}
+          />
+        )}
         <Dialog
           open={pickerOpen}
           onOpenChange={(open) => {
@@ -773,7 +793,7 @@ export const ConversationSidebar = React.memo(({
           <DialogTrigger asChild>
             <Button
               variant="outline"
-              className="w-full justify-start gap-2 text-foreground"
+              className="h-10 w-full justify-start gap-2 rounded-xl bg-sidebar-accent/60 text-foreground hover:bg-sidebar-accent"
               type="button"
             >
               {currentAssistant ? (
@@ -784,11 +804,14 @@ export const ConversationSidebar = React.memo(({
                     name={getAssistantDisplayName(currentAssistant.name)}
                     avatar={currentAssistant.avatar}
                   />
-                  <span className="truncate">{getAssistantDisplayName(currentAssistant.name)}</span>
+                  <span className="min-w-0 flex-1 truncate text-left">
+                    {getAssistantDisplayName(currentAssistant.name)}
+                  </span>
                 </>
               ) : (
                 <span className="truncate">{t("conversation_sidebar.select_assistant")}</span>
               )}
+              <span className="zk-section-label">AI</span>
             </Button>
           </DialogTrigger>
           <DialogContent className="max-h-[80svh] max-w-xl overflow-hidden p-0">
@@ -869,16 +892,16 @@ export const ConversationSidebar = React.memo(({
           onSave={handleCustomThemeSave}
         />
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 rounded-xl border border-sidebar-border bg-card/40 p-1">
           {webAuthEnabled && (
             <Button
-              variant="outline"
+              variant="ghost"
               size="icon-sm"
-              className="text-foreground"
+              className="text-muted-foreground hover:text-foreground"
               type="button"
               onClick={handleWebLogout}
-              aria-label="Clear web session"
-              title="Clear web session"
+              aria-label={t("settings.clear_session")}
+              title={t("settings.clear_session")}
             >
               <LogOut className="size-4" />
             </Button>
@@ -889,9 +912,9 @@ export const ConversationSidebar = React.memo(({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="icon-sm"
-                className="text-foreground"
+                className="text-muted-foreground hover:text-foreground"
                 type="button"
                 aria-label={t("conversation_sidebar.theme_mode_label", {
                   label: t(`conversation_sidebar.${currentThemeOption.labelKey}`),
@@ -927,9 +950,9 @@ export const ConversationSidebar = React.memo(({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="icon-sm"
-                className="text-foreground"
+                className="text-muted-foreground hover:text-foreground"
                 type="button"
                 aria-label={t("conversation_sidebar.theme_color_label", {
                   label: t(`conversation_sidebar.${currentColorThemeOption.labelKey}`),
@@ -968,14 +991,17 @@ export const ConversationSidebar = React.memo(({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <a
-            href="https://rikka-ai.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-auto text-xs font-normal text-foreground/80 hover:text-foreground transition-colors"
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="text-brand-cyan hover:text-brand-cyan"
+            type="button"
+            onClick={() => setSettingsOpen(true)}
+            aria-label={t("settings.title")}
+            title={t("settings.title")}
           >
-            RikkaHub
-          </a>
+            <Settings className="size-4" />
+          </Button>
         </div>
       </SidebarFooter>
     </Sidebar>

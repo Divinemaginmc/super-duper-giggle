@@ -104,5 +104,31 @@
     "unlock": "解锁",
     "unlocking": "正在解锁...",
     "unlock_failed": "Web API 解锁失败。"
+  },
+  "settings": {
+    "title": "设置",
+    "appearance": "外观",
+    "assistants": "助手",
+    "providers": "服务商",
+    "web_access": "网页访问",
+    "about": "关于",
+    "theme": "颜色模式",
+    "color_theme": "主题色",
+    "custom_css": "自定义 CSS",
+    "high_contrast": "高对比度",
+    "reduce_motion": "减少动效",
+    "current_assistant": "当前助手",
+    "current_model": "当前模型",
+    "provider": "服务商",
+    "web_session": "网页会话",
+    "web_session_locked": "已启用密码保护",
+    "web_session_open": "未设置密码",
+    "clear_session": "清除网页会话",
+    "brand_caption": "Vexia Studio · 2026 版本",
+    "appearance_description": "自定义 Zovex Kaze 的外观与风格。",
+    "assistants_description": "选择处理对话的助手。",
+    "providers_description": "当前助手使用的模型与服务商。",
+    "web_access_description": "管理内置网页客户端的访问权限。",
+    "about_description": "Zovex Kaze — 来自 Vexia Studio 的 AI 伴侣。"
   }
 }
