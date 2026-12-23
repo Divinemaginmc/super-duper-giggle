@@ -4,14 +4,13 @@
 // The shipped release APK is still built and minified in the release-build job.
 gradle.beforeProject { project ->
     if (project.name == 'app') {
-        project.plugins.withId('com.android.application') {
-            project.afterEvaluate {
-                def android = project.extensions.getByName('android')
-                android.testBuildType = 'release'
-                def release = android.buildTypes.getByName('release')
-                release.minifyEnabled = false
-                release.shrinkResources = false
-            }
+        project.pluginManager.withPlugin('com.android.application') {
+            def android = project.extensions.getByName('android')
+            // Must be set before AGP's afterEvaluate creates connected Android test tasks.
+            android.testBuildType = 'release'
+            def release = android.buildTypes.getByName('release')
+            release.minifyEnabled = false
+            release.shrinkResources = false
         }
     }
 }
