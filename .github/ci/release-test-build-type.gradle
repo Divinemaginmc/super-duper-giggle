@@ -4,12 +4,13 @@
 // The shipped release APK is still built and minified in the release-build job.
 gradle.beforeProject { project ->
     if (project.name == 'app') {
-        project.pluginManager.withPlugin('com.android.application') {
-            def android = project.extensions.getByName('android')
-            // Must be set before AGP's afterEvaluate creates connected Android test tasks.
-            android.testBuildType = 'release'
-            // Applied after app/build.gradle.kts so CI overrides its release minify settings.
-            project.afterEvaluate {
+        // Registered before AGP's own afterEvaluate so AGP sees these settings when
+        // it creates variant/connected-test tasks, and after app/build.gradle.kts
+        // has been evaluated so CI overrides its release minify settings.
+        project.afterEvaluate {
+            def android = project.extensions.findByName('android')
+            if (android != null) {
+                android.testBuildType = 'release'
                 def release = android.buildTypes.getByName('release')
                 release.minifyEnabled = false
                 release.shrinkResources = false
