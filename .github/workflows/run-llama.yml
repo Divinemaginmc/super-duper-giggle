@@ -1,0 +1,24 @@
+name: Experiment with Llama
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: 'Prompt for Llama'
+        required: true
+        default: 'Explain how GitHub Actions runners work in 3 bullet points.'
+
+jobs:
+  run-ollama:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install Ollama
+        run: curl -fsSL https://ollama.com | sh
+
+      - name: Start Ollama & Run Llama 3.2 (3B)
+        run: |
+          ollama serve &
+          sleep 5
+          ollama pull llama3.2:3b
+          echo "### Model Response" >> $GITHUB_STEP_SUMMARY
+          ollama run llama3.2:3b "${{ github.event.inputs.prompt }}" >> $GITHUB_STEP_SUMMARY
