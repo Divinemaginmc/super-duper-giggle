@@ -1095,12 +1095,14 @@ private fun TopBar(
         onUpdateTitle(it)
     }
 
+    val outlineColor = CoreTokens.Outline
+    val canvasColor = CoreTokens.Canvas
     TopAppBar(
         modifier = Modifier.drawBehind {
-            drawRect(color = CoreTokens.Outline, size = Size(size.width, 1.dp.toPx()))
+            drawRect(color = outlineColor, size = Size(size.width, 1.dp.toPx()))
         },
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = CoreTokens.Canvas,
+            containerColor = canvasColor,
             titleContentColor = CoreTokens.Ink,
             navigationIconContentColor = CoreTokens.Ink,
             actionIconContentColor = CoreTokens.Ink,

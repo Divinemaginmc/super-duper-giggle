@@ -306,7 +306,6 @@ fun UIAvatar(
 }
 
 @Composable
-@Composable
 private fun ProceduralAvatar(name: String, modifier: Modifier = Modifier) {
     val initials = name.ifBlank { "VX" }.split(Regex("\\s+"))
         .mapNotNull { it.firstOrNull() }.take(2).joinToString("").uppercase()

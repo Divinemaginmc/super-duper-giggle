@@ -95,13 +95,14 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
         }
     }
 
+    val outlineColor = CoreTokens.Outline
     Scaffold(
         containerColor = CoreTokens.Canvas,
         topBar = {
             TopAppBar(
                 colors = CustomColors.topBarColors,
                 modifier = Modifier.drawBehind {
-                    drawRect(color = CoreTokens.Outline, size = Size(size.width, 1.dp.toPx()))
+                    drawRect(color = outlineColor, size = Size(size.width, 1.dp.toPx()))
                 },
                 title = {
                     Text(
@@ -338,7 +339,7 @@ private fun BottomBar(
         containerColor = CoreTokens.Card,
         contentColor = CoreTokens.Ink,
         modifier = Modifier.drawBehind {
-            drawLine(CoreTokens.Outline, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx())
+            drawLine(outlineColor, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx())
         },
         actions = {
             // 目标语言选择
