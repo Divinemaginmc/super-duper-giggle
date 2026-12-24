@@ -10,19 +10,19 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
-import me.rerere.ai.core.Tool as RikkaTool
+import me.rerere.ai.core.Tool as VexiaTool
 import me.rerere.ai.ui.UIMessagePart
 
 private const val TAG = "LiteRtToolBridge"
 
 /**
- * Bridges Rikka's `me.rerere.ai.core.Tool` registry to LiteRT-LM's native `@Tool`
+ * Bridges Vexia's `me.rerere.ai.core.Tool` registry to LiteRT-LM's native `@Tool`
  * mechanism. Mirrors Google AI Edge Gallery's pattern (see Gallery's `AgentTools.kt` +
  * `MobileActionsTools.kt`): a single `ToolSet` class with `@Tool`-annotated methods that
  * the SDK discovers via reflection, the model calls natively, and the runtime dispatches
  * back into our regular tool-execution path.
  *
- * Why one bridge with a single `runTool` method instead of one `@Tool` per Rikka tool:
+ * Why one bridge with a single `runTool` method instead of one `@Tool` per Vexia tool:
  *   - Our tool catalog has ~55 dynamic tool factories. Generating 55 `@Tool` methods
  *     at compile time would require a KSP processor that introspects [LocalTools.kt]'s
  *     registration logic.
@@ -41,7 +41,7 @@ private const val TAG = "LiteRtToolBridge"
 class LiteRtToolBridge : ToolSet {
 
     @Tool(
-        description = "Invoke a Rikka local tool by its registered name. Returns the tool's " +
+        description = "Invoke a Vexia local tool by its registered name. Returns the tool's " +
             "structured JSON output as a string. Use this when you need to take an action " +
             "outside of pure conversation (e.g. running a Termux shell command, reading a " +
             "file, fetching a URL, controlling the device).",

@@ -12,8 +12,8 @@ $ErrorActionPreference = "Stop"
 
 $ProxyPackage = "android.voiceinteraction.service"
 $ProxyComponent =
-    "$ProxyPackage/me.rerere.rikkahub.assistantproxy.ProxyVoiceInteractionService"
-$RikkaComponent = "me.rerere.rikkahub/.assistant.RikkaVoiceInteractionService"
+    "$ProxyPackage/me.rerere.vexiahub.assistantproxy.ProxyVoiceInteractionService"
+$VexiaComponent = "me.rerere.vexiahub/.assistant.VexiaVoiceInteractionService"
 $MagicVoicePackage = "com.hihonor.magicvoice"
 $MagicVoiceComponent =
     "$MagicVoicePackage/com.hihonor.magicvoice.voiceui.service.MagicVoiceInteractionService"
@@ -87,7 +87,7 @@ function Get-RecognitionServiceCandidates {
 function Select-ActivationRecognitionService {
     param([AllowEmptyString()][Parameter(Mandatory = $true)][string]$Preferred)
     $candidates = @(Get-RecognitionServiceCandidates)
-    $blockedPackages = @($MagicVoicePackage, "me.rerere.rikkahub", $ProxyPackage)
+    $blockedPackages = @($MagicVoicePackage, "me.rerere.vexiahub", $ProxyPackage)
     $isUsable = {
         param([string]$Component)
         if (-not $Component -or $Component -notmatch "^[^/]+/.+$") { return $false }
@@ -128,7 +128,7 @@ function Save-VoiceSnapshot {
     $path = $SnapshotPath
     if (-not $path) {
         $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
-        $path = Join-Path $PSScriptRoot "..\..\rikkahub-agent-backups\voice-baseline-$stamp.json"
+        $path = Join-Path $PSScriptRoot "..\..\vexiahub-agent-backups\voice-baseline-$stamp.json"
     }
     $parent = Split-Path -Parent $path
     if ($parent -and -not (Test-Path -LiteralPath $parent)) {
@@ -255,14 +255,14 @@ try {
         }
         $magicVoiceDisabled = $true
 
-        Set-SecureSetting -Key "assistant" -Value $RikkaComponent
-        Set-SecureSetting -Key "voice_interaction_service" -Value $RikkaComponent
+        Set-SecureSetting -Key "assistant" -Value $VexiaComponent
+        Set-SecureSetting -Key "voice_interaction_service" -Value $VexiaComponent
         Start-Sleep -Milliseconds 2500
-        Assert-ActiveVoiceService -ExpectedComponent $RikkaComponent
+        Assert-ActiveVoiceService -ExpectedComponent $VexiaComponent
         Set-SecureSetting -Key "voice_recognition_service" -Value $activationRecognizer
         Assert-SecureSetting -Key "voice_recognition_service" -ExpectedValue $activationRecognizer
         Assert-RecognitionServiceResolvable -ExpectedComponent $activationRecognizer
-        Write-Output "ACTIVATED: $RikkaComponent"
+        Write-Output "ACTIVATED: $VexiaComponent"
         Write-Output "VOICE_RECOGNIZER: $activationRecognizer"
         Write-Output "ROLLBACK_SNAPSHOT: $savedSnapshotPath"
         $succeeded = $true

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-<style name="Theme.Rikkahub" parent="Theme.Material3.DayNight.NoActionBar" />
+<style name="Theme.Vexiahub" parent="Theme.Material3.DayNight.NoActionBar" />
 
-<style name="Theme.Rikkahub.ToolHost" parent="Theme.Rikkahub">
+<style name="Theme.Vexiahub.ToolHost" parent="Theme.Vexiahub">
     <item name="android:windowBackground">@android:color/transparent</item>
     <item name="android:windowIsTranslucent">true</item>
     <item name="android:windowNoTitle">true</item>

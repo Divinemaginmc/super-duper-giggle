@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # build helper
-NAME="rikka"
+NAME="vexia"
 readonly ROOT=/usr/local/share
 
 greet() {

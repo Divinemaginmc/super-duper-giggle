@@ -28,7 +28,7 @@ app/google-services.json
 /release-artifacts/
 
 # Release signing keystore — never commit
-/rikkahub-release.jks
+/vexiahub-release.jks
 
 # Local planning doc — not for the remote
 /enhance.md
@@ -64,7 +64,7 @@ app/google-services.json
 *.key
 
 # Temporary screenshots captured while diagnosing local builds.
-/tmp-rikkahub-*.png
+/tmp-vexiahub-*.png
 
 # Private local reverse-engineering notes, captures, and device-specific checklist.
 /reverse-engineering/

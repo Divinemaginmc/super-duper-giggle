@@ -1,9 +1,9 @@
-# RikkaHub 2.4.5 定制版功能审计与回滚索引
+# VexiaHub 2.4.5 定制版功能审计与回滚索引
 
 ## 基线与保护边界
 
 - 实施基线：`feature/second-user-linux-runtime@2b3c838c`，Room v42。
-- 参考上游：`rikkahub/rikkahub` tag `2.4.5`；本轮按项移植修复思想，没有合并上游分支。
+- 参考上游：`vexiahub/vexiahub` tag `2.4.5`；本轮按项移植修复思想，没有合并上游分支。
 - Room 版本保持 v42；未修改 `Conversation`、`ConversationEntity`、`AppDatabase` 或 `ToolExecutionGate` 的核心职责。
 - 第二用户 authority、epoch、固定会话、DIRECT 工具面、Owner 自动执行、Secret Vault、审批策略与全部既有桥接能力保持不变。
 - 现有助手提示词没有迁移。`{{cur_time}}` 与 `{{cur_datetime}}` 继续解析；只有以后补入的新默认助手模板使用 `{{cur_date}}`。
@@ -63,7 +63,7 @@
 ### Mermaid 与高亮
 
 - Mermaid SHA-256：`74D7C46DABCA328C2294733910A8AA1ED0C37451776E8D5295DA38A2B758FB9B`。
-- 内嵌和全屏预览都从 `https://rikkahub.local/assets/mermaid/mermaid.min.js` 加载；仅该 GET 路径可用，查询、遍历、外部主机和其他脚本均返回阻断响应。
+- 内嵌和全屏预览都从 `https://vexiahub.local/assets/mermaid/mermaid.min.js` 加载；仅该 GET 路径可用，查询、遍历、外部主机和其他脚本均返回阻断响应。
 - Mermaid 使用 strict security 与 CSP；语法错误时保留源码并显示本地错误，不请求网络。
 - 高亮 grammar 来自上游 2.4.5 对 highlight.js 11.11.1 的纯 Kotlin 移植；QuickJS/Prism 已从 highlight 模块删除。
 - 应用仍显式依赖 QuickJS 以保留第二用户的 `eval_javascript` 工具能力。

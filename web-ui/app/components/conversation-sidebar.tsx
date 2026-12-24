@@ -664,7 +664,7 @@ export const ConversationSidebar = React.memo(({
             size="sm"
             name={userName}
             avatar={userAvatar}
-            className="ring-1 ring-brand-cyan/30"
+            className="ring-1 ring-outline-strong"
           />
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-medium leading-tight">{userName}</div>
@@ -672,7 +672,7 @@ export const ConversationSidebar = React.memo(({
               {t("conversation_sidebar.welcome_back")}
             </div>
           </div>
-          <span className="size-2 rounded-full bg-brand-cyan shadow-[0_0_8px_#1eeffe]" />
+          <span className="size-2 rounded-full bg-success shadow-[0_0_8px_#34d399]" />
         </div>
       </SidebarHeader>
       <SidebarContent className="min-h-0">
@@ -680,10 +680,10 @@ export const ConversationSidebar = React.memo(({
           <div className="space-y-2">
             <Button
               size="sm"
-              className="h-9 w-full justify-start gap-2 rounded-xl bg-gradient-to-r from-brand-cyan/25 to-brand-violet/20 text-foreground shadow-[0_0_18px_rgb(30_239_254_/_0.14)] hover:from-brand-cyan/35 hover:to-brand-violet/30"
+              className="h-9 w-full justify-start gap-2 rounded-full border border-outline bg-surface-pill text-on-surface-pill hover:bg-surface-hover"
               onClick={onCreateConversation}
             >
-              <Plus className="size-4 text-brand-cyan" />
+              <Plus className="size-4 text-on-surface" />
               {t("conversation_sidebar.new_conversation")}
             </Button>
 
@@ -994,7 +994,7 @@ export const ConversationSidebar = React.memo(({
           <Button
             variant="ghost"
             size="icon-sm"
-            className="text-brand-cyan hover:text-brand-cyan"
+            className="text-electric-cyan hover:text-on-surface"
             type="button"
             onClick={() => setSettingsOpen(true)}
             aria-label={t("settings.title")}

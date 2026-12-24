@@ -687,7 +687,7 @@ class ChatCompletionsAPI(
 
     // Mirrors the native ClaudeProvider's breakpoint placement, but in OpenAI message
     // shape: mark the static system prefix and the cacheable conversation prefix. When
-    // RikkaHub appends a provider-only runtime system message after the latest user turn,
+    // VexiaHub appends a provider-only runtime system message after the latest user turn,
     // that latest user turn is itself the reusable boundary; the tail system text is not
     // persisted and must never become the cache breakpoint. Two of OpenRouter's four allowed
     // breakpoints are enough here.

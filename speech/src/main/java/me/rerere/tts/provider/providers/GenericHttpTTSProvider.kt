@@ -205,7 +205,7 @@ class GenericHttpTTSProvider : TTSProvider<TTSProviderSetting.GenericHttp> {
     private fun urlEncode(value: String): String = URLEncoder.encode(value, StandardCharsets.UTF_8.name())
 
     /**
-     * Render both RikkaHub's `{{name}}` tokens and the `{name}` form used by Operit and many
+     * Render both VexiaHub's `{{name}}` tokens and the `{name}` form used by Operit and many
      * OpenAI-compatible TTS examples. A single regex pass is intentional: values inserted from
      * the request are never scanned again, so user text containing `{text}` remains unchanged.
      */

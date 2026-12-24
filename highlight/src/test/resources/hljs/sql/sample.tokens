@@ -34,13 +34,13 @@ keyword	VALUES
 	 (
 number	1
 	, 
-string	'rikka'
+string	'vexia'
 	, 
 string	'Hello, world!'
 	), (
 number	2
 	, 
-string	'rikka'
+string	'vexia'
 	, 
 string	'It''s fine'
 	);\n\n

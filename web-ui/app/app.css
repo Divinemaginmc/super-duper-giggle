@@ -66,68 +66,111 @@
   --brand-cyan: #0891b2;
   --brand-violet: #7c3aed;
   --brand-glow: 0 0 20px rgb(8 145 178 / 0.18);
+  --surface: #fafafa;
+  --on-surface: #09090b;
+  --surface-elevated: #ffffff;
+  --on-surface-elevated: #09090b;
+  --surface-pill: #f4f4f5;
+  --on-surface-pill: #09090b;
+  --surface-hover: #e4e4e7;
+  --on-surface-muted: #71717a;
+  --on-surface-subtle: #a1a1aa;
+  --outline: #e4e4e7;
+  --outline-strong: #d4d4d8;
+  --success: #059669;
+  --on-success: #ffffff;
+  --electric-cyan: #00a8b5;
+  --neon-violet: #8a2be2;
+  --coral-gold: #ff6b4a;
+  --syntax-keyword: #a855f7;
+  --syntax-function: #2563eb;
+  --syntax-string: #059669;
+  --syntax-number: #d97706;
+  --syntax-comment: #71717a;
 }
 
+/* Core Agent OLED design tokens (Stitch) */
 .dark {
-  --brand-surface: #0a213f;
-  --brand-cyan: #1eeffe;
-  --brand-violet: #8b5cf6;
-  --brand-glow: 0 0 24px rgb(30 239 254 / 0.22);
-  --background: #04172f;
-  --foreground: #e8f4ff;
-  --card: #0a213f;
-  --card-foreground: #e8f4ff;
-  --popover: #0b2545;
-  --popover-foreground: #e8f4ff;
-  --primary: #1eeffe;
-  --primary-foreground: #04172f;
-  --secondary: #102c50;
-  --secondary-foreground: #d9eeff;
-  --muted: #0d2747;
-  --muted-foreground: #8fb2d1;
-  --accent: #8b5cf6;
-  --accent-foreground: #ffffff;
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: rgb(143 178 209 / 0.18);
-  --input: rgb(143 178 209 / 0.26);
-  --ring: #1eeffe;
-  --chart-1: oklch(0.81 0.1 252);
-  --chart-2: oklch(0.62 0.19 260);
-  --chart-3: oklch(0.55 0.22 263);
-  --chart-4: oklch(0.49 0.22 264);
-  --chart-5: oklch(0.42 0.18 266);
-  --sidebar: #061c36;
-  --sidebar-foreground: #e8f4ff;
-  --sidebar-primary: #1eeffe;
-  --sidebar-primary-foreground: #04172f;
-  --sidebar-accent: #102c50;
-  --sidebar-accent-foreground: #e8f4ff;
-  --sidebar-border: rgb(143 178 209 / 0.16);
-  --sidebar-ring: #1eeffe;
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-    "Segoe UI Symbol", "Noto Color Emoji";
+  --surface: #000000;
+  --on-surface: #f4f4f5;
+  --surface-elevated: #0d0d0f;
+  --on-surface-elevated: #f4f4f5;
+  --surface-pill: #18181b;
+  --on-surface-pill: #fafafa;
+  --surface-hover: #27272a;
+  --on-surface-muted: #a1a1aa;
+  --on-surface-subtle: #8e9192;
+  --outline: #1f1f23;
+  --outline-strong: #2e2e34;
+  --success: #34d399;
+  --on-success: #000000;
+  --electric-cyan: #00f0ff;
+  --neon-violet: #8a2be2;
+  --coral-gold: #ff6b4a;
+  --syntax-keyword: #c084fc;
+  --syntax-function: #60a5fa;
+  --syntax-string: #34d399;
+  --syntax-number: #fbbf24;
+  --syntax-comment: #8e9192;
+
+  --brand-navy: #000000;
+  --brand-surface: #0d0d0f;
+  --brand-cyan: #00f0ff;
+  --brand-violet: #8a2be2;
+  --brand-glow: 0 0 24px rgb(0 240 255 / 0.18);
+
+  --background: #000000;
+  --foreground: #f4f4f5;
+  --card: #0d0d0f;
+  --card-foreground: #f4f4f5;
+  --popover: #0d0d0f;
+  --popover-foreground: #f4f4f5;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #18181b;
+  --secondary-foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #8a2be2;
+  --accent-foreground: #fafafa;
+  --destructive: #ff897d;
+  --destructive-foreground: #410002;
+  --border: #1f1f23;
+  --input: #2e2e34;
+  --ring: #ffffff;
+  --chart-1: #00f0ff;
+  --chart-2: #8a2be2;
+  --chart-3: #34d399;
+  --chart-4: #ff6b4a;
+  --chart-5: #fbbf24;
+  --sidebar: #0d0d0f;
+  --sidebar-foreground: #f4f4f5;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #18181b;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #1f1f23;
+  --sidebar-ring: #ffffff;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
-    monospace;
-  --radius: 0.875rem;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  --radius: 0.625rem;
   --shadow-x: 0;
-  --shadow-y: 4px;
-  --shadow-blur: 16px;
+  --shadow-y: 0;
+  --shadow-blur: 0;
   --shadow-spread: 0px;
-  --shadow-opacity: 0.35;
-  --shadow-color: #020c1b;
-  --shadow-2xs: 0 1px 2px 0px rgb(2 12 27 / 0.3);
-  --shadow-xs: 0 2px 6px 0px rgb(2 12 27 / 0.3);
-  --shadow-sm: 0 4px 12px -2px rgb(2 12 27 / 0.4);
-  --shadow: 0 4px 16px -2px rgb(2 12 27 / 0.45);
-  --shadow-md: 0 8px 24px -4px rgb(2 12 27 / 0.5);
-  --shadow-lg: 0 12px 32px -6px rgb(2 12 27 / 0.55);
-  --shadow-xl: 0 16px 40px -8px rgb(2 12 27 / 0.6);
-  --shadow-2xl: 0 0 28px 0px rgb(30 239 254 / 0.18);
+  --shadow-opacity: 0;
+  --shadow-color: #000000;
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: 0 0 28px 0px rgb(0 240 255 / 0.12);
 }
 
 :root[data-theme="claude"] {
@@ -634,6 +677,27 @@
   --color-brand-surface: var(--brand-surface);
   --color-brand-cyan: var(--brand-cyan);
   --color-brand-violet: var(--brand-violet);
+  --color-surface: var(--surface);
+  --color-on-surface: var(--on-surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-on-surface-elevated: var(--on-surface-elevated);
+  --color-surface-pill: var(--surface-pill);
+  --color-on-surface-pill: var(--on-surface-pill);
+  --color-surface-hover: var(--surface-hover);
+  --color-on-surface-muted: var(--on-surface-muted);
+  --color-on-surface-subtle: var(--on-surface-subtle);
+  --color-outline: var(--outline);
+  --color-outline-strong: var(--outline-strong);
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-electric-cyan: var(--electric-cyan);
+  --color-neon-violet: var(--neon-violet);
+  --color-coral-gold: var(--coral-gold);
+  --color-syntax-keyword: var(--syntax-keyword);
+  --color-syntax-function: var(--syntax-function);
+  --color-syntax-string: var(--syntax-string);
+  --color-syntax-number: var(--syntax-number);
+  --color-syntax-comment: var(--syntax-comment);
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -732,17 +796,82 @@
   scrollbar-color: var(--border) transparent;
 }
 
-/* 2026 Zovex Kaze design accents */
+/* Core Agent OLED surfaces, ambient lighting tokens, and Stitch accents */
+:root {
+  --ambient-cyan: rgb(0 240 255 / 0.11);
+  --ambient-violet: rgb(138 43 226 / 0.11);
+  --ambient-coral: rgb(255 107 74 / 0.06);
+  --ambient-opacity: 0;
+}
+
+.dark {
+  --ambient-opacity: 1;
+}
+
+html[data-ambient="violet"] {
+  --ambient-cyan: rgb(138 43 226 / 0.12);
+  --ambient-violet: rgb(0 240 255 / 0.07);
+}
+
+html[data-ambient="coral"] {
+  --ambient-cyan: rgb(255 107 74 / 0.09);
+  --ambient-violet: rgb(138 43 226 / 0.08);
+}
+
+.oled-ambient::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--ambient-opacity);
+  background:
+    radial-gradient(58% 36% at 10% -6%, var(--ambient-cyan), transparent 72%),
+    radial-gradient(52% 38% at 92% 2%, var(--ambient-violet), transparent 72%),
+    radial-gradient(45% 32% at 50% 106%, var(--ambient-coral), transparent 70%);
+  animation: oled-ambient-drift 20s ease-in-out infinite alternate;
+}
+
+.oled-ambient > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes oled-ambient-drift {
+  from {
+    transform: translate3d(-1%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1%, 1%, 0) scale(1.06);
+  }
+}
+
+.oled-card {
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface-elevated);
+}
+
+.oled-pill {
+  border: 1px solid var(--outline);
+  border-radius: 9999px;
+  background: var(--surface-pill);
+}
+
+.oled-divider {
+  border-color: var(--outline);
+}
+
 .zk-brand-glow {
   box-shadow: var(--brand-glow);
 }
 
-.zk-section-label {
-  color: var(--brand-violet);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.zk-section-label,
+.oled-section-label {
+  color: var(--on-surface-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .zk-rail {
@@ -757,22 +886,22 @@
   left: 0;
   width: 3px;
   border-radius: 9999px;
-  background: linear-gradient(180deg, var(--brand-cyan), var(--brand-violet));
-  box-shadow: 0 0 12px rgb(30 239 254 / 0.6);
+  background: linear-gradient(180deg, var(--electric-cyan), var(--neon-violet));
+  box-shadow: 0 0 12px rgb(0 240 255 / 0.45);
 }
 
 html.zk-high-contrast.dark {
-  --border: rgb(232 244 255 / 0.45);
-  --input: rgb(232 244 255 / 0.55);
-  --muted-foreground: #c4dcf2;
-  --sidebar-border: rgb(232 244 255 / 0.4);
+  --border: rgb(244 244 245 / 0.45);
+  --input: rgb(244 244 245 / 0.55);
+  --muted-foreground: #d4d4d8;
+  --sidebar-border: rgb(244 244 245 / 0.4);
 }
 
 html.zk-high-contrast.light {
-  --border: #5b7897;
-  --input: #466684;
-  --muted-foreground: #314b66;
-  --sidebar-border: #5b7897;
+  --border: #4b5563;
+  --input: #374151;
+  --muted-foreground: #374151;
+  --sidebar-border: #4b5563;
 }
 
 .zk-reduce-motion *,
@@ -782,4 +911,10 @@ html.zk-high-contrast.light {
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oled-ambient::before {
+    animation: none !important;
+  }
 }

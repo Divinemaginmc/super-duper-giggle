@@ -1,8 +1,8 @@
 # Dream >128 confirmed-memory backfill — isolated closeout (2026-09-21)
 
 ## Scope and origin
-- Research generation: user custom RikkaHub up244.0; upstream comparison 2.5.2. The actual Git baseline for this staged chain is `7b8c07971` (C0/C2 eight verified patches + Skill closeout + SubAgent closeout).
-- Only desktop worktree `H:\gbao_codex\rikkahub-dream-closeout-20260921` was edited; formal `H:\rikkahub-agent` retains the user's existing tracked modifications and was not merged/reset/cleaned. Do not use the user's phone.
+- Research generation: user custom VexiaHub up244.0; upstream comparison 2.5.2. The actual Git baseline for this staged chain is `7b8c07971` (C0/C2 eight verified patches + Skill closeout + SubAgent closeout).
+- Only desktop worktree `H:\gbao_codex\vexiahub-dream-closeout-20260921` was edited; formal `H:\vexiahub-agent` retains the user's existing tracked modifications and was not merged/reset/cleaned. Do not use the user's phone.
 - Extracted the old Codex candidate's MemoryDAO keyset query, DreamExperienceAdapters paging call, DreamMemoryTraversal helper, and three JVM traversal tests; added a new actual Android Room persistence test. No other old-worktree changes were copied.
 
 ## Production correctness change
@@ -22,4 +22,4 @@
 - No formal repo integration or production APK release is claimed. Next separate task: C2 actual Android receiver -> AgentRun ledger -> ChatService integration faults; restore/backup v49-v50, Learning sparse outbox, and Full/Slim APK remain pending. Migrate patches into the user's formal dirty branch only after checking those existing edits and agreeing on an integration plan.
 
 ## Handoff
-- Export a separate single Dream commit patch based on `7b8c07971` and verify it replays to an identical Git tree in a clean worktree. The exported patch directory is `H:\G宝的升级路程\RikkaHub官方对照\20260921_Dream_closeout_patches`; its delivery.json records exact commit/tree/patch hash. The verification logs and XML remain in the isolated build directory above.
+- Export a separate single Dream commit patch based on `7b8c07971` and verify it replays to an identical Git tree in a clean worktree. The exported patch directory is `H:\G宝的升级路程\VexiaHub官方对照\20260921_Dream_closeout_patches`; its delivery.json records exact commit/tree/patch hash. The verification logs and XML remain in the isolated build directory above.

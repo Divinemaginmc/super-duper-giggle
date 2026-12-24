@@ -1,0 +1,346 @@
+package me.rerere.vexiahub.ui.components.richtext
+
+import android.graphics.BitmapFactory
+import android.util.Base64
+import android.webkit.JavascriptInterface
+import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.dokar.sonner.ToastType
+import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.Download01
+import me.rerere.hugeicons.stroke.View
+import me.rerere.vexiahub.R
+import me.rerere.vexiahub.Screen
+import me.rerere.vexiahub.ui.components.webview.WebView
+import me.rerere.vexiahub.ui.components.webview.MERMAID_ASSET_PATH
+import me.rerere.vexiahub.ui.components.webview.MERMAID_RENDERER_MARKER
+import me.rerere.vexiahub.ui.components.webview.VEXIAHUB_LOCAL_ORIGIN
+import me.rerere.vexiahub.ui.components.webview.rememberWebViewState
+import me.rerere.vexiahub.ui.components.webview.rememberVexiaHubAssetWebViewClient
+import me.rerere.vexiahub.ui.context.LocalNavController
+import me.rerere.vexiahub.ui.context.LocalToaster
+import me.rerere.vexiahub.ui.theme.LocalDarkMode
+import me.rerere.vexiahub.utils.base64Encode
+import me.rerere.vexiahub.utils.escapeHtml
+import me.rerere.vexiahub.utils.exportImage
+import me.rerere.vexiahub.utils.toCssHex
+
+@Composable
+fun Mermaid(
+    code: String,
+    modifier: Modifier = Modifier,
+) {
+    val colorScheme = MaterialTheme.colorScheme
+    val darkMode = LocalDarkMode.current
+    val context = LocalContext.current
+    val activity = LocalActivity.current
+    val toaster = LocalToaster.current
+    val navController = LocalNavController.current
+
+    val jsInterface = remember {
+        MermaidInterface(
+            onExportImage = { base64Image ->
+                runCatching {
+                    activity?.let {
+                        try {
+                            val imageBytes = Base64.decode(base64Image, Base64.DEFAULT)
+                            val bitmap =
+                                BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
+                            context.exportImage(
+                                it,
+                                bitmap,
+                                "mermaid_${System.currentTimeMillis()}.png"
+                            )
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                        }
+                    }
+                    toaster.show(
+                        context.getString(R.string.mermaid_export_success),
+                        type = ToastType.Success
+                    )
+                }.onFailure {
+                    it.printStackTrace()
+                    toaster.show(
+                        context.getString(R.string.mermaid_export_failed),
+                        type = ToastType.Error
+                    )
+                }
+            }
+        )
+    }
+
+    val html = remember(code, colorScheme, darkMode) {
+        buildMermaidHtml(
+            code = code,
+            colorScheme = colorScheme,
+        )
+    }
+
+    val webViewState = rememberWebViewState(
+        data = html,
+        baseUrl = VEXIAHUB_LOCAL_ORIGIN,
+        mimeType = "text/html",
+        encoding = "UTF-8",
+        interfaces = mapOf(
+            "AndroidInterface" to jsInterface
+        ),
+        settings = {
+            builtInZoomControls = true
+            displayZoomControls = false
+            useWideViewPort = true
+            loadWithOverviewMode = true
+            allowFileAccess = false
+            allowContentAccess = false
+            blockNetworkLoads = true
+            javaScriptCanOpenWindowsAutomatically = false
+            setSupportMultipleWindows(false)
+        }
+    )
+    val restrictedClient = rememberVexiaHubAssetWebViewClient(
+        state = webViewState,
+        allowedPaths = setOf(MERMAID_ASSET_PATH),
+    )
+
+    Column(
+        modifier = modifier
+    ) {
+        WebView(
+            state = webViewState,
+            client = restrictedClient,
+            modifier = Modifier
+                .clip(RoundedCornerShape(4.dp))
+                .height(200.dp),
+        )
+
+        if (activity != null) {
+            Row(
+                modifier = Modifier
+                    .align(Alignment.End)
+                    .padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                IconButton(
+                    onClick = {
+                        navController.navigate(Screen.WebView(content = html.base64Encode()))
+                    },
+                ) {
+                    Icon(
+                        HugeIcons.View,
+                        contentDescription = "Preview"
+                    )
+                }
+                IconButton(
+                    onClick = {
+                        webViewState.webView?.evaluateJavascript(
+                            "exportSvgToPng();",
+                            null
+                        )
+                    },
+                ) {
+                    Icon(
+                        HugeIcons.Download01,
+                        contentDescription = stringResource(R.string.mermaid_export)
+                    )
+                }
+            }
+        }
+    }
+}
+
+private class MermaidInterface(
+    private val onExportImage: (String) -> Unit
+) {
+    @JavascriptInterface
+    fun exportImage(base64Image: String) {
+        onExportImage(base64Image)
+    }
+}
+
+private fun buildMermaidHtml(
+    code: String,
+    colorScheme: ColorScheme,
+): String {
+    val primaryColor = colorScheme.primaryContainer.toCssHex()
+    val secondaryColor = colorScheme.secondaryContainer.toCssHex()
+    val tertiaryColor = colorScheme.tertiaryContainer.toCssHex()
+    val background = colorScheme.background.toCssHex()
+    val surface = colorScheme.surface.toCssHex()
+    val onPrimary = colorScheme.onPrimaryContainer.toCssHex()
+    val onSecondary = colorScheme.onSecondaryContainer.toCssHex()
+    val onTertiary = colorScheme.onTertiaryContainer.toCssHex()
+    val onBackground = colorScheme.onBackground.toCssHex()
+    val errorColor = colorScheme.error.toCssHex()
+    val onErrorColor = colorScheme.onError.toCssHex()
+
+    return """
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="vexiahub-renderer" content="${MERMAID_RENDERER_MARKER}">
+            <meta name="viewport" content="width=1024">
+            <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'">
+            <script src="${MERMAID_ASSET_PATH}"></script>
+            <style>
+                body {
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    justify-content: center;
+                    background-color: ${background};
+                }
+                .mermaid {
+                    padding: 8px;
+                    width: fit-content;
+                    min-width: 100%;
+                }
+                .mermaid svg {
+                    background: transparent !important;
+                }
+                .render-error {
+                    color: ${errorColor};
+                    white-space: pre-wrap;
+                    padding: 8px;
+                }
+                .diagram-source {
+                    color: ${onBackground};
+                    white-space: pre-wrap;
+                    padding: 8px;
+                }
+            </style>
+        </head>
+        <body>
+            <div id="diagram" class="mermaid"></div>
+            <pre id="diagram-source" class="diagram-source">${code.escapeHtml()}</pre>
+            <pre id="render-error" class="render-error" hidden></pre>
+            <script>
+              mermaid.initialize({
+                    startOnLoad: false,
+                    securityLevel: 'strict',
+                    theme: 'base',
+                    themeVariables: {
+                        primaryColor: '${primaryColor}',
+                        primaryTextColor: '${onPrimary}',
+                        primaryBorderColor: '${primaryColor}',
+
+                        secondaryColor: '${secondaryColor}',
+                        secondaryTextColor: '${onSecondary}',
+                        secondaryBorderColor: '${secondaryColor}',
+
+                        tertiaryColor: '${tertiaryColor}',
+                        tertiaryTextColor: '${onTertiary}',
+                        tertiaryBorderColor: '${tertiaryColor}',
+
+                        background: '${background}',
+                        mainBkg: '${primaryColor}',
+                        secondBkg: '${secondaryColor}',
+
+                        lineColor: '${onBackground}',
+                        textColor: '${onBackground}',
+
+                        nodeBkg: '${surface}',
+                        nodeBorder: '${primaryColor}',
+                        clusterBkg: '${surface}',
+                        clusterBorder: '${primaryColor}',
+
+                        actorBorder: '${primaryColor}',
+                        actorBkg: '${surface}',
+                        actorTextColor: '${onBackground}',
+                        actorLineColor: '${primaryColor}',
+
+                        taskBorderColor: '${primaryColor}',
+                        taskBkgColor: '${primaryColor}',
+                        taskTextLightColor: '${onPrimary}',
+                        taskTextDarkColor: '${onBackground}',
+
+                        labelColor: '${onBackground}',
+                        errorBkgColor: '${errorColor}',
+                        errorTextColor: '${onErrorColor}'
+                    }
+              });
+
+              async function renderDiagram() {
+                const source = document.getElementById('diagram-source');
+                const target = document.getElementById('diagram');
+                const error = document.getElementById('render-error');
+                try {
+                    const result = await mermaid.render('vexiahub-mermaid-diagram', source.textContent);
+                    target.innerHTML = result.svg;
+                    source.hidden = true;
+                    error.hidden = true;
+                    if (result.bindFunctions) result.bindFunctions(target);
+                } catch (cause) {
+                    target.innerHTML = '';
+                    source.hidden = false;
+                    error.textContent = 'Mermaid render failed: ' + (cause && cause.message ? cause.message : String(cause));
+                    error.hidden = false;
+                }
+              }
+
+              window.exportSvgToPng = function() {
+                try {
+                    const svgElement = document.querySelector('#diagram svg');
+                    if (!svgElement) {
+                        AndroidInterface.exportImage('');
+                        return;
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+
+                    const svgRect = svgElement.getBoundingClientRect();
+                    const width = svgRect.width;
+                    const height = svgRect.height;
+
+                    const scaleFactor = window.devicePixelRatio * 2;
+                    canvas.width = width * scaleFactor;
+                    canvas.height = height * scaleFactor;
+
+                    const svgXml = new XMLSerializer().serializeToString(svgElement);
+                    const svgBase64 = btoa(unescape(encodeURIComponent(svgXml)));
+
+                    const img = new Image();
+                    img.onload = function() {
+                        ctx.fillStyle = '${background}';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                        ctx.font = '14px Arial';
+                        ctx.fillStyle = '${onBackground}';
+                        ctx.fillText('vexia-ai.com', 20, canvas.height - 10);
+
+                        const pngBase64 = canvas.toDataURL('image/png').split(',')[1];
+                        AndroidInterface.exportImage(pngBase64);
+                    };
+                    img.onerror = function(e) {
+                        AndroidInterface.exportImage('');
+                    }
+                    img.src = 'data:image/svg+xml;base64,' + svgBase64;
+                } catch (e) {
+                    AndroidInterface.exportImage('');
+                }
+              };
+              renderDiagram();
+            </script>
+        </body>
+        </html>
+    """.trimIndent()
+}

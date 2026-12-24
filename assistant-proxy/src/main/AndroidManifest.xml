@@ -9,7 +9,7 @@
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <service
-            android:name="me.rerere.rikkahub.assistantproxy.ProxyVoiceInteractionService"
+            android:name="me.rerere.vexiahub.assistantproxy.ProxyVoiceInteractionService"
             android:exported="true"
             android:label="@string/app_name"
             android:permission="android.permission.BIND_VOICE_INTERACTION"
@@ -23,12 +23,12 @@
         </service>
 
         <service
-            android:name="me.rerere.rikkahub.assistantproxy.ProxyVoiceSessionService"
+            android:name="me.rerere.vexiahub.assistantproxy.ProxyVoiceSessionService"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION" />
 
         <service
-            android:name="me.rerere.rikkahub.assistantproxy.ProxyNoOpRecognitionService"
+            android:name="me.rerere.vexiahub.assistantproxy.ProxyNoOpRecognitionService"
             android:exported="true"
             android:permission="android.permission.BIND_SPEECH_RECOGNITION"
             android:process=":voice_interactor">

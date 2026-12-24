@@ -55,7 +55,7 @@ internal fun computeLiteRtToolAuthorizationFingerprint(tools: List<Tool>): Strin
             add(schema.toByteArray(Charsets.UTF_8))
         }
     }
-    return strongFingerprint("rikkahub-litert-tool-authorization-v1", fields)
+    return strongFingerprint("vexiahub-litert-tool-authorization-v1", fields)
 }
 
 /** Pure canonical constructor kept separate so the complete background identity is JVM-testable. */
@@ -664,7 +664,7 @@ class LiteRtProvider(
         //
         // The SDK's MessageCallback.onMessage emits the CUMULATIVE response so far
         // (Gallery's `partialResult` is consumed via a REPLACE-the-content path). But
-        // RikkaHub's downstream chunk-handling APPENDS each Text part (see
+        // VexiaHub's downstream chunk-handling APPENDS each Text part (see
         // UIMessage.appendChunk in ai/ui/Message.kt: incoming Text parts are concatenated
         // onto the previous Text part). Emitting cumulative chunks straight through would
         // duplicate the response geometrically. So we hold the previous cumulative and

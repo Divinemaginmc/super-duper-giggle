@@ -1,6 +1,6 @@
 ---
 name: autonomous-agent
-description: Operating doctrine for a safe, persistent RikkaHub agent. Use the host's durable memory, tool directory, and redacted experience library rather than writing raw operational logs into the workspace.
+description: Operating doctrine for a safe, persistent VexiaHub agent. Use the host's durable memory, tool directory, and redacted experience library rather than writing raw operational logs into the workspace.
 auto_load: true
 ---
 

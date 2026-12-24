@@ -1,0 +1,21 @@
+version: 1
+
+ci:
+  failBelow: 70
+  failOnMissingTools: false
+
+# Existing legacy patterns are warnings; tighten to error as they are cleaned up
+rules:
+  ai-slop/swallowed-exception: warning
+  security/innerhtml: warning
+  security/hardcoded-secret: warning
+
+exclude:
+  - node_modules
+  - .git
+  - dist
+  - build
+  - coverage
+  - mika
+  - web/src/main/resources/static
+  - locale-tui/tests

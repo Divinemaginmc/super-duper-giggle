@@ -3,8 +3,8 @@
 ## 范围与基线
 
 - 产品代际研究基线：up244.0；官方对照：2.5.2。版本名中的 2.3.1 不用于判断研究起点。
-- 正式仓库 `H:/rikkahub-agent` 的 HEAD 为 `2c158adbc`，已有用户修改，未在此施工。
-- 本批工作树：`H:/gbao_codex/rikkahub-skill-closeout-20260920`。
+- 正式仓库 `H:/vexiahub-agent` 的 HEAD 为 `2c158adbc`，已有用户修改，未在此施工。
+- 本批工作树：`H:/gbao_codex/vexiahub-skill-closeout-20260920`。
 - 分支：`codex/skill-runner-closeout-20260920`，起点 `6e169cd51`，继承全部八份 C0/C2 补丁。
 - 仅提取旧工作树的 SkillTestRunner.kt、SkillTestRunnerTest.kt、未跟踪的 SkillTrackedOutcomeTest.kt，并单独补入 AppModule 的 FilesManager 注入。没有复制旧 AppModule 整文件、构建缓存或其他功能差异。
 
@@ -57,7 +57,7 @@
 
 ```powershell
 $filters = @(
-    'me.rerere.rikkahub.skills.*',
+    'me.rerere.vexiahub.skills.*',
     '*ExternalAutomationDispatcherTest', '*ExternalAutomationSetupContractTest',
     '*ExternalAutomationSetupGuardTest', '*ExternalAutomationTerminalReporterTest',
     '*ExternalHeadlessSetupContractTest', '*ExternalTrackedOutcomeTest',
@@ -79,7 +79,7 @@ foreach ($filter in $filters) { $gradleArguments += @('--tests', $filter) }
 
 ## 补丁交付
 
-本批独立提交包含两个生产文件、三个测试文件和本记录，必须应用在已验收八补丁的 `6e169cd51` 基线上。导出目录：`H:/G宝的升级路程/RikkaHub官方对照/20260920_Skill_closeout_patches`；证据归档：同级 `_verify/skill-closeout-20260920`。最终 commit、patch SHA-256 与干净重放 tree hash 记录在导出目录的 `delivery.json`。未合入正式 dirty 仓库，不生成/安装手机测试包。
+本批独立提交包含两个生产文件、三个测试文件和本记录，必须应用在已验收八补丁的 `6e169cd51` 基线上。导出目录：`H:/G宝的升级路程/VexiaHub官方对照/20260920_Skill_closeout_patches`；证据归档：同级 `_verify/skill-closeout-20260920`。最终 commit、patch SHA-256 与干净重放 tree hash 记录在导出目录的 `delivery.json`。未合入正式 dirty 仓库，不生成/安装手机测试包。
 
 ## 后续批次
 

@@ -1,0 +1,371 @@
+package me.rerere.vexiahub.ui.pages.assistant.detail
+
+import android.util.Log
+import androidx.core.net.toUri
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import me.rerere.vexiahub.data.datastore.Settings
+import me.rerere.vexiahub.data.datastore.SettingsStore
+import me.rerere.vexiahub.data.db.dao.MemoryV2Dao
+import me.rerere.vexiahub.data.db.entity.WorkspaceEntity
+import me.rerere.vexiahub.data.files.FilesManager
+import me.rerere.vexiahub.data.files.SkillManager
+import me.rerere.vexiahub.data.files.SkillMetadata
+import me.rerere.vexiahub.data.model.Assistant
+import me.rerere.vexiahub.data.model.AssistantMemory
+import me.rerere.vexiahub.data.model.Avatar
+import me.rerere.vexiahub.data.model.Tag
+import me.rerere.vexiahub.pet.PetOverlaySelection
+import me.rerere.vexiahub.pet.resolvePetProfileForPackage
+import me.rerere.vexiahub.assistant.SecondUserAuthorityState
+import me.rerere.vexiahub.data.repository.MemoryRepository
+import me.rerere.vexiahub.data.repository.ConversationRepository
+import me.rerere.vexiahub.data.repository.WorkspaceRepository
+import kotlin.uuid.Uuid
+
+private const val TAG = "AssistantDetailVM"
+
+class AssistantDetailVM(
+    private val id: String,
+    private val settingsStore: SettingsStore,
+    private val memoryRepository: MemoryRepository,
+    private val memoryV2Dao: MemoryV2Dao,
+    private val filesManager: FilesManager,
+    private val skillManager: SkillManager,
+    private val workspaceRepository: WorkspaceRepository,
+    private val conversationRepository: ConversationRepository,
+) : ViewModel() {
+    private val assistantId = Uuid.parse(id)
+
+    private val _skills = MutableStateFlow<List<SkillMetadata>>(emptyList())
+    val skills = _skills.asStateFlow()
+
+    init {
+        viewModelScope.launch(Dispatchers.IO) {
+            _skills.value = skillManager.listSkills()
+        }
+    }
+
+    val settings: StateFlow<Settings> =
+        settingsStore.settingsFlow.stateIn(viewModelScope, SharingStarted.Eagerly, Settings.dummy())
+
+    val mcpServerConfigs = settingsStore
+        .settingsFlow.map { settings ->
+            settings.mcpServers
+        }.stateIn(
+            scope = viewModelScope, started = SharingStarted.Eagerly, initialValue = emptyList()
+        )
+
+    val assistant: StateFlow<Assistant> = settingsStore
+        .settingsFlow
+        .map { settings ->
+            settings.assistants.find { it.id == assistantId } ?: Assistant()
+        }.stateIn(
+            scope = viewModelScope, started = SharingStarted.Eagerly, initialValue = Assistant()
+        )
+
+    val memories = assistant
+        .flatMapLatest { currentAssistant ->
+            if (currentAssistant.useGlobalMemory) {
+                memoryRepository.getGlobalMemoriesFlow()
+            } else {
+                memoryRepository.getMemoriesOfAssistantFlow(assistantId.toString())
+            }
+        }
+        .stateIn(
+            scope = viewModelScope, started = SharingStarted.Eagerly, initialValue = emptyList()
+        )
+
+    val providers = settingsStore
+        .settingsFlow
+        .map { settings ->
+            settings.providers
+        }.stateIn(
+            scope = viewModelScope, started = SharingStarted.Eagerly, initialValue = emptyList()
+        )
+
+    val tags = settingsStore
+        .settingsFlow
+        .map { settings ->
+            settings.assistantTags
+        }.stateIn(
+            scope = viewModelScope, started = SharingStarted.Eagerly, initialValue = emptyList()
+        )
+
+    val workspaces: StateFlow<List<WorkspaceEntity>> = workspaceRepository
+        .listFlow()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = emptyList(),
+        )
+
+    val pendingReviewCount = assistant
+        .flatMapLatest { currentAssistant ->
+            val scopeId = if (currentAssistant.useGlobalMemory) {
+                MemoryRepository.GLOBAL_MEMORY_ID
+            } else {
+                assistantId.toString()
+            }
+            memoryV2Dao.observePendingCandidateCount(scopeId)
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = 0,
+        )
+
+    val conversations = conversationRepository
+        .getConversationsOfAssistant(assistantId)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = emptyList(),
+        )
+
+    fun updateTags(tagIds: List<Uuid>, tags: List<Tag>) {
+        viewModelScope.launch {
+            val settings = settings.value
+            settingsStore.update(
+                settings = settings.copy(
+                    assistantTags = tags
+                )
+            )
+            update(
+                assistant.value.copy(
+                    tags = tagIds.toList()
+                )
+            )
+            Log.d(TAG, "updateTags: ${tagIds.joinToString(",")}")
+            cleanupUnusedTags()
+        }
+    }
+
+    fun cleanupUnusedTags() {
+        viewModelScope.launch {
+            val settings = settings.value
+            val validTagIds = settings.assistantTags.map { it.id }.toSet()
+
+            // 清理 assistant 中的无效 tag id
+            val cleanedAssistants = settings.assistants.map { assistant ->
+                val validTags = assistant.tags.filter { tagId ->
+                    validTagIds.contains(tagId)
+                }
+                if (validTags.size != assistant.tags.size) {
+                    assistant.copy(tags = validTags)
+                } else {
+                    assistant
+                }
+            }
+
+            // 获取清理后的 assistant 中使用的 tag id
+            val usedTagIds = cleanedAssistants.flatMap { it.tags }.toSet()
+
+            // 清理未使用的 tags
+            val cleanedTags = settings.assistantTags.filter { tag ->
+                usedTagIds.contains(tag.id)
+            }
+
+            // 检查是否需要更新
+            val needUpdateAssistants = cleanedAssistants != settings.assistants
+            val needUpdateTags = cleanedTags.size != settings.assistantTags.size
+
+            if (needUpdateAssistants || needUpdateTags) {
+                settingsStore.update(
+                    settings = settings.copy(
+                        assistants = cleanedAssistants,
+                        assistantTags = cleanedTags
+                    )
+                )
+            }
+        }
+    }
+
+    fun update(assistant: Assistant) {
+        viewModelScope.launch {
+            val settings = settings.value
+            settingsStore.update(
+                settings = settings.copy(
+                    assistants = settings.assistants.map {
+                        if (it.id == assistant.id) {
+                            checkAvatarDelete(old = it, new = assistant) // 删除旧头像
+                            checkBackgroundDelete(old = it, new = assistant) // 删除旧背景
+                            assistant
+                        } else {
+                            it
+                        }
+                    })
+            )
+        }
+    }
+
+    /**
+     * Atomic transform-based update for the active assistant. Use this for any rapid
+     * mutator (per-tool toggles, per-skill toggles, per-MCP toggles) where two taps in
+     * quick succession would otherwise both snapshot the SAME stale Assistant from
+     * `assistant.value` — last writer winning would silently drop the earlier toggle.
+     *
+     * The transform runs INSIDE [SettingsStore.update]'s mutex so concurrent calls
+     * serialise; each transform sees the result of the previous one. Avatar / background
+     * cleanup runs against the genuinely-prior assistant (read inside the lock).
+     */
+    fun updateAssistant(transform: (Assistant) -> Assistant) {
+        updateAssistantAfter(transform)
+    }
+
+    fun updateAssistantAfter(
+        transform: (Assistant) -> Assistant,
+        afterUpdate: (() -> Unit)? = null,
+    ) {
+        viewModelScope.launch {
+            settingsStore.update { current ->
+                val prior = current.assistants.firstOrNull { it.id == assistantId }
+                    ?: return@update current
+                val next = transform(prior)
+                checkAvatarDelete(old = prior, new = next)
+                checkBackgroundDelete(old = prior, new = next)
+                current.copy(
+                    assistants = current.assistants.map {
+                        if (it.id == assistantId) next else it
+                    }
+                )
+            }
+            afterUpdate?.invoke()
+        }
+    }
+
+    /** Saves one assistant's visual draft and atomically makes it the sole global pet selection. */
+    fun updatePetSettingsAfter(
+        draft: Assistant,
+        afterUpdate: (() -> Unit)? = null,
+    ) {
+        viewModelScope.launch {
+            settingsStore.update { current ->
+                val prior = current.assistants.firstOrNull { it.id == assistantId }
+                    ?: return@update current
+                val next = draft.copy(id = prior.id)
+                checkAvatarDelete(old = prior, new = next)
+                checkBackgroundDelete(old = prior, new = next)
+                val selection = when {
+                    next.petEnabled && next.privilegedConversationId != null &&
+                        current.secondUserAuthority.normalized().let { authority ->
+                            authority.state == SecondUserAuthorityState.ACTIVE &&
+                                authority.assistantId == next.id &&
+                                authority.conversationId == next.privilegedConversationId
+                        } -> {
+                        val existing = current.petOverlaySelection
+                            ?.takeIf {
+                                it.ownerAssistantId == next.id &&
+                                    it.privilegedConversationId == next.privilegedConversationId
+                            }
+                        (existing ?: checkNotNull(PetOverlaySelection.fromLegacy(next))).copy(
+                            enabled = true,
+                            packageId = next.petPackageId,
+                            profileId = resolvePetProfileForPackage(
+                                previousPackageId = existing?.packageId,
+                                previousProfileId = existing?.profileId,
+                                nextPackageId = next.petPackageId,
+                            ),
+                            scale = next.petScale,
+                            animationFps = next.petAnimationFps,
+                            headBoundary = next.petHeadBoundary,
+                            bodyBoundary = next.petBodyBoundary,
+                            idlePoolEnabled = next.petIdlePoolEnabled,
+                        ).normalized()
+                    }
+                    current.petOverlaySelection?.ownerAssistantId == next.id ->
+                        current.petOverlaySelection.copy(enabled = false)
+                    else -> current.petOverlaySelection
+                }
+                current.copy(
+                    assistants = current.assistants.map { assistant ->
+                        when {
+                            assistant.id == assistantId -> next
+                            next.petEnabled -> assistant.copy(petEnabled = false)
+                            else -> assistant
+                        }
+                    },
+                    petOverlaySelection = selection,
+                )
+            }
+            afterUpdate?.invoke()
+        }
+    }
+
+    fun addMemory(memory: AssistantMemory) {
+        viewModelScope.launch {
+            val memoryAssistantId = if (assistant.value.useGlobalMemory) {
+                MemoryRepository.GLOBAL_MEMORY_ID
+            } else {
+                assistantId.toString()
+            }
+            memoryRepository.addMemory(
+                scopeId = memoryAssistantId,
+                content = memory.content,
+                originAssistantId = assistantId.toString(),
+            )
+        }
+    }
+
+    fun updateMemory(memory: AssistantMemory) {
+        viewModelScope.launch {
+            runCatching {
+                val memoryScopeId = requireNotNull(memory.scopeId) {
+                    "Memory scope is unavailable; refresh before editing"
+                }
+                memoryRepository.updateContent(
+                    scopeId = memoryScopeId,
+                    id = memory.id,
+                    content = memory.content,
+                    expectedRevision = memory.revision,
+                )
+            }.onFailure {
+                // The record may have been deleted (e.g. by the memory tool) between opening
+                // the editor and saving; don't crash the VM scope, the update is moot.
+                Log.e(TAG, "Failed to update memory #${memory.id}", it)
+            }
+        }
+    }
+
+    fun deleteMemory(memory: AssistantMemory) {
+        viewModelScope.launch {
+            val memoryScopeId = memory.scopeId ?: return@launch
+            memoryRepository.deleteMemory(
+                scopeId = memoryScopeId,
+                id = memory.id,
+                expectedRevision = memory.revision,
+            )
+        }
+    }
+
+    fun checkAvatarDelete(old: Assistant, new: Assistant) {
+        if (old.avatar is Avatar.Image && old.avatar != new.avatar) {
+            filesManager.deleteChatFiles(listOf(old.avatar.url.toUri()))
+        }
+    }
+
+    fun checkBackgroundDelete(old: Assistant, new: Assistant) {
+        val oldBackground = old.background
+        val newBackground = new.background
+
+        if (oldBackground != null && oldBackground != newBackground) {
+            try {
+                val oldUri = oldBackground.toUri()
+                if (oldUri.scheme == "content" || oldUri.scheme == "file") {
+                    filesManager.deleteChatFiles(listOf(oldUri))
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to delete background file: $oldBackground", e)
+            }
+        }
+    }
+}

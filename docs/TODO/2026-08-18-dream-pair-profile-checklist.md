@@ -1,4 +1,4 @@
-# RikkaHub Dream 双人画像实施清单
+# VexiaHub Dream 双人画像实施清单
 
 > 目标：把 Dream 从 Memory 派生整理器改成“斯啾伊 × 七七”的独立离线认知系统，并完成 User / Assistant / Relationship 三画像、独立 Experience Ledger、独立 Dream 时钟，以及七七可主动查看自己 Dream 的只读接口。
 
@@ -88,5 +88,5 @@
 
 - Room/KSP：`:app:kspDebugKotlin` → **BUILD SUCCESSFUL**。
 - Kotlin：`:app:compileDebugKotlin` → **BUILD SUCCESSFUL**。
-- Dream JVM：`--tests "me.rerere.rikkahub.memory.dreaming.*"` → **210/210 通过**。
+- Dream JVM：`--tests "me.rerere.vexiahub.memory.dreaming.*"` → **210/210 通过**。
 - `git diff --check`：通过（仅 Windows 工作区 LF/CRLF 提示）。

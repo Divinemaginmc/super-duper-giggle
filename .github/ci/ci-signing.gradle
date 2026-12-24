@@ -1,0 +1,26 @@
+// CI-only init script: sign release APKs with a disposable debug keystore.
+// Without local.properties signing credentials, the release signingConfig has no
+// storeFile and :app:packageRelease fails. Using one shared CI keystore for every
+// signingConfig keeps the release app APK and release androidTest APK compatible.
+def keystorePath = System.getenv("CI_KEYSTORE_FILE")
+if (keystorePath) {
+    gradle.beforeProject { project ->
+        if (project.name == 'app') {
+            project.afterEvaluate {
+                def android = project.extensions.findByName('android')
+                if (android != null) {
+                    def ciStore = project.file(keystorePath)
+                    android.signingConfigs.configureEach {
+                        storeFile = ciStore
+                        storePassword = 'android'
+                        keyAlias = 'androiddebugkey'
+                        keyPassword = 'android'
+                    }
+                    android.buildTypes.configureEach {
+                        signingConfig = android.signingConfigs.getByName('release')
+                    }
+                }
+            }
+        }
+    }
+}

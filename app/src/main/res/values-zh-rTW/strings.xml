@@ -9,12 +9,12 @@
   <string name="accessibility_keep_alive_active">無障礙服務已啟用並受到保護。</string>
   <string name="accessibility_keep_alive_open_settings">無障礙設定</string>
   <string name="accessibility_keep_alive_privilege_required">自動復原需要 WRITE_SECURE_SETTINGS 或已授權的 Shizuku 服務。</string>
-  <string name="accessibility_keep_alive_recovering">正在復原 RikkaHub 無障礙服務…</string>
+  <string name="accessibility_keep_alive_recovering">正在復原 VexiaHub 無障礙服務…</string>
   <string name="accessibility_keep_alive_starting">正在啟動無障礙長期保護…</string>
   <string name="accessibility_keep_alive_stop">停止常駐</string>
   <string name="accessibility_keep_alive_title">無障礙保護</string>
   <string name="accessibility_keep_alive_waiting_for_bind">已啟用；正在等待 Android 重新連接服務。</string>
-  <string name="accessibility_service_summary">當大型語言模型使用螢幕自動化工具時，允許 RikkaHub 點選、滑動、捲動、讀取螢幕內容和截圖。</string>
+  <string name="accessibility_service_summary">當大型語言模型使用螢幕自動化工具時，允許 VexiaHub 點選、滑動、捲動、讀取螢幕內容和截圖。</string>
   <string name="add">添加</string>
   <string name="agent_runtime_execution_runtime_status">%1$s · %2$s</string>
   <string name="agent_runtime_plugin_name_version">%1$s · %2$s</string>
@@ -71,7 +71,7 @@
   <string name="agent_timing_tool_post_processing">後處理 %1$s</string>
   <string name="agent_timing_visible_not_observed">未觀察到</string>
   <string name="agent_timing_visible_pending">等待中</string>
-  <string name="app_name">RikkaHub Agent</string>
+  <string name="app_name">VexiaHub Agent</string>
   <string name="asr_button_content_description">語音辨識</string>
   <string name="asr_button_stop">停止</string>
   <string name="assistant_detail_basic_desc">設定名稱、頭像、模型與參數</string>
@@ -290,7 +290,7 @@
   <string name="assistant_page_local_tools_wifi_desc">讀取目前 Wi-Fi 連線（SSID、IP、訊號）。讀取 SSID 需要位置權限。</string>
   <string name="assistant_page_local_tools_wifi_title">Wi-Fi 資訊</string>
   <string name="assistant_page_local_tools_workflows_desc">讓助理建立由觸發器執行的自動化 — WiFi 連接、排程、地理圍欄、通知到達等。</string>
-  <string name="assistant_page_local_tools_workflows_hint_message">工作流程已啟用。某些觸發器類型需要開關無法請求的權限：\n\n• 地理圍欄（你到達某地）：設定 → 應用程式 → RikkaHub → 權限 → 位置 → 一律允許。\n• 通知到達：設定 → 應用程式 → 特殊存取權限 → 通知存取權 → 啟用 RikkaHub。\n• 應用程式啟動/關閉：設定 → 無障礙 → 啟用 RikkaHub。\n• 藍牙連接/中斷：在系統詢問時授予 BLUETOOTH_CONNECT。\n\n排程、WiFi、耳機、電源、螢幕開/關和電池觸發器開箱即用。當你建立需要額外設定的工作流程時，助理會即時提示。</string>
+  <string name="assistant_page_local_tools_workflows_hint_message">工作流程已啟用。某些觸發器類型需要開關無法請求的權限：\n\n• 地理圍欄（你到達某地）：設定 → 應用程式 → VexiaHub → 權限 → 位置 → 一律允許。\n• 通知到達：設定 → 應用程式 → 特殊存取權限 → 通知存取權 → 啟用 VexiaHub。\n• 應用程式啟動/關閉：設定 → 無障礙 → 啟用 VexiaHub。\n• 藍牙連接/中斷：在系統詢問時授予 BLUETOOTH_CONNECT。\n\n排程、WiFi、耳機、電源、螢幕開/關和電池觸發器開箱即用。當你建立需要額外設定的工作流程時，助理會即時提示。</string>
   <string name="assistant_page_local_tools_workflows_hint_title">工作流程需要額外設定</string>
   <string name="assistant_page_local_tools_workflows_title">工作流程</string>
   <string name="assistant_page_manage_memory_title">管理記憶</string>
@@ -754,7 +754,7 @@
   <string name="local_llm_download_cancel">取消</string>
   <string name="local_llm_download_continue">下載</string>
   <string name="local_llm_download_default">下載預設模型</string>
-  <string name="local_llm_download_message">RikkaHub 需要為此服務商下載一個入門模型。下載約 1.5 GB（Qwen2.5 1.5B Q8）。繼續？</string>
+  <string name="local_llm_download_message">VexiaHub 需要為此服務商下載一個入門模型。下載約 1.5 GB（Qwen2.5 1.5B Q8）。繼續？</string>
   <string name="local_llm_download_progress">正在下載… %1$d%%</string>
   <string name="local_llm_download_title">下載預設模型</string>
   <string name="local_llm_downloading_format">正在下載… %1$d%%（%2$s / %3$s）</string>
@@ -1119,7 +1119,7 @@
   <string name="relative_time_minutes_ago">%1$d 分鐘前</string>
   <string name="relative_time_seconds_ago">%1$d 秒前</string>
   <string name="render_with_webview">網頁視圖渲染</string>
-  <string name="rikkahub_provider_description">官方免費 AI 服務，使用用戶贊助資金為新用戶提供部分免費模型作為備用，無需 API 金鑰。具有嚴格速率限制，若您已購買自己的提供者，請盡量使用自有提供者。</string>
+  <string name="vexiahub_provider_description">官方免費 AI 服務，使用用戶贊助資金為新用戶提供部分免費模型作為備用，無需 API 金鑰。具有嚴格速率限制，若您已購買自己的提供者，請盡量使用自有提供者。</string>
   <string name="runtime_diagnostic_context_broker_no_runs">此應用程式程序中尚無上下文收集器執行記錄。</string>
   <string name="runtime_diagnostic_context_broker_summary">最近執行：%1$d；來源：%2$s；省略：%3$s；字元：%4$d</string>
   <string name="runtime_diagnostic_context_broker_title">上下文收集器</string>
@@ -1438,7 +1438,7 @@
   <string name="setting_page_accessibility_desc">螢幕自動化服務的狀態、最近操作和截圖診斷。</string>
   <string name="setting_page_accessibility_diagnostics_section">診斷</string>
   <string name="setting_page_accessibility_keep_alive">保持無障礙啟用</string>
-  <string name="setting_page_accessibility_keep_alive_desc">執行前景監控；若 Android 中斷或停用 RikkaHub 無障礙服務，則只復原 RikkaHub。</string>
+  <string name="setting_page_accessibility_keep_alive_desc">執行前景監控；若 Android 中斷或停用 VexiaHub 無障礙服務，則只復原 VexiaHub。</string>
   <string name="setting_page_accessibility_no_actions">暫無最近操作。</string>
   <string name="setting_page_accessibility_open_settings">開啟無障礙設定</string>
   <string name="setting_page_accessibility_overlay_granted">顯示在其他應用程式上層：已授予</string>
@@ -1447,7 +1447,7 @@
   <string name="setting_page_accessibility_overlay_open_settings">授予顯示在其他應用程式上層</string>
   <string name="setting_page_accessibility_overlay_section">活動浮動視窗</string>
   <string name="setting_page_accessibility_recent_section">最近操作</string>
-  <string name="setting_page_accessibility_status_help">RikkaHub 需要無障礙權限來為大型語言模型執行點選、滑動和讀取螢幕。開啟 設定 → 無障礙 → 已安裝的應用程式 → RikkaHub 並開啟它。</string>
+  <string name="setting_page_accessibility_status_help">VexiaHub 需要無障礙權限來為大型語言模型執行點選、滑動和讀取螢幕。開啟 設定 → 無障礙 → 已安裝的應用程式 → VexiaHub 並開啟它。</string>
   <string name="setting_page_accessibility_status_not_running">服務：未執行</string>
   <string name="setting_page_accessibility_status_running">服務：執行中</string>
   <string name="setting_page_accessibility_status_section">狀態</string>
@@ -1512,7 +1512,7 @@
   <string name="setting_page_notifications_recent_empty">尚未擷取任何通知。</string>
   <string name="setting_page_notifications_recent_section">最近活動</string>
   <string name="setting_page_notifications_status_connected">服務：已連接</string>
-  <string name="setting_page_notifications_status_help">RikkaHub 需要通知存取權限來讀取傳入的通知。開啟 設定 → 通知存取權 → 通知存取權 並啟用 RikkaHub。</string>
+  <string name="setting_page_notifications_status_help">VexiaHub 需要通知存取權限來讀取傳入的通知。開啟 設定 → 通知存取權 → 通知存取權 並啟用 VexiaHub。</string>
   <string name="setting_page_notifications_status_not_connected">服務：未連接</string>
   <string name="setting_page_notifications_status_section">狀態</string>
   <string name="setting_page_notifications_whitelist_help">其通知會自動轉發到你預設 Telegram 聊天的應用程式。留空 = 不轉發任何內容。在選擇器中逐個開關應用程式。</string>
@@ -1528,7 +1528,7 @@
   <string name="setting_page_notifications_whitelist_summary_n_plural">%1$d 個應用程式已加入白名單</string>
   <string name="setting_page_notifications_whitelist_summary_zero">無白名單應用程式</string>
   <string name="setting_page_permissions">權限</string>
-  <string name="setting_page_permissions_desc">自動探索的 RikkaHub 使用的所有權限清單，每項都有一鍵授予按鈕。</string>
+  <string name="setting_page_permissions_desc">自動探索的 VexiaHub 使用的所有權限清單，每項都有一鍵授予按鈕。</string>
   <string name="setting_page_permissions_group_auto">自動授予</string>
   <string name="setting_page_permissions_group_runtime">執行階段權限</string>
   <string name="setting_page_permissions_group_services">服務與整合</string>
@@ -1603,7 +1603,7 @@
   <string name="setting_page_search_title">搜尋服務</string>
   <string name="setting_page_share">分享</string>
   <string name="setting_page_share_desc">分享本APP給朋友</string>
-  <string name="setting_page_share_text">RikkaHub - 開源安卓AI助手\n\n官網: https://rikka-ai.com/</string>
+  <string name="setting_page_share_text">VexiaHub - 開源安卓AI助手\n\n官網: https://vexia-ai.com/</string>
   <string name="setting_page_sponsor_alert_confirm">捐款</string>
   <string name="setting_page_sponsor_alert_desc">您已啟動應用程式超過 100 次！如果您喜歡使用它，請考慮支持開發者。</string>
   <string name="setting_page_sponsor_alert_dismiss">稍後再說</string>
@@ -1612,7 +1612,7 @@
   <string name="setting_page_system_assistant_desc">設定固定第二使用者入口和 Android 助理角色。</string>
   <string name="setting_page_telegram">Telegram 機器人</string>
   <string name="setting_page_telegram_battery_already_ok">已從電池最佳化中加入白名單。</string>
-  <string name="setting_page_telegram_battery_desc">螢幕關閉時，激進的 OEM 系統（小米、OPPO、一加、Vivo）會切斷非白名單應用程式的網路。機器人只能在偶爾的維護時段投遞訊息。點選將 RikkaHub 加入白名單。</string>
+  <string name="setting_page_telegram_battery_desc">螢幕關閉時，激進的 OEM 系統（小米、OPPO、一加、Vivo）會切斷非白名單應用程式的網路。機器人只能在偶爾的維護時段投遞訊息。點選將 VexiaHub 加入白名單。</string>
   <string name="setting_page_telegram_battery_needed">電池最佳化：未加入白名單 - 點選修復</string>
   <string name="setting_page_telegram_battery_ok">電池最佳化：已加入白名單</string>
   <string name="setting_page_telegram_boot_note">啟動後，機器人也會在裝置開機時自動啟動。</string>
@@ -1650,7 +1650,7 @@
   <string name="setting_page_web_server">Web伺服器</string>
   <string name="setting_page_web_server_address_note">位址備註</string>
   <string name="setting_page_web_server_address_note_desc">LAN 位址：使用裝置 WiFi IP，可供同一網路上的其他裝置存取。行動數據無法使用。\n本機位址：使用 localhost，僅供本裝置存取。\nmDNS 位址：使用 .local 主機名稱，可供同一網路上的其他裝置透過名稱存取，無需知道 IP。</string>
-  <string name="setting_page_web_server_desc">允許您透過網頁存取 RikkaHub</string>
+  <string name="setting_page_web_server_desc">允許您透過網頁存取 VexiaHub</string>
   <string name="setting_page_web_server_error">錯誤</string>
   <string name="setting_page_web_server_jwt_enable">啟用身分驗證</string>
   <string name="setting_page_web_server_jwt_enable_desc">存取網頁介面時需要密碼驗證</string>
@@ -1702,7 +1702,7 @@
   <string name="setting_page_workflows_subtitle_ran_success">執行於 %1$s • 成功</string>
   <string name="setting_page_workflows_subtitle_when">時間：%1$s</string>
   <string name="setting_provider_aicore_release_stage">發布階段</string>
-  <string name="setting_provider_aicore_status_help">在裝置本地執行。需要安裝了 AICore 應用程式的 Pixel 8/9/10，並且加入 GenAI Prompt-API 搶先體驗計畫（單獨的選擇加入）。如果你在首次執行時看到 ErrorCode 606 / FEATURE_NOT_FOUND，表示你安裝了 AICore 但沒有 Prompt-API 通道 — 透過 GenAI Prompt-API 搶先體驗表單申請存取權限，然後重新開機。透過提示工程支援工具呼叫 — Gemini Nano 發出 &lt;tool_call&gt; 標記，由 RikkaHub 解析並派發。</string>
+  <string name="setting_provider_aicore_status_help">在裝置本地執行。需要安裝了 AICore 應用程式的 Pixel 8/9/10，並且加入 GenAI Prompt-API 搶先體驗計畫（單獨的選擇加入）。如果你在首次執行時看到 ErrorCode 606 / FEATURE_NOT_FOUND，表示你安裝了 AICore 但沒有 Prompt-API 通道 — 透過 GenAI Prompt-API 搶先體驗表單申請存取權限，然後重新開機。透過提示工程支援工具呼叫 — Gemini Nano 發出 &lt;tool_call&gt; 標記，由 VexiaHub 解析並派發。</string>
   <string name="setting_provider_delete_body">這將永久移除 %1$s 及其所有已設定的模型。你可以稍後重新新增。</string>
   <string name="setting_provider_delete_cancel">取消</string>
   <string name="setting_provider_delete_confirm">移除</string>
@@ -1931,9 +1931,9 @@
   <string name="stats_page_total_messages">總訊息</string>
   <string name="stop">停止</string>
   <string name="system_assistant_accessibility_settings_available">無障礙設定可用</string>
-  <string name="system_assistant_activation_active">RikkaHub 已成為目前的語音互動服務。MagicOS 仍由榮耀控制導覽列/Home 與電源鍵；請使用音量雙鍵或已設定的 AI 鍵。</string>
-  <string name="system_assistant_activation_hint">選擇 RikkaHub 後，可透過導覽列助理手勢或長按電源鍵喚起。持續更長時間按住電源鍵仍會開啟電源選單。</string>
-  <string name="system_assistant_activation_oem_limited">RikkaHub 尚未成為目前的語音互動服務。請先完成系統助理選擇，期間可使用固定聊天捷徑。</string>
+  <string name="system_assistant_activation_active">VexiaHub 已成為目前的語音互動服務。MagicOS 仍由榮耀控制導覽列/Home 與電源鍵；請使用音量雙鍵或已設定的 AI 鍵。</string>
+  <string name="system_assistant_activation_hint">選擇 VexiaHub 後，可透過導覽列助理手勢或長按電源鍵喚起。持續更長時間按住電源鍵仍會開啟電源選單。</string>
+  <string name="system_assistant_activation_oem_limited">VexiaHub 尚未成為目前的語音互動服務。請先完成系統助理選擇，期間可使用固定聊天捷徑。</string>
   <string name="system_assistant_close">關閉</string>
   <string name="system_assistant_copy_diagnostics">複製 ADB 診斷資訊</string>
   <string name="system_assistant_diagnostics_copied">診斷摘要已複製</string>
@@ -1977,13 +1977,13 @@
   <string name="system_assistant_open_fixed_target">開啟固定的第二使用者聊天</string>
   <string name="system_assistant_open_settings">開啟預設助理設定</string>
   <string name="system_assistant_overlay_hint">輸入要交給固定第二使用者助理的要求。</string>
-  <string name="system_assistant_overlay_title">RikkaHub 第二使用者</string>
+  <string name="system_assistant_overlay_title">VexiaHub 第二使用者</string>
   <string name="system_assistant_owner_user_required">系統助理僅供裝置擁有者（使用者 0）使用。</string>
   <string name="system_assistant_queue_full">助理佇列已滿。</string>
   <string name="system_assistant_queue_paused">佇列已暫停</string>
   <string name="system_assistant_queue_pending">%1$d 項排隊中</string>
   <string name="system_assistant_ready">就緒</string>
-  <string name="system_assistant_request_role">將 RikkaHub 設為預設助理</string>
+  <string name="system_assistant_request_role">將 VexiaHub 設為預設助理</string>
   <string name="system_assistant_restore_desc">在「輔助應用程式和語音輸入」中，開啟「輔助應用程式」並選擇 MagicVoice / YOYO。「語音輸入」請保留 YOYO 或其他真正的語音辨識器。原始元件：%1$s</string>
   <string name="system_assistant_restore_disabled_desc">相容性切換已在擁有者 user 0 中停用 MagicVoice。請開啟其應用程式資訊並點按「啟用」；不會清除任何應用程式資料。然後返回此頁，將 MagicVoice 選為助理。原元件：%1$s</string>
   <string name="system_assistant_restore_missing_desc">擁有者 user 0 中未安裝 MagicVoice。變更助理前，請先還原已記錄的 ADB 快照。原元件：%1$s</string>
@@ -1996,7 +1996,7 @@
   <string name="system_assistant_service_declared">已宣告語音互動服務</string>
   <string name="system_assistant_settings_intro">選擇要接收系統助理要求的第二使用者對話所屬助理。變更預設助理前，Android 一律會要求確認。</string>
   <string name="system_assistant_settings_title">系統助理</string>
-  <string name="system_assistant_shortcut_desc">在 MagicOS 上，請將無障礙快捷方式選為「系統助理」。同時長按兩個音量鍵即可顯示 RikkaHub 浮層。此快捷服務無法讀取視窗、執行手勢或截圖。</string>
+  <string name="system_assistant_shortcut_desc">在 MagicOS 上，請將無障礙快捷方式選為「系統助理」。同時長按兩個音量鍵即可顯示 VexiaHub 浮層。此快捷服務無法讀取視窗、執行手勢或截圖。</string>
   <string name="system_assistant_shortcut_selected">音量鍵快捷方式指向系統助理</string>
   <string name="system_assistant_shortcut_service_declared">助理快捷服務已宣告</string>
   <string name="system_assistant_shortcut_service_enabled">助理快捷服務已啟用</string>
@@ -2012,11 +2012,11 @@
   <string name="system_assistant_target_conversation_unconfigured">此助理尚未設定第二使用者對話。</string>
   <string name="system_assistant_target_not_selected">請先選擇一個助理。</string>
   <string name="system_assistant_target_ready">已就緒：%1$s · %2$s</string>
-  <string name="system_assistant_test_current_entry">顯示 RikkaHub 助理浮層</string>
+  <string name="system_assistant_test_current_entry">顯示 VexiaHub 助理浮層</string>
   <string name="system_assistant_test_invocation">測試導覽列/電源鍵助理</string>
   <string name="system_assistant_unlock_required">請先解鎖裝置，再使用系統助理。</string>
   <string name="system_assistant_view_approval">查看授權</string>
-  <string name="system_assistant_voice_input_warning">只變更「輔助應用程式」。「語音輸入」請保留 YOYO 或其他真正的語音辨識器；不要在其中選擇 RikkaHub Agent。</string>
+  <string name="system_assistant_voice_input_warning">只變更「輔助應用程式」。「語音輸入」請保留 YOYO 或其他真正的語音辨識器；不要在其中選擇 VexiaHub Agent。</string>
   <string name="tag_input_dialog_create_new">創建新標籤</string>
   <string name="tag_input_dialog_existing_tags">現有標籤</string>
   <string name="tag_input_dialog_label">標籤名稱</string>

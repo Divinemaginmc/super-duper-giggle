@@ -1,0 +1,11 @@
+// CI-only init script: web/build.gradle.kts invokes `bun install --frozen-lockfile`
+// in web-ui/, but the repository ships a pnpm lockfile there (and no bun.lock).
+// Use pnpm for the install task in CI so release builds work without bun.
+gradle.projectsEvaluated {
+    def web = rootProject.findProject(':web')
+    if (web != null) {
+        web.tasks.named('installWebUiDeps') {
+            commandLine('pnpm', 'install', '--frozen-lockfile')
+        }
+    }
+}

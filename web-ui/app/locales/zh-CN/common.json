@@ -125,10 +125,10 @@
     "web_session_open": "未设置密码",
     "clear_session": "清除网页会话",
     "brand_caption": "Vexia Studio · 2026 版本",
-    "appearance_description": "自定义 Zovex Kaze 的外观与风格。",
+    "appearance_description": "自定义 Vexia 的外观与风格。",
     "assistants_description": "选择处理对话的助手。",
     "providers_description": "当前助手使用的模型与服务商。",
     "web_access_description": "管理内置网页客户端的访问权限。",
-    "about_description": "Zovex Kaze — 来自 Vexia Studio 的 AI 伴侣。"
+    "about_description": "Vexia — 来自 Vexia Studio 的 AI 伴侣。"
   }
 }

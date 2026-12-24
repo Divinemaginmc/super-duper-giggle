@@ -13,11 +13,11 @@ plugins {
 }
 
 android {
-    namespace = "me.rerere.rikkahub"
+    namespace = "me.rerere.vexiahub"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "me.rerere.rikkahub"
+        applicationId = "me.rerere.vexiahub"
         minSdk = 26
         targetSdk = 37
         versionCode = 192
@@ -54,7 +54,7 @@ android {
 
     signingConfigs {
         val configuredDebugStore = localProperties.getProperty("debugStoreFile")
-            ?: System.getenv("RIKKAHUB_DEBUG_KEYSTORE")
+            ?: System.getenv("VEXIAHUB_DEBUG_KEYSTORE")
         val debugStoreFile = configuredDebugStore?.let(::file)
             ?: file("${System.getProperty("user.home")}/.android/debug.keystore")
         if (debugStoreFile.isFile) {

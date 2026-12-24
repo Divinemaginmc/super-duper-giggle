@@ -54,7 +54,7 @@ val buildWebUi = tasks.register<Exec>("buildWebUi") {
 }
 
 android {
-    namespace = "me.rerere.rikkahub.web"
+    namespace = "me.rerere.vexiahub.web"
     compileSdk {
         version = release(37)
     }

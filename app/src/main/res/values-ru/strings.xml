@@ -9,12 +9,12 @@
   <string name="accessibility_keep_alive_active">Служба специальных возможностей активна и защищена.</string>
   <string name="accessibility_keep_alive_open_settings">Настройки специальных возможностей</string>
   <string name="accessibility_keep_alive_privilege_required">Для восстановления требуется WRITE_SECURE_SETTINGS или авторизованная служба Shizuku.</string>
-  <string name="accessibility_keep_alive_recovering">Восстановление службы специальных возможностей RikkaHub…</string>
+  <string name="accessibility_keep_alive_recovering">Восстановление службы специальных возможностей VexiaHub…</string>
   <string name="accessibility_keep_alive_starting">Запуск постоянной защиты службы специальных возможностей…</string>
   <string name="accessibility_keep_alive_stop">Остановить поддержку</string>
   <string name="accessibility_keep_alive_title">Защита специальных возможностей</string>
   <string name="accessibility_keep_alive_waiting_for_bind">Служба включена; ожидается повторное подключение Android.</string>
-  <string name="accessibility_service_summary">Позволяет RikkaHub нажимать, проводить, прокручивать, читать содержимое экрана и делать снимки экрана, когда LLM использует инструменты автоматизации экрана.</string>
+  <string name="accessibility_service_summary">Позволяет VexiaHub нажимать, проводить, прокручивать, читать содержимое экрана и делать снимки экрана, когда LLM использует инструменты автоматизации экрана.</string>
   <string name="add">Добавить</string>
   <string name="agent_runtime_execution_runtime_status">%1$s · %2$s</string>
   <string name="agent_runtime_plugin_name_version">%1$s · %2$s</string>
@@ -71,7 +71,7 @@
   <string name="agent_timing_tool_post_processing">Постобработка %1$s</string>
   <string name="agent_timing_visible_not_observed">Не наблюдалось</string>
   <string name="agent_timing_visible_pending">Ожидание</string>
-  <string name="app_name">RikkaHub Agent</string>
+  <string name="app_name">VexiaHub Agent</string>
   <string name="asr_button_content_description">Распознавание речи</string>
   <string name="asr_button_stop">Стоп</string>
   <string name="assistant_detail_basic_desc">Настройте имя, аватар, модель и параметры</string>
@@ -290,7 +290,7 @@
   <string name="assistant_page_local_tools_wifi_desc">Чтение текущего подключения Wi-Fi (SSID, IP, сигнал). Для SSID требуется разрешение на местоположение.</string>
   <string name="assistant_page_local_tools_wifi_title">Сведения о Wi-Fi</string>
   <string name="assistant_page_local_tools_workflows_desc">Позволяет ассистенту создавать автоматизации, запускаемые по триггерам — подключение WiFi, расписание, геозона, приход уведомления и другое.</string>
-  <string name="assistant_page_local_tools_workflows_hint_message">Рабочие процессы включены. Некоторым типам триггеров нужны разрешения, которые переключатель не может запросить:\n\n• Геозоны (вы куда-то прибываете): Настройки → Приложения → RikkaHub → Разрешения → Местоположение → Разрешить всегда.\n• Приходит уведомление: Настройки → Приложения → Особый доступ → Доступ к уведомлениям → включить RikkaHub.\n• Запуск/закрытие приложений: Настройки → Специальные возможности → включить RikkaHub.\n• Подключение/отключение Bluetooth: предоставьте BLUETOOTH_CONNECT, когда система спросит.\n\nТриггеры расписания, WiFi, наушников, питания, включения/выключения экрана и батареи работают сразу. Ассистент укажет на любую дополнительную настройку в момент, когда вы создаёте рабочий процесс, которому она нужна.</string>
+  <string name="assistant_page_local_tools_workflows_hint_message">Рабочие процессы включены. Некоторым типам триггеров нужны разрешения, которые переключатель не может запросить:\n\n• Геозоны (вы куда-то прибываете): Настройки → Приложения → VexiaHub → Разрешения → Местоположение → Разрешить всегда.\n• Приходит уведомление: Настройки → Приложения → Особый доступ → Доступ к уведомлениям → включить VexiaHub.\n• Запуск/закрытие приложений: Настройки → Специальные возможности → включить VexiaHub.\n• Подключение/отключение Bluetooth: предоставьте BLUETOOTH_CONNECT, когда система спросит.\n\nТриггеры расписания, WiFi, наушников, питания, включения/выключения экрана и батареи работают сразу. Ассистент укажет на любую дополнительную настройку в момент, когда вы создаёте рабочий процесс, которому она нужна.</string>
   <string name="assistant_page_local_tools_workflows_hint_title">Рабочим процессам нужна доп. настройка</string>
   <string name="assistant_page_local_tools_workflows_title">Рабочие процессы</string>
   <string name="assistant_page_manage_memory_title">Управление памятью</string>
@@ -754,7 +754,7 @@
   <string name="local_llm_download_cancel">Отмена</string>
   <string name="local_llm_download_continue">Загрузить</string>
   <string name="local_llm_download_default">Загрузить модель по умолчанию</string>
-  <string name="local_llm_download_message">RikkaHub нужно загрузить стартовую модель для этого провайдера. Загрузка ~1,5 ГБ (Qwen2.5 1.5B Q8). Продолжить?</string>
+  <string name="local_llm_download_message">VexiaHub нужно загрузить стартовую модель для этого провайдера. Загрузка ~1,5 ГБ (Qwen2.5 1.5B Q8). Продолжить?</string>
   <string name="local_llm_download_progress">Загрузка… %1$d%%</string>
   <string name="local_llm_download_title">Загрузить модель по умолчанию</string>
   <string name="local_llm_downloading_format">Загрузка… %1$d%% (%2$s / %3$s)</string>
@@ -1119,7 +1119,7 @@
   <string name="relative_time_minutes_ago">%1$d мин назад</string>
   <string name="relative_time_seconds_ago">%1$d с назад</string>
   <string name="render_with_webview">Отображать в WebView</string>
-  <string name="rikkahub_provider_description">Официальный бесплатный AI-сервис, использующий средства спонсоров для предоставления новым пользователям бесплатных моделей в качестве резерва; API-ключ не требуется. Действуют строгие ограничения по частоте запросов. Если у вас есть собственный провайдер, используйте его по возможности.</string>
+  <string name="vexiahub_provider_description">Официальный бесплатный AI-сервис, использующий средства спонсоров для предоставления новым пользователям бесплатных моделей в качестве резерва; API-ключ не требуется. Действуют строгие ограничения по частоте запросов. Если у вас есть собственный провайдер, используйте его по возможности.</string>
   <string name="runtime_diagnostic_context_broker_no_runs">В этом процессе приложения еще не было запусков брокера контекста.</string>
   <string name="runtime_diagnostic_context_broker_summary">Последние запуски: %1$d; источники: %2$s; пропуски: %3$s; символы: %4$d</string>
   <string name="runtime_diagnostic_context_broker_title">Брокер контекста</string>
@@ -1438,7 +1438,7 @@
   <string name="setting_page_accessibility_desc">Статус, недавние действия и диагностика снимков экрана для службы автоматизации экрана.</string>
   <string name="setting_page_accessibility_diagnostics_section">Диагностика</string>
   <string name="setting_page_accessibility_keep_alive">Не отключать специальные возможности</string>
-  <string name="setting_page_accessibility_keep_alive_desc">Фоновый мониторинг восстанавливает только службу RikkaHub, если Android отключит её или разорвёт соединение.</string>
+  <string name="setting_page_accessibility_keep_alive_desc">Фоновый мониторинг восстанавливает только службу VexiaHub, если Android отключит её или разорвёт соединение.</string>
   <string name="setting_page_accessibility_no_actions">Пока нет недавних действий.</string>
   <string name="setting_page_accessibility_open_settings">Открыть настройки специальных возможностей</string>
   <string name="setting_page_accessibility_overlay_granted">Поверх других приложений: предоставлено</string>
@@ -1447,7 +1447,7 @@
   <string name="setting_page_accessibility_overlay_open_settings">Предоставить «Поверх других приложений»</string>
   <string name="setting_page_accessibility_overlay_section">Наложение активности</string>
   <string name="setting_page_accessibility_recent_section">Недавние действия</string>
-  <string name="setting_page_accessibility_status_help">RikkaHub нужно разрешение специальных возможностей для выполнения нажатий, проведений и чтения экрана для LLM. Откройте Настройки → Специальные возможности → Установленные приложения → RikkaHub и включите его.</string>
+  <string name="setting_page_accessibility_status_help">VexiaHub нужно разрешение специальных возможностей для выполнения нажатий, проведений и чтения экрана для LLM. Откройте Настройки → Специальные возможности → Установленные приложения → VexiaHub и включите его.</string>
   <string name="setting_page_accessibility_status_not_running">Служба: не работает</string>
   <string name="setting_page_accessibility_status_running">Служба: работает</string>
   <string name="setting_page_accessibility_status_section">Статус</string>
@@ -1512,7 +1512,7 @@
   <string name="setting_page_notifications_recent_empty">Пока не захвачено ни одного уведомления.</string>
   <string name="setting_page_notifications_recent_section">Недавняя активность</string>
   <string name="setting_page_notifications_status_connected">Служба: подключена</string>
-  <string name="setting_page_notifications_status_help">RikkaHub нужен доступ к уведомлениям для чтения входящих уведомлений. Откройте Настройки → Доступ к уведомлениям → Доступ к уведомлениям и включите RikkaHub.</string>
+  <string name="setting_page_notifications_status_help">VexiaHub нужен доступ к уведомлениям для чтения входящих уведомлений. Откройте Настройки → Доступ к уведомлениям → Доступ к уведомлениям и включите VexiaHub.</string>
   <string name="setting_page_notifications_status_not_connected">Служба: не подключена</string>
   <string name="setting_page_notifications_status_section">Статус</string>
   <string name="setting_page_notifications_whitelist_help">Приложения, уведомления которых автоматически пересылаются в ваш чат Telegram по умолчанию. Пусто = ничего не пересылается. Включайте или выключайте каждое приложение в списке выбора.</string>
@@ -1528,7 +1528,7 @@
   <string name="setting_page_notifications_whitelist_summary_n_plural">%1$d приложений в белом списке</string>
   <string name="setting_page_notifications_whitelist_summary_zero">Нет приложений в белом списке</string>
   <string name="setting_page_permissions">Разрешения</string>
-  <string name="setting_page_permissions_desc">Автоматически обнаруженный список всех разрешений, используемых RikkaHub, с кнопкой предоставления в одно нажатие для каждого.</string>
+  <string name="setting_page_permissions_desc">Автоматически обнаруженный список всех разрешений, используемых VexiaHub, с кнопкой предоставления в одно нажатие для каждого.</string>
   <string name="setting_page_permissions_group_auto">Предоставлены автоматически</string>
   <string name="setting_page_permissions_group_runtime">Разрешения времени выполнения</string>
   <string name="setting_page_permissions_group_services">Службы и интеграции</string>
@@ -1603,7 +1603,7 @@
   <string name="setting_page_search_title">Служба поиска</string>
   <string name="setting_page_share">Поделиться</string>
   <string name="setting_page_share_desc">Поделиться этим приложением с друзьями</string>
-  <string name="setting_page_share_text">RikkaHub — открытый Android-ассистент с ИИ\n\nСайт: https://rikka-ai.com/</string>
+  <string name="setting_page_share_text">VexiaHub — открытый Android-ассистент с ИИ\n\nСайт: https://vexia-ai.com/</string>
   <string name="setting_page_sponsor_alert_confirm">Пожертвовать</string>
   <string name="setting_page_sponsor_alert_desc">Вы запустили приложение более 100 раз! Если вам нравится им пользоваться, пожалуйста, поддержите разработчика.</string>
   <string name="setting_page_sponsor_alert_dismiss">Не сейчас</string>
@@ -1612,7 +1612,7 @@
   <string name="setting_page_system_assistant_desc">Настройте закреплённый вход второго пользователя и роль помощника Android.</string>
   <string name="setting_page_telegram">Telegram-бот</string>
   <string name="setting_page_telegram_battery_already_ok">Уже в белом списке оптимизации батареи.</string>
-  <string name="setting_page_telegram_battery_desc">При выключении экрана агрессивные OEM-прошивки (Xiaomi, OPPO, OnePlus, Vivo) отключают сеть для приложений не из белого списка. Бот сможет доставлять только во время редких окон обслуживания. Нажмите, чтобы добавить RikkaHub в белый список.</string>
+  <string name="setting_page_telegram_battery_desc">При выключении экрана агрессивные OEM-прошивки (Xiaomi, OPPO, OnePlus, Vivo) отключают сеть для приложений не из белого списка. Бот сможет доставлять только во время редких окон обслуживания. Нажмите, чтобы добавить VexiaHub в белый список.</string>
   <string name="setting_page_telegram_battery_needed">Оптимизация батареи: не в белом списке - нажмите для исправления</string>
   <string name="setting_page_telegram_battery_ok">Оптимизация батареи: в белом списке</string>
   <string name="setting_page_telegram_boot_note">После запуска бот также автоматически запускается при загрузке устройства.</string>
@@ -1652,7 +1652,7 @@
   <string name="setting_page_web_server_address_note_desc">LAN-адрес: использует IP-адрес устройства в Wi-Fi, доступен другим устройствам в той же сети. Недоступен при использовании мобильных данных.
 Локальный адрес: использует localhost, доступен только на этом устройстве.
 Адрес mDNS: использует имя хоста .local, доступен по имени с других устройств в той же сети без знания IP-адреса.</string>
-  <string name="setting_page_web_server_desc">Разрешить доступ к RikkaHub через веб</string>
+  <string name="setting_page_web_server_desc">Разрешить доступ к VexiaHub через веб</string>
   <string name="setting_page_web_server_error">Ошибка</string>
   <string name="setting_page_web_server_jwt_enable">Включить аутентификацию</string>
   <string name="setting_page_web_server_jwt_enable_desc">Требовать проверку пароля при доступе к веб-интерфейсу</string>
@@ -1704,7 +1704,7 @@
   <string name="setting_page_workflows_subtitle_ran_success">Запущен %1$s • Успех</string>
   <string name="setting_page_workflows_subtitle_when">Когда: %1$s</string>
   <string name="setting_provider_aicore_release_stage">Стадия выпуска</string>
-  <string name="setting_provider_aicore_status_help">На устройстве. Требуется Pixel 8/9/10 с установленным приложением AICore И регистрация в программе раннего доступа GenAI Prompt-API (отдельное согласие). Если при первом запуске вы видите ErrorCode 606 / FEATURE_NOT_FOUND, у вас установлен AICore, но нет канала Prompt-API — запросите доступ через форму раннего доступа GenAI Prompt-API, затем перезагрузитесь. Вызов инструментов поддерживается через инженерию запросов — Gemini Nano выдаёт разметку &lt;tool_call&gt;, которую RikkaHub разбирает и обрабатывает.</string>
+  <string name="setting_provider_aicore_status_help">На устройстве. Требуется Pixel 8/9/10 с установленным приложением AICore И регистрация в программе раннего доступа GenAI Prompt-API (отдельное согласие). Если при первом запуске вы видите ErrorCode 606 / FEATURE_NOT_FOUND, у вас установлен AICore, но нет канала Prompt-API — запросите доступ через форму раннего доступа GenAI Prompt-API, затем перезагрузитесь. Вызов инструментов поддерживается через инженерию запросов — Gemini Nano выдаёт разметку &lt;tool_call&gt;, которую VexiaHub разбирает и обрабатывает.</string>
   <string name="setting_provider_delete_body">Это навсегда удалит %1$s и все его настроенные модели. Вы сможете добавить его снова позже.</string>
   <string name="setting_provider_delete_cancel">Отмена</string>
   <string name="setting_provider_delete_confirm">Удалить</string>
@@ -1933,9 +1933,9 @@
   <string name="stats_page_total_messages">Всего сообщений</string>
   <string name="stop">Остановить</string>
   <string name="system_assistant_accessibility_settings_available">Настройки специальных возможностей доступны</string>
-  <string name="system_assistant_activation_active">RikkaHub является активной службой голосового взаимодействия. В MagicOS навигация/Home и кнопка питания остаются под управлением HONOR; используйте обе клавиши громкости или настроенную AI-кнопку.</string>
-  <string name="system_assistant_activation_hint">После выбора RikkaHub вызовите его жестом помощника на панели навигации или долгим нажатием кнопки питания. Ещё более долгое нажатие по-прежнему открывает меню питания.</string>
-  <string name="system_assistant_activation_oem_limited">RikkaHub не является активной службой голосового взаимодействия. Завершите выбор системного ассистента; до этого используйте ярлык закреплённого чата.</string>
+  <string name="system_assistant_activation_active">VexiaHub является активной службой голосового взаимодействия. В MagicOS навигация/Home и кнопка питания остаются под управлением HONOR; используйте обе клавиши громкости или настроенную AI-кнопку.</string>
+  <string name="system_assistant_activation_hint">После выбора VexiaHub вызовите его жестом помощника на панели навигации или долгим нажатием кнопки питания. Ещё более долгое нажатие по-прежнему открывает меню питания.</string>
+  <string name="system_assistant_activation_oem_limited">VexiaHub не является активной службой голосового взаимодействия. Завершите выбор системного ассистента; до этого используйте ярлык закреплённого чата.</string>
   <string name="system_assistant_close">Закрыть</string>
   <string name="system_assistant_copy_diagnostics">Копировать диагностику ADB</string>
   <string name="system_assistant_diagnostics_copied">Сводка диагностики скопирована</string>
@@ -1979,13 +1979,13 @@
   <string name="system_assistant_open_fixed_target">Открыть закреплённый чат второго пользователя</string>
   <string name="system_assistant_open_settings">Открыть настройки помощника по умолчанию</string>
   <string name="system_assistant_overlay_hint">Введите запрос для закреплённого помощника второго пользователя.</string>
-  <string name="system_assistant_overlay_title">RikkaHub — второй пользователь</string>
+  <string name="system_assistant_overlay_title">VexiaHub — второй пользователь</string>
   <string name="system_assistant_owner_user_required">Системный помощник доступен только владельцу устройства (пользователю 0).</string>
   <string name="system_assistant_queue_full">Очередь помощника заполнена.</string>
   <string name="system_assistant_queue_paused">Очередь приостановлена</string>
   <string name="system_assistant_queue_pending">В очереди: %1$d</string>
   <string name="system_assistant_ready">Готово</string>
-  <string name="system_assistant_request_role">Выбрать RikkaHub помощником по умолчанию</string>
+  <string name="system_assistant_request_role">Выбрать VexiaHub помощником по умолчанию</string>
   <string name="system_assistant_restore_desc">В разделе «Приложение-помощник и голосовой ввод» откройте «Приложение-помощник» и выберите MagicVoice / YOYO. Для «Голосового ввода» оставьте YOYO или другую настоящую службу распознавания. Исходный компонент: %1$s</string>
   <string name="system_assistant_restore_disabled_desc">При переключении совместимости MagicVoice был отключён для владельца user 0. Откройте сведения о приложении и нажмите «Включить»; данные приложения не удаляются. Затем вернитесь сюда и выберите MagicVoice в качестве помощника. Исходный компонент: %1$s</string>
   <string name="system_assistant_restore_missing_desc">MagicVoice не установлен для владельца user 0. Перед сменой помощника восстановите сохранённый снимок ADB. Исходный компонент: %1$s</string>
@@ -1998,7 +1998,7 @@
   <string name="system_assistant_service_declared">Служба голосового взаимодействия объявлена</string>
   <string name="system_assistant_settings_intro">Выберите помощника, чей чат второго пользователя будет получать запросы системного помощника. Перед сменой помощника по умолчанию Android всегда запрашивает подтверждение.</string>
   <string name="system_assistant_settings_title">Системный помощник</string>
-  <string name="system_assistant_shortcut_desc">В MagicOS выберите «Системный ассистент» для ярлыка специальных возможностей. Удерживайте обе клавиши громкости, чтобы показать панель RikkaHub. Эта служба не может читать окна, выполнять жесты или делать снимки экрана.</string>
+  <string name="system_assistant_shortcut_desc">В MagicOS выберите «Системный ассистент» для ярлыка специальных возможностей. Удерживайте обе клавиши громкости, чтобы показать панель VexiaHub. Эта служба не может читать окна, выполнять жесты или делать снимки экрана.</string>
   <string name="system_assistant_shortcut_selected">Клавиши громкости вызывают системного ассистента</string>
   <string name="system_assistant_shortcut_service_declared">Служба быстрого вызова ассистента объявлена</string>
   <string name="system_assistant_shortcut_service_enabled">Служба быстрого вызова ассистента включена</string>
@@ -2014,11 +2014,11 @@
   <string name="system_assistant_target_conversation_unconfigured">Для этого помощника не настроен чат второго пользователя.</string>
   <string name="system_assistant_target_not_selected">Сначала выберите помощника.</string>
   <string name="system_assistant_target_ready">Готово: %1$s · %2$s</string>
-  <string name="system_assistant_test_current_entry">Показать панель помощника RikkaHub</string>
+  <string name="system_assistant_test_current_entry">Показать панель помощника VexiaHub</string>
   <string name="system_assistant_test_invocation">Проверить вызов с панели навигации/кнопки питания</string>
   <string name="system_assistant_unlock_required">Разблокируйте устройство, чтобы использовать системного помощника.</string>
   <string name="system_assistant_view_approval">Просмотреть разрешение</string>
-  <string name="system_assistant_voice_input_warning">Изменяйте только «Приложение-помощник». Для «Голосового ввода» оставьте YOYO или другую настоящую службу распознавания; не выбирайте там RikkaHub Agent.</string>
+  <string name="system_assistant_voice_input_warning">Изменяйте только «Приложение-помощник». Для «Голосового ввода» оставьте YOYO или другую настоящую службу распознавания; не выбирайте там VexiaHub Agent.</string>
   <string name="tag_input_dialog_create_new">Создать новый тег</string>
   <string name="tag_input_dialog_existing_tags">Существующие теги</string>
   <string name="tag_input_dialog_label">Название тега</string>

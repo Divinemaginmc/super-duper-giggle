@@ -3,6 +3,9 @@ import { createContext, useContext, useEffect, useState } from "react";
 export type ThemeMode = "dark" | "light" | "system";
 export type Theme = ThemeMode;
 export type ColorTheme = "default" | "claude" | "t3-chat" | "mono" | "bubblegum" | "custom";
+export type AmbientAccent = "cyan" | "violet" | "coral";
+
+export const AMBIENT_ACCENTS: AmbientAccent[] = ["cyan", "violet", "coral"];
 
 export const COLOR_THEMES: ColorTheme[] = [
   "default",
@@ -16,9 +19,10 @@ export const COLOR_THEMES: ColorTheme[] = [
 const COLOR_THEME_STORAGE_SUFFIX = "-color";
 const CUSTOM_THEME_LIGHT_STORAGE_SUFFIX = "-custom-light";
 const CUSTOM_THEME_DARK_STORAGE_SUFFIX = "-custom-dark";
-const CUSTOM_THEME_STYLE_ID = "rikkahub-custom-theme";
-const HIGH_CONTRAST_STORAGE_KEY = "zk-high-contrast";
-const REDUCE_MOTION_STORAGE_KEY = "zk-reduce-motion";
+const CUSTOM_THEME_STYLE_ID = "vexiahub-custom-theme";
+const AMBIENT_STORAGE_KEY = "vexia-ambient";
+const HIGH_CONTRAST_STORAGE_KEY = "vexia-high-contrast";
+const REDUCE_MOTION_STORAGE_KEY = "vexia-reduce-motion";
 
 type ThemeProviderProps = {
   children: React.ReactNode;
@@ -43,6 +47,8 @@ type ThemeProviderState = {
   setHighContrast: (enabled: boolean) => void;
   reduceMotion: boolean;
   setReduceMotion: (enabled: boolean) => void;
+  ambient: AmbientAccent;
+  setAmbient: (accent: AmbientAccent) => void;
 };
 
 const initialState: ThemeProviderState = {
@@ -59,6 +65,8 @@ const initialState: ThemeProviderState = {
   setCustomThemeCss: () => null,
   setHighContrast: () => null,
   setReduceMotion: () => null,
+  ambient: "cyan",
+  setAmbient: () => null,
 };
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
@@ -187,6 +195,12 @@ export function ThemeProvider({
   const [reduceMotion, setReduceMotionState] = useState(
     () => localStorage.getItem(REDUCE_MOTION_STORAGE_KEY) === "true",
   );
+  const [ambient, setAmbientState] = useState<AmbientAccent>(() => {
+    const stored = localStorage.getItem(AMBIENT_STORAGE_KEY);
+    return AMBIENT_ACCENTS.includes(stored as AmbientAccent)
+      ? (stored as AmbientAccent)
+      : "cyan";
+  });
 
   useEffect(() => {
     const root = window.document.documentElement;
@@ -197,6 +211,10 @@ export function ThemeProvider({
     const root = window.document.documentElement;
     root.classList.toggle("zk-reduce-motion", reduceMotion);
   }, [reduceMotion]);
+
+  useEffect(() => {
+    window.document.documentElement.dataset.ambient = ambient;
+  }, [ambient]);
 
   useEffect(() => {
     const lightCss = scopeCustomThemeCss(customThemeCss.light, "light");
@@ -245,6 +263,11 @@ export function ThemeProvider({
     setReduceMotion: (enabled: boolean) => {
       localStorage.setItem(REDUCE_MOTION_STORAGE_KEY, String(enabled));
       setReduceMotionState(enabled);
+    },
+    ambient,
+    setAmbient: (accent: AmbientAccent) => {
+      localStorage.setItem(AMBIENT_STORAGE_KEY, accent);
+      setAmbientState(accent);
     },
   };
 

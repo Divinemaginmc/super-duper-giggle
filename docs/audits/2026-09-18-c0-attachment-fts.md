@@ -5,8 +5,8 @@
 ## 范围与边界
 
 - 基线：`2c158adbc646adbdadb2436fa5d7408ac5d54fff`。
-- 仅修改独立 worktree `H:\gbao_codex\rikkahub-gpt6-medium-20260918`。
-- 未操作正式仓库 `H:\rikkahub-agent`，未执行 instrumentation、connected test 或 ADB。
+- 仅修改独立 worktree `H:\gbao_codex\vexiahub-gpt6-medium-20260918`。
+- 未操作正式仓库 `H:\vexiahub-agent`，未执行 instrumentation、connected test 或 ADB。
 - 根目录实际没有 `AGENTS.md`；遵守用户消息中提供的规则。
 - 未修改 Owner/privileged/move/import/restore 的 full-object 写入语义。
 
@@ -53,18 +53,18 @@ $env:TMP = $env:TEMP
 
 - 首次配置失败：默认 SDK 缺 NDK；更正 SDK 后排除。
 - 第二次失败：pnpm 对工具临时目录 `realpath` 报 EPERM；仅设置当前进程 TEMP/TMP 到 worktree 后排除。
-- 第一段：`:app:testDebugUnitTest --tests me.rerere.rikkahub.service.ConversationSessionTest --tests me.rerere.rikkahub.service.ConversationProjectionAttachmentContractTest --no-parallel --offline --console=plain`。
+- 第一段：`:app:testDebugUnitTest --tests me.rerere.vexiahub.service.ConversationSessionTest --tests me.rerere.vexiahub.service.ConversationProjectionAttachmentContractTest --no-parallel --offline --console=plain`。
   - `BUILD SUCCESSFUL in 19m 13s`，XML：session 3/3、projection 1/1，无 failure/error/skipped。
 - 第二段及回归：`BUILD SUCCESSFUL in 7m 59s`，34 tests / 0 failures / 0 errors / 0 skipped。
 
 ```powershell
 .\gradlew.bat :app:testDebugUnitTest `
-  --tests 'me.rerere.rikkahub.service.ConversationProjectionAttachmentContractTest' `
-  --tests 'me.rerere.rikkahub.data.repository.ConversationPostCommitProjectionTest' `
-  --tests 'me.rerere.rikkahub.service.ConversationSessionTest' `
-  --tests 'me.rerere.rikkahub.data.repository.ConversationSourceInvalidationPlanTest' `
-  --tests 'me.rerere.rikkahub.data.repository.TransientConversationFinalizationProductionContractTest' `
-  --tests 'me.rerere.rikkahub.data.authority.transaction.ConversationCommandAuthorityTransactionsTest' `
+  --tests 'me.rerere.vexiahub.service.ConversationProjectionAttachmentContractTest' `
+  --tests 'me.rerere.vexiahub.data.repository.ConversationPostCommitProjectionTest' `
+  --tests 'me.rerere.vexiahub.service.ConversationSessionTest' `
+  --tests 'me.rerere.vexiahub.data.repository.ConversationSourceInvalidationPlanTest' `
+  --tests 'me.rerere.vexiahub.data.repository.TransientConversationFinalizationProductionContractTest' `
+  --tests 'me.rerere.vexiahub.data.authority.transaction.ConversationCommandAuthorityTransactionsTest' `
   --no-parallel --max-workers=2 --offline --console=plain
 ```
 

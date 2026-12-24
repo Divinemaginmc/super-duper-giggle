@@ -9,12 +9,12 @@
   <string name="accessibility_keep_alive_active">خدمة إمكانية الوصول نشطة ومحمية.</string>
   <string name="accessibility_keep_alive_open_settings">إعدادات إمكانية الوصول</string>
   <string name="accessibility_keep_alive_privilege_required">تتطلب الاستعادة إذن WRITE_SECURE_SETTINGS أو خدمة Shizuku مصرّحًا بها.</string>
-  <string name="accessibility_keep_alive_recovering">جارٍ استعادة خدمة إمكانية الوصول في RikkaHub…</string>
+  <string name="accessibility_keep_alive_recovering">جارٍ استعادة خدمة إمكانية الوصول في VexiaHub…</string>
   <string name="accessibility_keep_alive_starting">جارٍ بدء حماية إمكانية الوصول طويلة الأمد…</string>
   <string name="accessibility_keep_alive_stop">إيقاف التشغيل الدائم</string>
   <string name="accessibility_keep_alive_title">حماية إمكانية الوصول</string>
   <string name="accessibility_keep_alive_waiting_for_bind">مفعّلة؛ بانتظار Android لإعادة توصيل الخدمة.</string>
-  <string name="accessibility_service_summary">يتيح لـ RikkaHub النقر والسحب والتمرير وقراءة محتوى الشاشة والتقاط لقطات شاشة عندما يستخدم النموذج اللغوي أدوات أتمتة الشاشة.</string>
+  <string name="accessibility_service_summary">يتيح لـ VexiaHub النقر والسحب والتمرير وقراءة محتوى الشاشة والتقاط لقطات شاشة عندما يستخدم النموذج اللغوي أدوات أتمتة الشاشة.</string>
   <string name="add">إضافة</string>
   <string name="agent_timing_details_title">توقيت أداء Agent</string>
   <string name="agent_timing_first_progress">زمن TTFT للمزوّد</string>
@@ -69,7 +69,7 @@
   <string name="agent_timing_tool_post_processing">المعالجة اللاحقة %1$s</string>
   <string name="agent_timing_visible_not_observed">لم تتم ملاحظته</string>
   <string name="agent_timing_visible_pending">قيد الانتظار</string>
-  <string name="app_name">RikkaHub Agent</string>
+  <string name="app_name">VexiaHub Agent</string>
   <string name="asr_button_content_description">التعرف على الكلام</string>
   <string name="asr_button_stop">إيقاف</string>
   <string name="assistant_detail_basic_desc">تكوين الاسم والصورة الرمزية والنموذج والمعاملات</string>
@@ -280,7 +280,7 @@
   <string name="assistant_page_local_tools_wifi_desc">قراءة اتصال Wi-Fi الحالي (SSID، IP، الإشارة). يتطلب إذن الموقع لقراءة SSID.</string>
   <string name="assistant_page_local_tools_wifi_title">معلومات Wi-Fi</string>
   <string name="assistant_page_local_tools_workflows_desc">السماح للمساعد بإنشاء أتمتة تعمل على مُحفِّزات — اتصال WiFi، جدولة، سور جغرافي، وصول إشعار، وغير ذلك.</string>
-  <string name="assistant_page_local_tools_workflows_hint_message">سير العمل مُمكَّن. تحتاج بعض أنواع المُحفِّزات إلى أذونات لا يستطيع المفتاح طلبها:\n\n• الأسوار الجغرافية (تصل إلى مكان ما): الإعدادات → التطبيقات → RikkaHub → الأذونات → الموقع → السماح طوال الوقت.\n• وصول إشعار: الإعدادات → التطبيقات → الوصول الخاص → الوصول إلى الإشعارات → فعّل RikkaHub.\n• تشغيل/إغلاق التطبيقات: الإعدادات → إمكانية الوصول → فعّل RikkaHub.\n• اتصال/فصل Bluetooth: امنح BLUETOOTH_CONNECT عندما يسأل النظام.\n\nمُحفِّزات الجدولة وWiFi والسماعات والطاقة وتشغيل/إطفاء الشاشة والبطارية تعمل مباشرةً. سيشير المساعد إلى أي إعداد إضافي في اللحظة التي تُنشئ فيها سير عمل يحتاجه.</string>
+  <string name="assistant_page_local_tools_workflows_hint_message">سير العمل مُمكَّن. تحتاج بعض أنواع المُحفِّزات إلى أذونات لا يستطيع المفتاح طلبها:\n\n• الأسوار الجغرافية (تصل إلى مكان ما): الإعدادات → التطبيقات → VexiaHub → الأذونات → الموقع → السماح طوال الوقت.\n• وصول إشعار: الإعدادات → التطبيقات → الوصول الخاص → الوصول إلى الإشعارات → فعّل VexiaHub.\n• تشغيل/إغلاق التطبيقات: الإعدادات → إمكانية الوصول → فعّل VexiaHub.\n• اتصال/فصل Bluetooth: امنح BLUETOOTH_CONNECT عندما يسأل النظام.\n\nمُحفِّزات الجدولة وWiFi والسماعات والطاقة وتشغيل/إطفاء الشاشة والبطارية تعمل مباشرةً. سيشير المساعد إلى أي إعداد إضافي في اللحظة التي تُنشئ فيها سير عمل يحتاجه.</string>
   <string name="assistant_page_local_tools_workflows_hint_title">سير العمل يحتاج إلى إعداد إضافي</string>
   <string name="assistant_page_local_tools_workflows_title">سير العمل</string>
   <string name="assistant_page_manage_memory_title">إدارة الذاكرة</string>
@@ -649,7 +649,7 @@
   <string name="local_llm_download_cancel">إلغاء</string>
   <string name="local_llm_download_continue">تنزيل</string>
   <string name="local_llm_download_default">تنزيل النموذج الافتراضي</string>
-  <string name="local_llm_download_message">يحتاج RikkaHub إلى تنزيل نموذج بدء لهذا المزوّد. التنزيل ~1.5 غيغابايت (Qwen2.5 1.5B Q8). متابعة؟</string>
+  <string name="local_llm_download_message">يحتاج VexiaHub إلى تنزيل نموذج بدء لهذا المزوّد. التنزيل ~1.5 غيغابايت (Qwen2.5 1.5B Q8). متابعة؟</string>
   <string name="local_llm_download_progress">جارٍ التنزيل… %1$d%%</string>
   <string name="local_llm_download_title">تنزيل النموذج الافتراضي</string>
   <string name="local_llm_downloading_format">جارٍ التنزيل… %1$d%% (%2$s / %3$s)</string>
@@ -914,7 +914,7 @@
   <string name="relative_time_minutes_ago">قبل %1$d د</string>
   <string name="relative_time_seconds_ago">قبل %1$d ث</string>
   <string name="render_with_webview">عرض باستخدام WebView</string>
-  <string name="rikkahub_provider_description">خدمة ذكاء اصطناعي مجانية رسمية، تستخدم أموال رعاية المستخدمين لتوفير بعض النماذج المجانية للمستخدمين الجدد كاحتياطي، لا يلزم مفتاح API. لها حدود معدل صارمة، إذا اشتريت مزوّدك الخاص، من فضلك استخدم مزوّدك الخاص قدر الإمكان.</string>
+  <string name="vexiahub_provider_description">خدمة ذكاء اصطناعي مجانية رسمية، تستخدم أموال رعاية المستخدمين لتوفير بعض النماذج المجانية للمستخدمين الجدد كاحتياطي، لا يلزم مفتاح API. لها حدود معدل صارمة، إذا اشتريت مزوّدك الخاص، من فضلك استخدم مزوّدك الخاص قدر الإمكان.</string>
   <string name="safe_mode_assistants">المساعدون</string>
   <string name="safe_mode_copy">نسخ</string>
   <string name="safe_mode_crash_report">تقرير التعطل</string>
@@ -1172,7 +1172,7 @@
   <string name="setting_page_accessibility_desc">الحالة والإجراءات الأخيرة وتشخيصات لقطات الشاشة لخدمة أتمتة الشاشة.</string>
   <string name="setting_page_accessibility_diagnostics_section">التشخيص</string>
   <string name="setting_page_accessibility_keep_alive">إبقاء إمكانية الوصول مفعّلة</string>
-  <string name="setting_page_accessibility_keep_alive_desc">تشغيل مراقب في المقدمة واستعادة RikkaHub فقط إذا فصل Android خدمة إمكانية الوصول الخاصة به أو عطّلها.</string>
+  <string name="setting_page_accessibility_keep_alive_desc">تشغيل مراقب في المقدمة واستعادة VexiaHub فقط إذا فصل Android خدمة إمكانية الوصول الخاصة به أو عطّلها.</string>
   <string name="setting_page_accessibility_no_actions">لا توجد إجراءات أخيرة بعد.</string>
   <string name="setting_page_accessibility_open_settings">فتح إعدادات إمكانية الوصول</string>
   <string name="setting_page_accessibility_overlay_granted">العرض فوق التطبيقات الأخرى: ممنوح</string>
@@ -1181,7 +1181,7 @@
   <string name="setting_page_accessibility_overlay_open_settings">منح العرض فوق التطبيقات الأخرى</string>
   <string name="setting_page_accessibility_overlay_section">تراكب النشاط</string>
   <string name="setting_page_accessibility_recent_section">الإجراءات الأخيرة</string>
-  <string name="setting_page_accessibility_status_help">يحتاج RikkaHub إلى إذن إمكانية الوصول لتنفيذ النقرات والسحبات وقراءة الشاشة للنموذج اللغوي. افتح الإعدادات → إمكانية الوصول → التطبيقات المثبتة → RikkaHub وفعّله.</string>
+  <string name="setting_page_accessibility_status_help">يحتاج VexiaHub إلى إذن إمكانية الوصول لتنفيذ النقرات والسحبات وقراءة الشاشة للنموذج اللغوي. افتح الإعدادات → إمكانية الوصول → التطبيقات المثبتة → VexiaHub وفعّله.</string>
   <string name="setting_page_accessibility_status_not_running">الخدمة: لا تعمل</string>
   <string name="setting_page_accessibility_status_running">الخدمة: تعمل</string>
   <string name="setting_page_accessibility_status_section">الحالة</string>
@@ -1246,7 +1246,7 @@
   <string name="setting_page_notifications_recent_empty">لم تُلتقط أي إشعارات بعد.</string>
   <string name="setting_page_notifications_recent_section">النشاط الأخير</string>
   <string name="setting_page_notifications_status_connected">الخدمة: متصلة</string>
-  <string name="setting_page_notifications_status_help">يحتاج RikkaHub إلى الوصول إلى الإشعارات لقراءة الإشعارات الواردة. افتح الإعدادات → الوصول إلى الإشعارات → الوصول إلى الإشعارات وفعّل RikkaHub.</string>
+  <string name="setting_page_notifications_status_help">يحتاج VexiaHub إلى الوصول إلى الإشعارات لقراءة الإشعارات الواردة. افتح الإعدادات → الوصول إلى الإشعارات → الوصول إلى الإشعارات وفعّل VexiaHub.</string>
   <string name="setting_page_notifications_status_not_connected">الخدمة: غير متصلة</string>
   <string name="setting_page_notifications_status_section">الحالة</string>
   <string name="setting_page_notifications_whitelist_help">التطبيقات التي تُحوَّل إشعاراتها تلقائيًا إلى دردشة Telegram الافتراضية. فارغ = لا شيء يُحوَّل. فعّل كل تطبيق أو عطّله في المُحدِّد.</string>
@@ -1262,7 +1262,7 @@
   <string name="setting_page_notifications_whitelist_summary_n_plural">%1$d تطبيقات في القائمة البيضاء</string>
   <string name="setting_page_notifications_whitelist_summary_zero">لا توجد تطبيقات في القائمة البيضاء</string>
   <string name="setting_page_permissions">الأذونات</string>
-  <string name="setting_page_permissions_desc">قائمة مُكتشَفة تلقائيًا بكل إذن يستخدمه RikkaHub، مع زر منح بنقرة واحدة لكل منها.</string>
+  <string name="setting_page_permissions_desc">قائمة مُكتشَفة تلقائيًا بكل إذن يستخدمه VexiaHub، مع زر منح بنقرة واحدة لكل منها.</string>
   <string name="setting_page_permissions_group_auto">ممنوحة تلقائيًا</string>
   <string name="setting_page_permissions_group_runtime">أذونات وقت التشغيل</string>
   <string name="setting_page_permissions_group_services">الخدمات والتكاملات</string>
@@ -1323,14 +1323,14 @@
   <string name="setting_page_search_title">خدمة البحث</string>
   <string name="setting_page_share">مشاركة</string>
   <string name="setting_page_share_desc">شارك هذا التطبيق مع الأصدقاء</string>
-  <string name="setting_page_share_text">RikkaHub - مساعد ذكاء اصطناعي مفتوح المصدر لـ Android\n\nالموقع: https://rikka-ai.com/</string>
+  <string name="setting_page_share_text">VexiaHub - مساعد ذكاء اصطناعي مفتوح المصدر لـ Android\n\nالموقع: https://vexia-ai.com/</string>
   <string name="setting_page_sponsor_alert_confirm">تبرّع</string>
   <string name="setting_page_sponsor_alert_desc">لقد شغّلت التطبيق أكثر من 100 مرة! إذا كنت تستمتع باستخدامه، من فضلك فكّر في دعم المطوّر.</string>
   <string name="setting_page_sponsor_alert_dismiss">ليس الآن</string>
   <string name="setting_page_sponsor_alert_title">ادعم المطوّر</string>
   <string name="setting_page_telegram">بوت Telegram</string>
   <string name="setting_page_telegram_battery_already_ok">مُضاف بالفعل إلى القائمة البيضاء لتحسين البطارية.</string>
-  <string name="setting_page_telegram_battery_desc">عند إطفاء الشاشة، تقطع أنظمة OEM العدوانية (Xiaomi، OPPO، OnePlus، Vivo) الشبكة عن التطبيقات غير المدرجة في القائمة البيضاء. لن يتمكن البوت من التسليم إلا أثناء فترات الصيانة العرضية. انقر لإضافة RikkaHub إلى القائمة البيضاء.</string>
+  <string name="setting_page_telegram_battery_desc">عند إطفاء الشاشة، تقطع أنظمة OEM العدوانية (Xiaomi، OPPO، OnePlus، Vivo) الشبكة عن التطبيقات غير المدرجة في القائمة البيضاء. لن يتمكن البوت من التسليم إلا أثناء فترات الصيانة العرضية. انقر لإضافة VexiaHub إلى القائمة البيضاء.</string>
   <string name="setting_page_telegram_battery_needed">تحسين البطارية: ليس في القائمة البيضاء - انقر للإصلاح</string>
   <string name="setting_page_telegram_battery_ok">تحسين البطارية: في القائمة البيضاء</string>
   <string name="setting_page_telegram_boot_note">عند البدء، يبدأ البوت أيضًا تلقائيًا عند إقلاع الجهاز.</string>
@@ -1367,7 +1367,7 @@
   <string name="setting_page_web_server">خادم الويب</string>
   <string name="setting_page_web_server_address_note">ملاحظات العنوان</string>
   <string name="setting_page_web_server_address_note_desc">عنوان الشبكة المحلية: يستخدم IP الـ WiFi للجهاز، يمكن الوصول إليه من الأجهزة الأخرى على نفس الشبكة. غير متاح على بيانات الجوال.\nالعنوان المحلي: يستخدم localhost، يمكن الوصول إليه من هذا الجهاز فقط.\nعنوان mDNS: يستخدم اسم مضيف ‎.local، يمكن الوصول إليه بالاسم من الأجهزة الأخرى على نفس الشبكة دون معرفة الـ IP.</string>
-  <string name="setting_page_web_server_desc">السماح لك بالوصول إلى RikkaHub عبر الويب</string>
+  <string name="setting_page_web_server_desc">السماح لك بالوصول إلى VexiaHub عبر الويب</string>
   <string name="setting_page_web_server_error">خطأ</string>
   <string name="setting_page_web_server_jwt_enable">تمكين المصادقة</string>
   <string name="setting_page_web_server_jwt_enable_desc">طلب التحقق بكلمة مرور عند الوصول إلى واجهة الويب</string>
@@ -1419,7 +1419,7 @@
   <string name="setting_page_workflows_subtitle_ran_success">شُغِّل %1$s • نجاح</string>
   <string name="setting_page_workflows_subtitle_when">متى: %1$s</string>
   <string name="setting_provider_aicore_release_stage">مرحلة الإصدار</string>
-  <string name="setting_provider_aicore_status_help">على الجهاز. يتطلب Pixel 8/9/10 مع تثبيت تطبيق AICore والتسجيل في برنامج الوصول المبكر لـ GenAI Prompt-API (موافقة منفصلة). إذا رأيت ErrorCode 606 / FEATURE_NOT_FOUND عند أول تشغيل، فلديك AICore مثبت لكن دون قناة Prompt-API — اطلب الوصول عبر نموذج الوصول المبكر لـ GenAI Prompt-API، ثم أعد التشغيل. استدعاء الأدوات مدعوم عبر هندسة التوجيهات — يُصدر Gemini Nano ترميز &lt;tool_call&gt; الذي يحلله RikkaHub ويوزّعه.</string>
+  <string name="setting_provider_aicore_status_help">على الجهاز. يتطلب Pixel 8/9/10 مع تثبيت تطبيق AICore والتسجيل في برنامج الوصول المبكر لـ GenAI Prompt-API (موافقة منفصلة). إذا رأيت ErrorCode 606 / FEATURE_NOT_FOUND عند أول تشغيل، فلديك AICore مثبت لكن دون قناة Prompt-API — اطلب الوصول عبر نموذج الوصول المبكر لـ GenAI Prompt-API، ثم أعد التشغيل. استدعاء الأدوات مدعوم عبر هندسة التوجيهات — يُصدر Gemini Nano ترميز &lt;tool_call&gt; الذي يحلله VexiaHub ويوزّعه.</string>
   <string name="setting_provider_delete_body">سيؤدي هذا إلى إزالة %1$s وجميع نماذجه المُكوَّنة نهائيًا. يمكنك إعادة إضافته لاحقًا.</string>
   <string name="setting_provider_delete_cancel">إلغاء</string>
   <string name="setting_provider_delete_confirm">إزالة</string>
@@ -1625,9 +1625,9 @@
   <string name="stats_page_total_messages">إجمالي الرسائل</string>
   <string name="stop">إيقاف</string>
   <string name="system_assistant_accessibility_settings_available">إعدادات تسهيل الاستخدام متاحة</string>
-  <string name="system_assistant_activation_active">RikkaHub هي خدمة التفاعل الصوتي النشطة. في MagicOS تظل أزرار التنقل/Home والطاقة تحت تحكم HONOR؛ استخدم زري مستوى الصوت معًا أو زر AI المضبوط.</string>
-  <string name="system_assistant_activation_hint">بعد اختيار RikkaHub، استدعه بإيماءة المساعد في شريط التنقل أو بالضغط مطولاً على زر التشغيل. يؤدي الضغط لمدة أطول بكثير إلى فتح قائمة التشغيل.</string>
-  <string name="system_assistant_activation_oem_limited">RikkaHub ليست خدمة التفاعل الصوتي النشطة. أكمل اختيار مساعد النظام، واستخدم اختصار الدردشة المثبّتة مؤقتًا.</string>
+  <string name="system_assistant_activation_active">VexiaHub هي خدمة التفاعل الصوتي النشطة. في MagicOS تظل أزرار التنقل/Home والطاقة تحت تحكم HONOR؛ استخدم زري مستوى الصوت معًا أو زر AI المضبوط.</string>
+  <string name="system_assistant_activation_hint">بعد اختيار VexiaHub، استدعه بإيماءة المساعد في شريط التنقل أو بالضغط مطولاً على زر التشغيل. يؤدي الضغط لمدة أطول بكثير إلى فتح قائمة التشغيل.</string>
+  <string name="system_assistant_activation_oem_limited">VexiaHub ليست خدمة التفاعل الصوتي النشطة. أكمل اختيار مساعد النظام، واستخدم اختصار الدردشة المثبّتة مؤقتًا.</string>
   <string name="system_assistant_close">إغلاق</string>
   <string name="system_assistant_copy_diagnostics">نسخ تشخيصات ADB</string>
   <string name="system_assistant_diagnostics_copied">تم نسخ ملخص التشخيص</string>
@@ -1671,13 +1671,13 @@
   <string name="system_assistant_open_fixed_target">فتح محادثة المستخدم الثاني الثابتة</string>
   <string name="system_assistant_open_settings">فتح إعدادات المساعد الافتراضي</string>
   <string name="system_assistant_overlay_hint">اكتب طلبًا للمساعد الثابت للمستخدم الثاني.</string>
-  <string name="system_assistant_overlay_title">المستخدم الثاني في RikkaHub</string>
+  <string name="system_assistant_overlay_title">المستخدم الثاني في VexiaHub</string>
   <string name="system_assistant_owner_user_required">مساعد النظام متاح فقط لمالك الجهاز (المستخدم 0).</string>
   <string name="system_assistant_queue_full">قائمة انتظار المساعد ممتلئة.</string>
   <string name="system_assistant_queue_paused">تم إيقاف قائمة الانتظار مؤقتًا</string>
   <string name="system_assistant_queue_pending">%1$d في قائمة الانتظار</string>
   <string name="system_assistant_ready">جاهز</string>
-  <string name="system_assistant_request_role">اختر RikkaHub كمساعد افتراضي</string>
+  <string name="system_assistant_request_role">اختر VexiaHub كمساعد افتراضي</string>
   <string name="system_assistant_restore_desc">في «التطبيق المساعد والإدخال الصوتي»، افتح «التطبيق المساعد» واختر MagicVoice / YOYO. أبقِ «الإدخال الصوتي» مضبوطًا على YOYO أو أداة تعرّف صوتي فعلية أخرى. المكوّن الأصلي: %1$s</string>
   <string name="system_assistant_restore_disabled_desc">تم تعطيل MagicVoice لمالك الجهاز user 0 بواسطة مفتاح التوافق. افتح معلومات التطبيق واضغط «تمكين»؛ لن يتم مسح أي بيانات للتطبيق. ثم عد إلى هنا واختر MagicVoice كمساعد. المكوّن الأصلي: %1$s</string>
   <string name="system_assistant_restore_missing_desc">MagicVoice غير مثبت لمالك الجهاز user 0. استعد لقطة ADB المسجلة قبل تغيير المساعد. المكوّن الأصلي: %1$s</string>
@@ -1690,7 +1690,7 @@
   <string name="system_assistant_service_declared">تم تعريف خدمة التفاعل الصوتي</string>
   <string name="system_assistant_settings_intro">اختر المساعد الذي ستتلقى محادثة المستخدم الثاني التابعة له طلبات مساعد النظام. يطلب Android التأكيد دائمًا قبل تغيير المساعد الافتراضي.</string>
   <string name="system_assistant_settings_title">مساعد النظام</string>
-  <string name="system_assistant_shortcut_desc">في MagicOS، اختر مساعد النظام كاختصار لتسهيل الاستخدام. يؤدي الضغط المطول على زري مستوى الصوت معًا إلى إظهار لوحة RikkaHub. لا يمكن لهذه الخدمة قراءة النوافذ أو تنفيذ الإيماءات أو التقاط لقطات شاشة.</string>
+  <string name="system_assistant_shortcut_desc">في MagicOS، اختر مساعد النظام كاختصار لتسهيل الاستخدام. يؤدي الضغط المطول على زري مستوى الصوت معًا إلى إظهار لوحة VexiaHub. لا يمكن لهذه الخدمة قراءة النوافذ أو تنفيذ الإيماءات أو التقاط لقطات شاشة.</string>
   <string name="system_assistant_shortcut_selected">اختصار زري مستوى الصوت يستهدف مساعد النظام</string>
   <string name="system_assistant_shortcut_service_declared">خدمة اختصار المساعد مُعلنة</string>
   <string name="system_assistant_shortcut_service_enabled">خدمة اختصار المساعد مفعّلة</string>
@@ -1706,11 +1706,11 @@
   <string name="system_assistant_target_conversation_unconfigured">لم يتم إعداد محادثة مستخدم ثانٍ لهذا المساعد.</string>
   <string name="system_assistant_target_not_selected">اختر مساعدًا أولاً.</string>
   <string name="system_assistant_target_ready">جاهز: %1$s · %2$s</string>
-  <string name="system_assistant_test_current_entry">إظهار واجهة مساعد RikkaHub العائمة</string>
+  <string name="system_assistant_test_current_entry">إظهار واجهة مساعد VexiaHub العائمة</string>
   <string name="system_assistant_test_invocation">اختبار المساعد عبر شريط التنقل/زر التشغيل</string>
   <string name="system_assistant_unlock_required">افتح قفل الجهاز لاستخدام مساعد النظام.</string>
   <string name="system_assistant_view_approval">عرض التفويض</string>
-  <string name="system_assistant_voice_input_warning">غيّر «التطبيق المساعد» فقط. أبقِ «الإدخال الصوتي» على YOYO أو أداة تعرّف صوتي فعلية أخرى؛ ولا تحدد RikkaHub Agent هناك.</string>
+  <string name="system_assistant_voice_input_warning">غيّر «التطبيق المساعد» فقط. أبقِ «الإدخال الصوتي» على YOYO أو أداة تعرّف صوتي فعلية أخرى؛ ولا تحدد VexiaHub Agent هناك.</string>
   <string name="tag_input_dialog_create_new">إنشاء وسم جديد</string>
   <string name="tag_input_dialog_existing_tags">الوسوم الموجودة</string>
   <string name="tag_input_dialog_label">اسم الوسم</string>

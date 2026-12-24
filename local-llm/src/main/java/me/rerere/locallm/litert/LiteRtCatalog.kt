@@ -30,7 +30,7 @@ object LiteRtCatalog {
      *     litert-community/gemma-4-E4B-it-litert-lm, litert-community/Qwen2.5-1.5B-Instruct.
      *     Dropped as gated (401, un-installable): litert-community/Gemma3-1B-IT (gated=auto),
      *     google/gemma-3n-E2B-it-litert-lm and google/gemma-3n-E4B-it-litert-lm (gated=manual).
-     *  2. **Tool-calling capable.** RikkaHub drives these models through the prompt-engineered
+     *  2. **Tool-calling capable.** VexiaHub drives these models through the prompt-engineered
      *     tool protocol in LiteRtToolPrefix, so the model must be instruction-tuned for tool /
      *     function calling. Dropped on this rule: DeepSeek-R1-Distill-Qwen-1.5B (a reasoning
      *     distillation — it does not emit the <tool_call> blocks the agent loop depends on).

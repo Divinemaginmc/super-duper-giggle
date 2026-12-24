@@ -16,7 +16,7 @@
   <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
   <!-- Android 17 (API 37) gates all local-network sockets behind this runtime
        permission. Required by SSH (LAN hosts) and the web server (LAN access);
-       the runtime check is centralized in RikkaHubApp / SshTool / the toggle UI
+       the runtime check is centralized in VexiaHubApp / SshTool / the toggle UI
        and short-circuits to "always granted" on older API levels where the
        permission doesn't exist. -->
   <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
@@ -42,7 +42,7 @@
       tools:ignore="ProtectedPermissions" />
   <!-- Granted only on explicitly configured primary-device builds. This is consumed by two fixed,
        non-generic repair paths: restoring the three ai_key_* Global rows when the OEM assistant
-       overwrites them, and restoring only RikkaHub's own accessibility component. -->
+       overwrites them, and restoring only VexiaHub's own accessibility component. -->
   <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"
       tools:ignore="ProtectedPermissions" />
   <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
@@ -91,7 +91,7 @@
   <uses-permission android:name="android.permission.NFC" />
 
   <!-- Signature-protected permission exposed by the co-signed agent-keyboard IME. Granted
-       at install time because both apps are signed with the same key; lets RikkaHub bind
+       at install time because both apps are signed with the same key; lets VexiaHub bind
        agent-keyboard's KeyboardApiService and drive the active text field over AIDL. -->
   <uses-permission android:name="dev.patrickgold.florisboard.permission.AGENT_KEYBOARD_API" />
 
@@ -193,7 +193,7 @@
   </queries>
 
   <application
-    android:name=".RikkaHubApp"
+    android:name=".VexiaHubApp"
     android:largeHeap="true"
     android:allowBackup="true"
     android:appCategory="productivity"
@@ -203,7 +203,7 @@
     android:icon="@mipmap/ic_launcher"
     android:label="@string/app_name"
     android:supportsRtl="true"
-    android:theme="@style/Theme.Rikkahub"
+    android:theme="@style/Theme.Vexiahub"
     android:usesCleartextTraffic="true"
     tools:targetApi="33">
     <provider
@@ -228,13 +228,13 @@
       android:name=".ui.activity.SafeModeActivity"
       android:exported="false"
       android:label="@string/title_activity_safe_mode"
-      android:theme="@style/Theme.Rikkahub" />
+      android:theme="@style/Theme.Vexiahub" />
     <activity
       android:name=".RouteActivity"
       android:configChanges="keyboardHidden|orientation|screenSize"
       android:exported="true"
       android:importantForAutofill="noExcludeDescendants"
-      android:theme="@style/Theme.Rikkahub"
+      android:theme="@style/Theme.Vexiahub"
       android:windowSoftInputMode="adjustResize">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
@@ -271,7 +271,7 @@
 
         <data
           android:host="shortcut"
-          android:scheme="rikkahub" />
+          android:scheme="vexiahub" />
       </intent-filter>
     </activity>
     <activity
@@ -287,7 +287,7 @@
         <data
           android:host="codex"
           android:path="/oauth"
-          android:scheme="rikkahub" />
+          android:scheme="vexiahub" />
       </intent-filter>
     </activity>
     <activity
@@ -297,7 +297,7 @@
       android:name=".data.ai.tools.local.ToolHostActivity"
       android:exported="false"
       android:excludeFromRecents="true"
-      android:theme="@style/Theme.Rikkahub.ToolHost" />
+      android:theme="@style/Theme.Vexiahub.ToolHost" />
 
     <!-- OEM-safe fallback when the selected assistant role does not become the active
          VoiceInteractionService. It opens only the configured, revalidated second-user chat. -->
@@ -309,7 +309,7 @@
       android:theme="@android:style/Theme.Translucent.NoTitleBar">
       <intent-filter>
         <action android:name="android.intent.action.ASSIST" />
-        <action android:name="me.rerere.rikkahub.action.OPEN_SECOND_USER_ASSISTANT" />
+        <action android:name="me.rerere.vexiahub.action.OPEN_SECOND_USER_ASSISTANT" />
 
         <category android:name="android.intent.category.DEFAULT" />
       </intent-filter>
@@ -328,7 +328,7 @@
       android:taskAffinity=""
       android:theme="@android:style/Theme.Translucent.NoTitleBar">
       <intent-filter>
-        <action android:name="me.rerere.rikkahub.action.SHOW_SYSTEM_ASSISTANT_HARDWARE" />
+        <action android:name="me.rerere.vexiahub.action.SHOW_SYSTEM_ASSISTANT_HARDWARE" />
 
         <category android:name="android.intent.category.DEFAULT" />
       </intent-filter>
@@ -354,7 +354,7 @@
       android:launchMode="singleTask"
       android:configChanges="screenSize|orientation|keyboardHidden"
       android:hardwareAccelerated="true"
-      android:theme="@style/Theme.Rikkahub" />
+      android:theme="@style/Theme.Vexiahub" />
 
     <service
       android:name=".browser.BrowserTaskService"
@@ -384,8 +384,8 @@
       android:noHistory="true"
       android:theme="@android:style/Theme.Translucent.NoTitleBar">
       <intent-filter>
-        <action android:name="me.rerere.rikkahub.RUN_TASK" />
-        <action android:name="me.rerere.rikkahub.RUN_CHAT" />
+        <action android:name="me.rerere.vexiahub.RUN_TASK" />
+        <action android:name="me.rerere.vexiahub.RUN_CHAT" />
         <category android:name="android.intent.category.DEFAULT" />
       </intent-filter>
     </activity>
@@ -398,7 +398,7 @@
       android:name=".automation.ExternalAutomationReceiver"
       android:exported="true">
       <intent-filter>
-        <action android:name="me.rerere.rikkahub.RUN_TASK" />
+        <action android:name="me.rerere.vexiahub.RUN_TASK" />
       </intent-filter>
     </receiver>
 
@@ -435,9 +435,9 @@
     </service>
 
     <!-- Android's persistent assistant entry point. It stays in a deliberately lightweight
-         process; RikkaHubApp skips database, DI, WorkManager, QuickJS and model startup there. -->
+         process; VexiaHubApp skips database, DI, WorkManager, QuickJS and model startup there. -->
         <service
-            android:name=".assistant.RikkaVoiceInteractionService"
+            android:name=".assistant.VexiaVoiceInteractionService"
             android:enabled="@bool/system_assistant_voice_service_enabled"
             android:exported="true"
       android:label="@string/app_name"
@@ -454,13 +454,13 @@
     <!-- Sessions live in the main process so the later UI adapter can use the existing app
          graph. The system is the only caller because BIND_VOICE_INTERACTION is signature-only. -->
         <service
-            android:name=".assistant.RikkaVoiceSessionService"
+            android:name=".assistant.VexiaVoiceSessionService"
             android:enabled="@bool/system_assistant_voice_service_enabled"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION" />
 
         <service
-            android:name=".assistant.RikkaNoOpRecognitionService"
+            android:name=".assistant.VexiaNoOpRecognitionService"
             android:enabled="@bool/system_assistant_voice_service_enabled"
             android:exported="true"
             android:permission="android.permission.BIND_SPEECH_RECOGNITION"
@@ -480,8 +480,8 @@
             android:exported="false"
             android:process=":voice_interactor">
             <intent-filter>
-                <action android:name="me.rerere.rikkahub.action.SHOW_SYSTEM_ASSISTANT_TEST" />
-                <action android:name="me.rerere.rikkahub.action.SHOW_SYSTEM_ASSISTANT_ACCESSIBILITY" />
+                <action android:name="me.rerere.vexiahub.action.SHOW_SYSTEM_ASSISTANT_TEST" />
+                <action android:name="me.rerere.vexiahub.action.SHOW_SYSTEM_ASSISTANT_ACCESSIBILITY" />
             </intent-filter>
         </receiver>
 
@@ -496,7 +496,7 @@
     </receiver>
 
     <service
-      android:name=".service.RikkaAccessibilityService"
+      android:name=".service.VexiaAccessibilityService"
       android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
       android:exported="true"
       android:label="@string/app_name">
@@ -514,7 +514,7 @@
       android:foregroundServiceType="specialUse">
       <property
         android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-        android:value="user-enabled monitoring and recovery of RikkaHub accessibility automation" />
+        android:value="user-enabled monitoring and recovery of VexiaHub accessibility automation" />
     </service>
 
     <receiver
@@ -544,7 +544,7 @@
     </service>
 
     <service
-      android:name=".service.RikkaNotificationListenerService"
+      android:name=".service.VexiaNotificationListenerService"
       android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
       android:exported="true"
       android:label="@string/app_name">
@@ -573,7 +573,7 @@
       android:name=".workflow.trigger.GeofenceTriggerReceiver"
       android:exported="false">
       <intent-filter>
-        <action android:name="me.rerere.rikkahub.workflow.GEOFENCE_TRANSITION" />
+        <action android:name="me.rerere.vexiahub.workflow.GEOFENCE_TRANSITION" />
       </intent-filter>
     </receiver>
 
