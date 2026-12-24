@@ -30,6 +30,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.AiMagic
+import me.rerere.hugeicons.stroke.Code
+import me.rerere.hugeicons.stroke.FileView
+import me.rerere.hugeicons.stroke.Idea01
+import me.rerere.hugeicons.stroke.PencilEdit01
+import me.rerere.hugeicons.stroke.Rocket01
 import me.rerere.vexiahub.ui.theme.CoreMark
 import me.rerere.vexiahub.ui.theme.CoreTokens
 
@@ -120,7 +126,6 @@ internal fun CoreWelcome(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
             verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
-            itemSpacing = CoreTokens.GutterSm,
         ) {
             CoreStarters.forEach { starter ->
                 Surface(

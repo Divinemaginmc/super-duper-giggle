@@ -90,6 +90,7 @@ import me.rerere.ai.ui.UIMessage
 import me.rerere.vexiahub.R
 import me.rerere.vexiahub.data.datastore.Settings
 import me.rerere.vexiahub.data.datastore.getAssistantById
+import me.rerere.vexiahub.data.datastore.getCurrentChatModel
 import me.rerere.vexiahub.data.model.Conversation
 import me.rerere.vexiahub.data.model.MessageNode
 import me.rerere.vexiahub.diagnostics.agenttiming.AgentTimingConversationSnapshot
