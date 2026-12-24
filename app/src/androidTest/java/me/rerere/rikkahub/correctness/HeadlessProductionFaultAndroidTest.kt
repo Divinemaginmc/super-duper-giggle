@@ -195,7 +195,8 @@ class HeadlessProductionFaultAndroidTest {
         scope.cancel()
         val engine = engine(registry, koin.get())
         val result = withTimeout(10_000L) { engine.dispatch(caller(), SubAgentRequest("synthetic cancelled launch")) }
-        val run = (result as SubAgentEngine.DispatchResult.Ok).run
+        check(result is SubAgentEngine.DispatchResult.Ok) { "Expected dispatch Ok but got $result" }
+        val run = result.run
         assertEquals(SubAgentStatus.CANCELLED, run.status)
         assertEquals("cancelled", koin.get<AgentRunRepository>().getByDomainId(AgentRunKind.SubAgent, run.id).single().status)
         assertEquals(0, registry.runs.value.values.count { it.status == SubAgentStatus.PENDING || it.status == SubAgentStatus.RUNNING })

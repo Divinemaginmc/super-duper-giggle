@@ -6,6 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.runBlocking
 import me.rerere.rikkahub.data.db.AppDatabase
 import me.rerere.rikkahub.data.db.entity.DreamExperienceStateEntity
+import me.rerere.rikkahub.data.db.entity.MemoryScopeStateEntity
 import me.rerere.rikkahub.memory.dreaming.model.DreamRunMode
 import me.rerere.rikkahub.memory.dreaming.model.DreamScopeId
 import me.rerere.rikkahub.memory.dreaming.runtime.EnsurePendingSynthesisRunRequest
@@ -68,6 +69,17 @@ class RoomDreamSynthesisSchedulingStoreContractTest {
     }
 
     private suspend fun insertDirtyScope(scopeId: DreamScopeId) {
+        // dream_runs has a foreign key to memory_scope_state, while scheduling authority
+        // is read from dream_experience_state. Both parents must exist.
+        database.dreamDao().insertScopeStateIfAbsent(
+            MemoryScopeStateEntity(
+                scopeId = scopeId.value,
+                memoryEpoch = 4,
+                observerCheckpointEpoch = 4,
+                lastAppliedMemoryEpoch = 0,
+                updatedAtMs = NOW,
+            ),
+        )
         database.dreamExperienceDao().insertStateIfAbsent(
             DreamExperienceStateEntity(
                 pairScopeId = scopeId.value,
