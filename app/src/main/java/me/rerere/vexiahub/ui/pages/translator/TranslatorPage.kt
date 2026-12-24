@@ -335,6 +335,7 @@ private fun BottomBar(
     onTranslate: () -> Unit,
     onCancelTranslation: () -> Unit
 ) {
+    val outlineColor = CoreTokens.Outline
     BottomAppBar(
         containerColor = CoreTokens.Card,
         contentColor = CoreTokens.Ink,

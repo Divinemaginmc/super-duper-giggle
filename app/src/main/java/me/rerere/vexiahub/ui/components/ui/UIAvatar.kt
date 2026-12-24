@@ -309,6 +309,7 @@ fun UIAvatar(
 private fun ProceduralAvatar(name: String, modifier: Modifier = Modifier) {
     val initials = name.ifBlank { "VX" }.split(Regex("\\s+"))
         .mapNotNull { it.firstOrNull() }.take(2).joinToString("").uppercase()
+    val accent = CoreTokens.Accent
     Box(
         modifier = modifier.background(CoreTokens.Pill),
         contentAlignment = Alignment.Center,
@@ -317,7 +318,7 @@ private fun ProceduralAvatar(name: String, modifier: Modifier = Modifier) {
             drawRect(
                 brush = Brush.linearGradient(
                     colors = listOf(
-                        CoreTokens.Accent.copy(alpha = 0.18f),
+                        accent.copy(alpha = 0.18f),
                         Color.Transparent,
                     ),
                     start = Offset(0f, size.height),
