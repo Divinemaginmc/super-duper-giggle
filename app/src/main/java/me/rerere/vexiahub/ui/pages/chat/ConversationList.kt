@@ -94,7 +94,13 @@ internal fun conversationListPresentation(
     return when (refresh) {
         LoadState.Loading -> ConversationListPresentation.Loading
         is LoadState.Error -> ConversationListPresentation.Error
-        is LoadState.NotLoading -> ConversationListPresentation.Empty
+        is LoadState.NotLoading -> {
+            if (refresh.endOfPaginationReached) {
+                ConversationListPresentation.Empty
+            } else {
+                ConversationListPresentation.Loading
+            }
+        }
     }
 }
 
