@@ -47,12 +47,12 @@ object CoreTokens {
     val LightError = Color(0xFFD93829)
     val LightSuccess = Color(0xFF059669)
 
-    val CardRadius = 12.dp
+    val CardRadius = 16.dp
     val PillRadius = 999.dp
     val GutterXs = 4.dp
     val GutterSm = 8.dp
-    val GutterMd = 12.dp
-    val GutterLg = 16.dp
+    val GutterMd = 14.dp
+    val GutterLg = 18.dp
     val GutterXl = 24.dp
 
     val Canvas: Color @Composable get() = if (LocalDarkMode.current) OledTokens.Surface else LightCanvas
@@ -98,7 +98,9 @@ fun CoreCard(
         shadowElevation = 0.dp,
         tonalElevation = 0.dp,
     ) {
-        content()
+        Column(modifier = Modifier.fillMaxWidth()) {
+            content()
+        }
     }
 }
 
@@ -112,17 +114,17 @@ fun CoreSectionLabel(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = CoreTokens.GutterXs),
+            .padding(horizontal = CoreTokens.GutterXs, vertical = CoreTokens.GutterSm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = text,
             color = CoreTokens.Muted,
-            fontSize = 11.sp,
-            lineHeight = 14.sp,
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.04.em,
+            letterSpacing = 0.02.em,
             maxLines = 1,
         )
         trailing?.invoke()
@@ -166,10 +168,10 @@ fun CoreRow(
         if (icon != null) {
             Box(
                 modifier = Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(12.dp))
                     .background(CoreTokens.Pill)
-                    .border(1.dp, CoreTokens.Outline, RoundedCornerShape(10.dp)),
+                    .border(1.dp, CoreTokens.Outline, RoundedCornerShape(12.dp)),
                 contentAlignment = Alignment.Center,
             ) {
                 icon()
@@ -179,8 +181,8 @@ fun CoreRow(
             Text(
                 text = title,
                 color = CoreTokens.Ink,
-                fontSize = 14.sp,
-                lineHeight = 19.sp,
+                fontSize = 15.sp,
+                lineHeight = 21.sp,
                 fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -190,8 +192,8 @@ fun CoreRow(
                     text = subtitle,
                     color = CoreTokens.Muted,
                     fontSize = 12.sp,
-                    lineHeight = 16.sp,
-                    maxLines = 1,
+                    lineHeight = 17.sp,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

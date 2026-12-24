@@ -46,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
@@ -100,6 +101,7 @@ import me.rerere.vexiahub.ui.context.LocalNavController
 import me.rerere.vexiahub.ui.context.LocalToaster
 import me.rerere.vexiahub.ui.context.Navigator
 import me.rerere.vexiahub.ui.hooks.ChatInputState
+import me.rerere.vexiahub.ui.theme.CoreMark
 import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.ui.hooks.EditStateContent
 import me.rerere.vexiahub.ui.hooks.useEditState
@@ -733,6 +735,9 @@ private fun ChatPageContent(
                     inputState.editingQueuedCommand = null
                     inputState.setMessageText(suggestion)
                 },
+                onOpenModelSetup = {
+                    navController.navigate(Screen.SettingModels)
+                },
                 onTranslate = { message, locale ->
                     vm.translateMessage(message, locale)
                 },
@@ -1130,28 +1135,35 @@ private fun TopBar(
                 },
                 color = Color.Transparent,
             ) {
-                Column {
-                    val model = settings.getCurrentChatModel()
-                    val provider = model?.findProvider(providers = settings.providers, checkOverwrite = false)
-                    Text(
-                        text = conversation.title.ifBlank { stringResource(R.string.chat_page_new_chat) },
-                        maxLines = 1,
-                        style = MaterialTheme.typography.titleSmall.copy(
-                            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-                        ),
-                        color = CoreTokens.Ink,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (model != null && provider != null) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
+                ) {
+                    CoreMark(diameter = 28.dp)
+                    Column {
+                        val model = settings.getCurrentChatModel()
+                        val provider = model?.findProvider(providers = settings.providers, checkOverwrite = false)
                         Text(
-                            text = "${model.displayName} · ${provider.name}",
-                            overflow = TextOverflow.Ellipsis,
+                            text = conversation.title.ifBlank { stringResource(R.string.chat_page_new_chat) },
                             maxLines = 1,
-                            color = CoreTokens.Muted,
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 9.sp,
-                            )
+                            style = MaterialTheme.typography.titleSmall.copy(
+                                fontSize = 15.sp,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                            ),
+                            color = CoreTokens.Ink,
+                            overflow = TextOverflow.Ellipsis,
                         )
+                        if (model != null && provider != null) {
+                            Text(
+                                text = "${model.displayName} · ${provider.name}",
+                                overflow = TextOverflow.Ellipsis,
+                                maxLines = 1,
+                                color = CoreTokens.Muted,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 11.sp,
+                                )
+                            )
+                        }
                     }
                 }
             }

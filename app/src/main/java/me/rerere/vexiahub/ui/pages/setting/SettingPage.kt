@@ -81,7 +81,6 @@ import me.rerere.vexiahub.Screen
 import me.rerere.vexiahub.data.datastore.isNotConfigured
 import me.rerere.vexiahub.data.files.FilesManager
 import me.rerere.vexiahub.ui.components.nav.BackButton
-import me.rerere.vexiahub.ui.components.ui.Select
 import me.rerere.vexiahub.ui.components.ui.icons.DiscordIcon
 import me.rerere.vexiahub.ui.components.ui.icons.TencentQQIcon
 import me.rerere.vexiahub.ui.context.LocalNavController
@@ -95,7 +94,8 @@ import me.rerere.vexiahub.ui.theme.CoreDivider
 import me.rerere.vexiahub.ui.theme.CoreRow
 import me.rerere.vexiahub.ui.theme.CoreSectionLabel
 import me.rerere.vexiahub.ui.theme.CoreTokens
-import me.rerere.vexiahub.ui.theme.CustomColors
+import androidx.compose.material3.TopAppBarDefaults
+import me.rerere.vexiahub.ui.theme.CoreMark
 import me.rerere.vexiahub.ui.theme.OledDestructiveButton
 import me.rerere.vexiahub.ui.theme.OledPillSelector
 import me.rerere.vexiahub.ui.theme.OledRadioRow
@@ -171,13 +171,20 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        text = stringResource(R.string.settings),
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 20.sp,
-                        ),
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
+                    ) {
+                        CoreMark(diameter = 28.dp)
+                        Text(
+                            text = stringResource(R.string.settings),
+                            style = MaterialTheme.typography.titleLarge.copy(
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 18.sp,
+                            ),
+                            color = CoreTokens.Ink,
+                        )
+                    }
                 },
                 navigationIcon = { BackButton() },
                 actions = {
@@ -189,7 +196,12 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                         Spacer(modifier = Modifier.width(20.dp))
                     }
                 },
-                colors = CustomColors.topBarColors
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = CoreTokens.Canvas,
+                    titleContentColor = CoreTokens.Ink,
+                    navigationIconContentColor = CoreTokens.Ink,
+                    actionIconContentColor = CoreTokens.Ink,
+                )
             )
         },
         containerColor = CoreTokens.Canvas
@@ -285,7 +297,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                             .map { model -> model to provider.name }
                     }.take(4)
                 Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
-                    CoreSectionLabel("DEFAULT MODEL")
+                    CoreSectionLabel("Default model")
                     CoreCard {
                         if (modelChoices.isEmpty()) {
                             OledRadioRow(
@@ -311,10 +323,10 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
 
             item("agentControls") {
                 Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
-                    CoreSectionLabel("AGENT CONTROLS")
+                    CoreSectionLabel("Agent controls")
                     CoreCard {
                         OledSliderRow(
-                            label = "Parallel Read-Only Tools",
+                            label = "Max parallel tools",
                             value = settings.maxParallelReadOnlyTools.toFloat(),
                             valueRange = 1f..8f,
                             onValueChange = {
@@ -372,7 +384,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
 
             item("interface") {
                 Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
-                    CoreSectionLabel("INTERFACE & DEVICE")
+                    CoreSectionLabel("Look & display")
                     CoreCard {
                         Column(
                             modifier = Modifier.padding(CoreTokens.GutterLg),
@@ -420,40 +432,9 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
             }
 
             item("workspaceGeneral") {
-                val selectedColorModeText = when (colorMode) {
-                    ColorMode.SYSTEM -> stringResource(R.string.setting_page_color_mode_system)
-                    ColorMode.LIGHT -> stringResource(R.string.setting_page_color_mode_light)
-                    ColorMode.DARK -> stringResource(R.string.setting_page_color_mode_dark)
-                }
                 Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
-                    CoreSectionLabel("WORKSPACE")
+                    CoreSectionLabel("Workspace")
                     CoreCard {
-                        CoreRow(
-                            title = stringResource(R.string.setting_page_color_mode),
-                            subtitle = selectedColorModeText,
-                            icon = { Icon(HugeIcons.Sun01, null) },
-                            trailing = {
-                                Select(
-                                    options = ColorMode.entries,
-                                    selectedOption = colorMode,
-                                    onOptionSelected = {
-                                        colorMode = it
-                                        navController.navigate(Screen.Setting) {
-                                            popUpTo(Screen.Setting) { inclusive = true }
-                                        }
-                                    },
-                                    optionToString = {
-                                        when (it) {
-                                            ColorMode.SYSTEM -> stringResource(R.string.setting_page_color_mode_system)
-                                            ColorMode.LIGHT -> stringResource(R.string.setting_page_color_mode_light)
-                                            ColorMode.DARK -> stringResource(R.string.setting_page_color_mode_dark)
-                                        }
-                                    },
-                                    modifier = Modifier.width(132.dp)
-                                )
-                            },
-                        )
-                        CoreDivider()
                         CoreRow(
                             title = stringResource(R.string.setting_page_assistant),
                             subtitle = stringResource(R.string.setting_page_assistant_desc),
@@ -475,7 +456,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
 
             item("workspaceModels") {
                 Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
-                    CoreSectionLabel("MODELS & SERVICES")
+                    CoreSectionLabel("Models & services")
                     CoreCard {
                         CoreRow(
                             title = stringResource(R.string.setting_page_default_model),
@@ -522,7 +503,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
 
             item("workspaceAutomation") {
                 Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
-                    CoreSectionLabel("AUTOMATION & CHANNELS")
+                    CoreSectionLabel("Automation & channels")
                     CoreCard {
                         CoreRow(
                             title = stringResource(R.string.setting_page_web_server),
@@ -585,7 +566,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
 
             item("workspaceDevice") {
                 Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
-                    CoreSectionLabel("DEVICE & DIAGNOSTICS")
+                    CoreSectionLabel("Device & diagnostics")
                     CoreCard {
                         CoreRow(
                             title = stringResource(R.string.setting_page_doctor),
@@ -675,7 +656,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                     value = filesManager.countChatFiles()
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
-                    CoreSectionLabel("DATA")
+                    CoreSectionLabel("Data")
                     CoreCard {
                         CoreRow(
                             title = stringResource(R.string.setting_page_data_backup),
@@ -710,7 +691,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 val share = stringResource(R.string.setting_page_share)
                 val noShareApp = stringResource(R.string.setting_page_no_share_app)
                 Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
-                    CoreSectionLabel("ABOUT")
+                    CoreSectionLabel("About")
                     CoreCard {
                         Row(
                             modifier = Modifier

@@ -46,6 +46,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
@@ -66,6 +69,7 @@ import me.rerere.hugeicons.stroke.Sparkles
 import me.rerere.hugeicons.stroke.TransactionHistory
 import me.rerere.vexiahub.R
 import me.rerere.vexiahub.ui.theme.CoreBadge
+import me.rerere.vexiahub.ui.theme.CoreMark
 import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.Screen
 import me.rerere.vexiahub.data.datastore.Settings
@@ -165,6 +169,25 @@ fun ChatDrawerContent(
                 settings = settings,
                 onClick = { navController.navigate(Screen.Backup) },
             )
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
+            ) {
+                CoreMark(diameter = 28.dp)
+                Text(
+                    text = "Vexia Core",
+                    color = CoreTokens.Ink,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.01).em,
+                    modifier = Modifier.weight(1f),
+                )
+                CoreBadge(text = "AGENT", accent = true)
+            }
 
             // 用户头像和昵称自定义区域
             Row(

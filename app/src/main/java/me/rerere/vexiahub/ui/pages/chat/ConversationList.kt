@@ -9,6 +9,8 @@ import me.rerere.hugeicons.stroke.Delete01
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -47,11 +49,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
 import androidx.paging.LoadState
 import me.rerere.vexiahub.R
+import me.rerere.vexiahub.ui.theme.CoreMark
 import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.data.model.Conversation
 import me.rerere.vexiahub.ui.theme.extendColors
@@ -89,13 +93,7 @@ internal fun conversationListPresentation(
     return when (refresh) {
         LoadState.Loading -> ConversationListPresentation.Loading
         is LoadState.Error -> ConversationListPresentation.Error
-        is LoadState.NotLoading -> {
-            if (refresh.endOfPaginationReached) {
-                ConversationListPresentation.Empty
-            } else {
-                ConversationListPresentation.Loading
-            }
-        }
+        is LoadState.NotLoading -> ConversationListPresentation.Empty
     }
 }
 
@@ -113,9 +111,18 @@ fun ColumnScope.ConversationList(
     onMoveToAssistant: (Conversation) -> Unit = {}
 ) {
     var hasScrolledToCurrent by remember(current.id) { mutableStateOf(false) }
+    val refreshState = conversations.loadState.refresh
+    var loadTimedOut by remember { mutableStateOf(false) }
+    LaunchedEffect(refreshState) {
+        loadTimedOut = false
+        if (refreshState is LoadState.Loading) {
+            delay(2500)
+            loadTimedOut = true
+        }
+    }
     val presentation = conversationListPresentation(
         itemCount = conversations.itemCount,
-        refresh = conversations.loadState.refresh,
+        refresh = if (loadTimedOut) LoadState.NotLoading(endOfPaginationReached = true) else refreshState,
     )
 
     LaunchedEffect(current.id, conversations.itemCount, hasScrolledToCurrent) {
@@ -139,13 +146,26 @@ fun ColumnScope.ConversationList(
     ) {
         when (presentation) {
             ConversationListPresentation.Loading -> item {
-                Box(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(24.dp),
-                    contentAlignment = Alignment.Center,
+                        .padding(CoreTokens.GutterMd)
+                        .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
+                        .background(CoreTokens.Card, RoundedCornerShape(CoreTokens.CardRadius))
+                        .padding(CoreTokens.GutterMd),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
                 ) {
-                    CircularProgressIndicator()
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(16.dp),
+                        strokeWidth = 2.dp,
+                        color = CoreTokens.Accent,
+                    )
+                    Text(
+                        text = "Loading threads...",
+                        color = CoreTokens.Muted,
+                        style = MaterialTheme.typography.labelMedium,
+                    )
                 }
             }
 
@@ -176,18 +196,27 @@ fun ColumnScope.ConversationList(
             }
 
             ConversationListPresentation.Empty -> item {
-                Surface(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
-                    shape = RoundedCornerShape(8.dp),
-                    color = CoreTokens.Card,
+                        .padding(horizontal = CoreTokens.GutterMd, vertical = CoreTokens.GutterXl),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
                 ) {
+                    CoreMark(diameter = 40.dp)
                     Text(
                         text = stringResource(id = R.string.chat_page_no_conversations),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(16.dp),
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = FontWeight.Medium,
+                            color = CoreTokens.Ink,
+                        ),
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        text = "Start a new chat to see your threads here.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = CoreTokens.Muted,
+                        textAlign = TextAlign.Center,
                     )
                 }
             }

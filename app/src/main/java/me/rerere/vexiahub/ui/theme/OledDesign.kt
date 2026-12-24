@@ -72,12 +72,12 @@ object OledTokens {
     val NeonViolet = Color(0xFF8A2BE2)
     val CoralGold = Color(0xFFFF6B4A)
 
-    val CardRadius = 12.dp
+    val CardRadius = 16.dp
     val PillRadius = 999.dp
     val GutterXs = 4.dp
     val GutterSm = 8.dp
-    val GutterMd = 12.dp
-    val GutterLg = 16.dp
+    val GutterMd = 14.dp
+    val GutterLg = 18.dp
     val GutterXl = 24.dp
 }
 
@@ -136,10 +136,10 @@ fun OledSectionLabel(
         text = text,
         modifier = modifier.padding(horizontal = OledTokens.GutterXs),
         color = CoreTokens.Muted,
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
         fontWeight = FontWeight.SemiBold,
-        letterSpacing = 0.04.em,
+        letterSpacing = 0.02.em,
     )
 }
 
@@ -159,7 +159,9 @@ fun OledCard(
         shadowElevation = 0.dp,
         tonalElevation = 0.dp,
     ) {
-        content()
+        Column(modifier = Modifier.fillMaxWidth()) {
+            content()
+        }
     }
 }
 
