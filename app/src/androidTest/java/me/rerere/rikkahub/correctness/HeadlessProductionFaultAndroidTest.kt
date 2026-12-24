@@ -76,6 +76,12 @@ class HeadlessProductionFaultAndroidTest {
         assistant = Assistant(name = "Synthetic correctness gate", chatModelId = model.id)
         settings.update(Settings(assistantId = assistant.id, assistants = listOf(assistant), chatModelId = model.id,
             providers = listOf(ProviderSetting.OpenAI(models = listOf(model), baseUrl = "http://127.0.0.1:1/v1"))))
+        withTimeout(10_000L) {
+            settings.settingsFlow.first {
+                it.assistantId == assistant.id &&
+                    it.providers.any { provider -> provider.models.any { candidate -> candidate.id == model.id } }
+            }
+        }
         config.setEnabled(true)
         config.addTrustedPackage("<adb>")
         val callbacksContext = object : ContextWrapper(context) {
@@ -195,8 +201,7 @@ class HeadlessProductionFaultAndroidTest {
         scope.cancel()
         val engine = engine(registry, koin.get())
         val result = withTimeout(10_000L) { engine.dispatch(caller(), SubAgentRequest("synthetic cancelled launch")) }
-        check(result is SubAgentEngine.DispatchResult.Ok) { "Expected dispatch Ok but got $result" }
-        val run = result.run
+        val run = dispatchOk(result).run
         assertEquals(SubAgentStatus.CANCELLED, run.status)
         assertEquals("cancelled", koin.get<AgentRunRepository>().getByDomainId(AgentRunKind.SubAgent, run.id).single().status)
         assertEquals(0, registry.runs.value.values.count { it.status == SubAgentStatus.PENDING || it.status == SubAgentStatus.RUNNING })
@@ -223,7 +228,7 @@ class HeadlessProductionFaultAndroidTest {
         database.openHelper.writableDatabase.execSQL(
             "CREATE TRIGGER gbao_gate_setup BEFORE INSERT ON ConversationEntity WHEN NEW.assistant_id='${assistant.id}' BEGIN SELECT RAISE(ABORT,'injected engine setup failure'); END",
         )
-        val failed = engine(registry, koin.get()).dispatch(caller(), SubAgentRequest("synthetic setup failure")) as SubAgentEngine.DispatchResult.Ok
+        val failed = dispatchOk(engine(registry, koin.get()).dispatch(caller(), SubAgentRequest("synthetic setup failure")))
         assertEquals(SubAgentStatus.FAILED, failed.run.status)
         assertEquals("failed", koin.get<AgentRunRepository>().getByDomainId(AgentRunKind.SubAgent, failed.run.id).single().status)
         database.openHelper.writableDatabase.execSQL("DROP TRIGGER gbao_gate_setup")
@@ -234,7 +239,7 @@ class HeadlessProductionFaultAndroidTest {
             else if (stage == ChatServiceProbePoint.AFTER_ENQUEUE) { executing.await(); awaitCancellation() }
         }
         val engine = engine(registry, koin.get())
-        val result = engine.dispatch(caller(), SubAgentRequest("synthetic active cancellation", runInBackground = true)) as SubAgentEngine.DispatchResult.Ok
+        val result = dispatchOk(engine.dispatch(caller(), SubAgentRequest("synthetic active cancellation", runInBackground = true)))
         val conversation = withTimeout(15_000L) { executing.await() }
         assertTrue(HeadlessConversations.isHeadless(conversation))
         registry.requestCancel(result.run.id)
@@ -248,9 +253,9 @@ class HeadlessProductionFaultAndroidTest {
 
     @Test fun engineQueuedAdmissionFailureCancelsTheDurableCommandBeforeHandleReturn() = runBlocking {
         val probe = failWhileQueued()
-        val result = engine(SubAgentRegistry(), koin.get()).dispatch(
+        val result = dispatchOk(engine(SubAgentRegistry(), koin.get()).dispatch(
             caller(), SubAgentRequest("synthetic queued admission failure"),
-        ) as SubAgentEngine.DispatchResult.Ok
+        ))
         assertEquals(SubAgentStatus.FAILED, result.run.status)
         assertEquals("failed", koin.get<AgentRunRepository>()
             .getByDomainId(AgentRunKind.SubAgent, result.run.id).single().status)
@@ -297,6 +302,10 @@ class HeadlessProductionFaultAndroidTest {
         assertEquals(0, probe.executions.get())
         return conversation
     }
+
+    private fun dispatchOk(result: SubAgentEngine.DispatchResult): SubAgentEngine.DispatchResult.Ok =
+        result as? SubAgentEngine.DispatchResult.Ok
+            ?: error("Expected dispatch Ok but got $result")
 
     private fun engine(registry: SubAgentRegistry, repository: AgentRunRepository) =
         SubAgentEngine(registry, koin.get(), koin.get(), settings, scope, repository)
