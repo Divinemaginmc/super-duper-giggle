@@ -1,6 +1,6 @@
 import type { Readable } from 'node:stream';
 
-namespace Rikka {
+namespace Vexia {
   export const version: string = '1.0.0';
 }
 

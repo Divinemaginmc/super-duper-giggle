@@ -35,7 +35,7 @@
 | `owner_skill_manage` | 7 | `skill_list`, `skill_install`, `skill_update`, `skill_uninstall`, `skill_bind`, `skill_unbind`, `skill_test` |
 | `owner_workflow_manage` | 17 | `workflow_list`, `workflow_create`, `workflow_update`, `workflow_delete`, `workflow_set_enabled`, `workflow_run`, `schedule_list`, `schedule_create`, `schedule_update`, `schedule_set_enabled`, `schedule_run_now`, `schedule_delete`, `alarm_list`, `alarm_create`, `alarm_update`, `alarm_set_enabled`, `alarm_delete` |
 | `owner_ui` | 5 | `ui_navigate`, `ui_open_conversation`, `ui_open_provider`, `ui_open_tts`, `ui_open_settings` |
-| `owner_doctor` | 4 | `rikkahub_state_get`, `doctor_check`, `doctor_repair`, `doctor_recover_operation` |
+| `owner_doctor` | 4 | `vexiahub_state_get`, `doctor_check`, `doctor_repair`, `doctor_recover_operation` |
 | `owner_run_manage` | 4 | `run_list`, `run_get`, `run_cancel`, `run_retry` |
 | `owner_quick_capture_manage` | 3 | `quick_capture_get`, `quick_capture_update`, `quick_capture_trigger` |
 | `owner_plugin_manage` | 7 | `plugin_list`, `plugin_runtime_set`, `plugin_install_managed`, `plugin_approve`, `plugin_set_enabled`, `plugin_bind`, `plugin_uninstall` |

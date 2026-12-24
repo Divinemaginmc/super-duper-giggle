@@ -6,7 +6,7 @@ Status: implemented incrementally in the P0 workspace; final serial verification
 
 Operit was reviewed at commit `723c313d` as an architectural reference for tool execution,
 managed surfaces, and extension points. Its GPL/LGPL-adjacent implementation details are not a
-drop-in dependency for RikkaHub's Android application and security model.
+drop-in dependency for VexiaHub's Android application and security model.
 
 ## Decisions
 
@@ -34,10 +34,10 @@ drop-in dependency for RikkaHub's Android application and security model.
 
 ## Operit Borrowing Boundary
 
-RikkaHub borrows only the general ideas of a registry, declared manifests, lifecycle-aware
+VexiaHub borrows only the general ideas of a registry, declared manifests, lifecycle-aware
 sessions, and hook boundaries. It does not copy Operit's source code, static global session maps,
 open JavaScript bridges, unrestricted file/network settings, `app_process` launch path, JAR
-handoff, or binder broadcast scheme. In particular, RikkaHub does not accept SSL errors, expose
+handoff, or binder broadcast scheme. In particular, VexiaHub does not accept SSL errors, expose
 raw tool inputs/results to plugins, or make a plugin's supplied "safe" claim authoritative.
 
 ## Diagnostics and Release Gate

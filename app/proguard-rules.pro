@@ -96,5 +96,5 @@
 -keep class uk.uuid.slf4j.android.** { *; }
 
 # Shizuku loads the UserService class and its constructors from the installed APK.
--keep class me.rerere.rikkahub.privilege.ExternalPrivilegeUserService { public <init>(...); *; }
--keep class me.rerere.rikkahub.privilege.IExternalPrivilegeBridgeService** { *; }
+-keep class me.rerere.vexiahub.privilege.ExternalPrivilegeUserService { public <init>(...); *; }
+-keep class me.rerere.vexiahub.privilege.IExternalPrivilegeBridgeService** { *; }

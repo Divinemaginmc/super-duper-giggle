@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "me.rerere.rikkahub.assistantproxy"
+    namespace = "me.rerere.vexiahub.assistantproxy"
     compileSdk = 37
 
     defaultConfig {
@@ -27,7 +27,7 @@ android {
 
     signingConfigs {
         val configuredDebugStore = localProperties.getProperty("debugStoreFile")
-            ?: System.getenv("RIKKAHUB_DEBUG_KEYSTORE")
+            ?: System.getenv("VEXIAHUB_DEBUG_KEYSTORE")
         val debugStoreFile = configuredDebugStore?.let(::file)
             ?: file("${System.getProperty("user.home")}/.android/debug.keystore")
         if (debugStoreFile.isFile) {

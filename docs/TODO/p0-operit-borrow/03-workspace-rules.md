@@ -7,7 +7,7 @@ Status: IMPLEMENTED
 Delivered:
 
 - Resolve `/workspace/RULES.md`, root/deeper `AGENTS.md`, and
-  `/workspace/.rikkahub/AGENTS.md` with deterministic later-rule precedence.
+  `/workspace/.vexiahub/AGENTS.md` with deterministic later-rule precedence.
 - Reject absolute escape paths, `..`, NUL input, invalid UTF-8, empty files, and read/stat errors.
 - Cache by workspace, normalized path, size, and modification time; invalidate stale path entries.
 - Limit each file to 16,384 characters and the combined rule content to 32,768 characters while

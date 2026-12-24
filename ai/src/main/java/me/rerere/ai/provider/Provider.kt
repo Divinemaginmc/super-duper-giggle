@@ -154,7 +154,7 @@ data class BackgroundRuntimeAttestation(
             digest.updateLengthPrefixed(label.toByteArray(Charsets.UTF_8))
             digest.updateLengthPrefixed(value.toByteArray(Charsets.UTF_8))
         }
-        field("domain", "rikkahub-background-runtime-attestation-v1")
+        field("domain", "vexiahub-background-runtime-attestation-v1")
         field("schema_version", schemaVersion.toString())
         field("provider_runtime_abi", providerRuntimeAbi)
         field("sdk_abi", sdkAbi)
@@ -268,7 +268,7 @@ data class RemoteBackgroundDispatchAttestation(
             digest.updateLengthPrefixed(label.toByteArray(Charsets.UTF_8))
             digest.updateLengthPrefixed(value.toByteArray(Charsets.UTF_8))
         }
-        field("domain", "rikkahub-remote-background-dispatch-attestation-v1")
+        field("domain", "vexiahub-remote-background-dispatch-attestation-v1")
         field("schema_version", schemaVersion.toString())
         field("api_family", apiFamily.name)
         field("canonical_origin", apiFamily.canonicalOrigin)

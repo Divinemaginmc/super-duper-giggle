@@ -4,7 +4,7 @@ keyword	import
 	 kotlinx.coroutines.delay\n\n
 comment	/**\n * A tiny chat session.\n *\n * 
 doctag	@author
-comment	 Rikka\n */
+comment	 Vexia\n */
 	\n
 keyword	class
 	 

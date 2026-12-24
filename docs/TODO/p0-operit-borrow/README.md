@@ -3,7 +3,7 @@
 Fixed point: `be51e31635ba68f5c15713b24436c1d6e4280718`
 Reference only: Operit `723c313db3c18b974388a7c49eecbe48747c58fe` (LGPL-3.0)
 
-This work is a clean-room RikkaHub implementation. Operit supplies behavioural ideas and
+This work is a clean-room VexiaHub implementation. Operit supplies behavioural ideas and
 contracts only; its ToolPkg/ObjectBox/runtime implementations are not copied.
 
 ## Invariants

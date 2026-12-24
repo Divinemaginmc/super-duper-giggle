@@ -44,10 +44,10 @@ import java.util.concurrent.TimeUnit
 const val ROLE_USER = "user"
 const val ROLE_ASSISTANT = "assistant"
 
-internal const val LITERT_PROMPT_RENDERER_ABI = "rikkahub-litert-render-v2"
-internal const val LITERT_NATIVE_TOOL_ABI = "rikkahub-run-tool-v1"
-internal const val LITERT_BACKGROUND_RUNTIME_ABI = "rikkahub-litert-background-v1"
-private const val TURN_FINGERPRINT_DOMAIN = "rikkahub-litert-turn-v2"
+internal const val LITERT_PROMPT_RENDERER_ABI = "vexiahub-litert-render-v2"
+internal const val LITERT_NATIVE_TOOL_ABI = "vexiahub-run-tool-v1"
+internal const val LITERT_BACKGROUND_RUNTIME_ABI = "vexiahub-litert-background-v1"
+private const val TURN_FINGERPRINT_DOMAIN = "vexiahub-litert-turn-v2"
 private const val MODEL_FINGERPRINT_BUFFER_BYTES = 1024 * 1024
 private val LOWER_SHA256 = Regex("^[0-9a-f]{64}$")
 
@@ -688,7 +688,7 @@ class LiteRtRuntime(private val context: Context) {
         val systemInstruction: Contents? =
             if (!systemInstructionText.isNullOrBlank()) Contents.of(systemInstructionText) else null
         val systemInstructionFingerprint = strongFingerprint(
-            domain = "rikkahub-litert-system-v1",
+            domain = "vexiahub-litert-system-v1",
             fields = listOf(systemInstructionText.orEmpty().toByteArray(Charsets.UTF_8)),
         )
         val desiredConversationKey = ConversationKey(

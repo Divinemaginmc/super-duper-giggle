@@ -31,7 +31,7 @@ const SEARCH_TOOL_NAME = "search";
 
 const SEARCH_SERVICE_LABELS: Record<string, string> = {
   bing_local: "Bing",
-  rikkahub: "RikkaHub",
+  vexiahub: "VexiaHub",
   zhipu: "Zhipu",
   tavily: "Tavily",
   exa: "Exa",

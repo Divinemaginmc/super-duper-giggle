@@ -350,12 +350,12 @@ export function SettingsDialog({
                     {t("settings.about_description")}
                   </p>
                   <a
-                    href="https://rikka-ai.com"
+                    href="https://vexia-ai.com"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs text-muted-foreground underline-offset-4 hover:text-brand-cyan hover:underline"
                   >
-                    RikkaHub
+                    VexiaHub
                   </a>
                 </div>
               ) : null}
