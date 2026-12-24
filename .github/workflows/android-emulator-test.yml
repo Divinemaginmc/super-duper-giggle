@@ -114,4 +114,4 @@ jobs:
             -I .github/ci/pnpm-web-ui.gradle
             -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=768m"
             -Pkotlin.daemon.jvmargs=-Xmx4g
-            connectedDebugAndroidTest --no-daemon
+            :app:connectedDebugAndroidTest --no-daemon
