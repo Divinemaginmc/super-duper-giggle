@@ -29,8 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import me.rerere.vexiahub.ui.theme.LocalDarkMode
-import me.rerere.vexiahub.ui.theme.OledTokens
+import me.rerere.vexiahub.ui.theme.CoreTokens
 
 enum class SwitchSize {
     Small,
@@ -46,9 +45,9 @@ fun Switch(
     size: SwitchSize = SwitchSize.Medium,
     enabled: Boolean = true,
     trackColor: Color = MaterialTheme.colorScheme.primary,
-    trackColorUnchecked: Color = MaterialTheme.colorScheme.surfaceVariant,
-    thumbColor: Color = MaterialTheme.colorScheme.onPrimary,
-    thumbColorUnchecked: Color = MaterialTheme.colorScheme.onSurfaceVariant
+    trackColorUnchecked: Color = CoreTokens.Pill,
+    thumbColor: Color = CoreTokens.OnPrimary,
+    thumbColorUnchecked: Color = CoreTokens.Muted
 ) {
     val dimensions = when (size) {
         SwitchSize.Small -> SwitchDimensions(
@@ -101,7 +100,7 @@ fun Switch(
             .clip(RoundedCornerShape(50))
             .background(currentTrackColor)
             .then(
-                if (LocalDarkMode.current && !checked) Modifier.border(1.dp, OledTokens.Outline, RoundedCornerShape(50))
+                if (!checked) Modifier.border(1.dp, CoreTokens.Outline, RoundedCornerShape(50))
                 else Modifier
             )
             .clickable(

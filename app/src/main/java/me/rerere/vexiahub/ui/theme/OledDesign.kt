@@ -133,11 +133,11 @@ fun OledSectionLabel(
     Text(
         text = text,
         modifier = modifier.padding(horizontal = OledTokens.GutterXs),
-        color = OledTokens.OnSurfaceMuted,
-        fontSize = 12.sp,
+        color = CoreTokens.Muted,
+        fontSize = 11.sp,
         lineHeight = 14.sp,
-        fontWeight = FontWeight.Medium,
-        letterSpacing = 0.01.em,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = 0.04.em,
     )
 }
 
@@ -150,10 +150,10 @@ fun OledCard(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .border(1.dp, OledTokens.Outline, RoundedCornerShape(OledTokens.CardRadius))
-            .clip(RoundedCornerShape(OledTokens.CardRadius)),
-        color = OledTokens.SurfaceElevated,
-        contentColor = OledTokens.OnSurfaceElevated,
+            .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
+            .clip(RoundedCornerShape(CoreTokens.CardRadius)),
+        color = CoreTokens.Card,
+        contentColor = CoreTokens.Ink,
         shadowElevation = 0.dp,
         tonalElevation = 0.dp,
     ) {
@@ -182,21 +182,21 @@ fun OledIdentityBlock(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(OledTokens.SurfacePill)
-                    .border(1.dp, OledTokens.Outline, CircleShape),
+                    .background(CoreTokens.Pill)
+                    .border(1.dp, CoreTokens.Outline, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = initials,
-                    color = OledTokens.OnSurface,
+                    color = CoreTokens.Ink,
                     fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
+                    fontWeight = FontWeight.SemiBold,
                 )
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    color = OledTokens.OnSurface,
+                    color = CoreTokens.Ink,
                     fontSize = 15.sp,
                     lineHeight = 20.sp,
                     fontWeight = FontWeight.Medium,
@@ -205,7 +205,7 @@ fun OledIdentityBlock(
                 )
                 Text(
                     text = subtitle,
-                    color = OledTokens.OnSurfaceMuted,
+                    color = CoreTokens.Muted,
                     fontSize = 13.sp,
                     lineHeight = 19.sp,
                     maxLines = 1,
@@ -214,13 +214,13 @@ fun OledIdentityBlock(
             }
             Text(
                 text = badge,
-                color = OledTokens.OnSurfacePill,
+                color = CoreTokens.Ink,
                 fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(OledTokens.PillRadius))
-                    .background(OledTokens.SurfacePill)
-                    .border(1.dp, OledTokens.Outline, RoundedCornerShape(OledTokens.PillRadius))
+                    .clip(RoundedCornerShape(CoreTokens.PillRadius))
+                    .background(CoreTokens.Pill)
+                    .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.PillRadius))
                     .padding(horizontal = OledTokens.GutterSm, vertical = OledTokens.GutterXs),
             )
         }
@@ -240,7 +240,7 @@ fun OledRadioRow(
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .background(if (selected) OledTokens.SurfacePill else Color.Transparent)
+            .background(if (selected) CoreTokens.Pill else Color.Transparent)
             .padding(OledTokens.GutterLg),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(OledTokens.GutterMd),
@@ -248,7 +248,7 @@ fun OledRadioRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = OledTokens.OnSurface,
+                color = CoreTokens.Ink,
                 fontSize = 15.sp,
                 lineHeight = 20.sp,
                 fontWeight = FontWeight.Medium,
@@ -257,7 +257,7 @@ fun OledRadioRow(
             )
             Text(
                 text = description,
-                color = OledTokens.OnSurfaceMuted,
+                color = CoreTokens.Muted,
                 fontSize = 13.sp,
                 lineHeight = 19.sp,
                 maxLines = 2,
@@ -282,8 +282,8 @@ fun OledPillSelector(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(OledTokens.PillRadius))
-            .background(OledTokens.SurfacePill)
-            .border(1.dp, OledTokens.Outline, RoundedCornerShape(OledTokens.PillRadius))
+            .background(CoreTokens.Pill)
+            .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.PillRadius))
             .padding(OledTokens.GutterXs),
         horizontalArrangement = Arrangement.spacedBy(OledTokens.GutterXs),
         verticalAlignment = Alignment.CenterVertically,
@@ -293,13 +293,13 @@ fun OledPillSelector(
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(OledTokens.PillRadius))
-                    .background(if (active) OledTokens.Primary else Color.Transparent)
+                    .background(if (active) CoreTokens.Primary else Color.Transparent)
                     .clickable { onSelected(index) }
                     .padding(horizontal = OledTokens.GutterMd, vertical = OledTokens.GutterXs),
             ) {
                 Text(
                     text = label,
-                    color = if (active) OledTokens.OnPrimary else OledTokens.OnSurfaceMuted,
+                    color = if (active) CoreTokens.OnPrimary else CoreTokens.Muted,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                 )
@@ -328,7 +328,7 @@ fun OledSwitchRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
-                color = OledTokens.OnSurface,
+                color = CoreTokens.Ink,
                 fontSize = 15.sp,
                 lineHeight = 23.sp,
                 maxLines = 1,
@@ -337,7 +337,7 @@ fun OledSwitchRow(
             if (description != null) {
                 Text(
                     text = description,
-                    color = OledTokens.OnSurfaceMuted,
+                    color = CoreTokens.Muted,
                     fontSize = 13.sp,
                     lineHeight = 19.sp,
                     maxLines = 1,
@@ -374,10 +374,10 @@ fun OledSliderRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(text = label, color = OledTokens.OnSurface, fontSize = 15.sp)
+            Text(text = label, color = CoreTokens.Ink, fontSize = 15.sp)
             Text(
                 text = formatValue(current),
-                color = OledTokens.OnSurface,
+                color = CoreTokens.Ink,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
             )
@@ -402,15 +402,15 @@ fun OledDestructiveButton(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(OledTokens.CardRadius))
-            .background(OledTokens.SurfaceElevated)
-            .border(1.dp, OledTokens.Outline, RoundedCornerShape(OledTokens.CardRadius))
+            .background(CoreTokens.Card)
+            .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
             .clickable(onClick = onClick)
             .padding(horizontal = OledTokens.GutterLg, vertical = OledTokens.GutterMd),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = text,
-            color = OledTokens.Error,
+            color = CoreTokens.Error,
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
         )

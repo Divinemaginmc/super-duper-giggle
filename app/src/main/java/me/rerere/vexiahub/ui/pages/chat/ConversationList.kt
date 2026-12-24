@@ -52,6 +52,7 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
 import androidx.paging.LoadState
 import me.rerere.vexiahub.R
+import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.data.model.Conversation
 import me.rerere.vexiahub.ui.theme.extendColors
 import me.rerere.vexiahub.utils.toLocalString
@@ -154,7 +155,7 @@ fun ColumnScope.ConversationList(
                         .fillMaxWidth()
                         .padding(16.dp),
                     shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    color = CoreTokens.Card,
                 ) {
                     Row(
                         modifier = Modifier
@@ -180,7 +181,7 @@ fun ColumnScope.ConversationList(
                         .fillMaxWidth()
                         .padding(16.dp),
                     shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    color = CoreTokens.Card,
                 ) {
                     Text(
                         text = stringResource(id = R.string.chat_page_no_conversations),
@@ -248,7 +249,7 @@ private fun DateHeaderItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(CoreTokens.Pill)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -256,7 +257,7 @@ private fun DateHeaderItem(
             text = label,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
+            color = CoreTokens.Muted
         )
     }
 }
@@ -268,7 +269,7 @@ private fun PinnedHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(CoreTokens.Pill)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -276,14 +277,14 @@ private fun PinnedHeader(
             imageVector = HugeIcons.Pin,
             contentDescription = null,
             modifier = Modifier.size(16.dp),
-            tint = MaterialTheme.colorScheme.primary
+            tint = CoreTokens.Muted
         )
         Spacer(Modifier.size(8.dp))
         Text(
             text = stringResource(R.string.pinned_chats),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
+            color = CoreTokens.Muted
         )
     }
 }
@@ -302,7 +303,7 @@ private fun ConversationItem(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val backgroundColor = if (selected) {
-        MaterialTheme.colorScheme.surfaceColorAtElevation(8.dp)
+        CoreTokens.Pill
     } else {
         Color.Transparent
     }
@@ -341,7 +342,7 @@ private fun ConversationItem(
                     imageVector = HugeIcons.Pin,
                     contentDescription = "Pinned",
                     modifier = Modifier.size(12.dp),
-                    tint = MaterialTheme.colorScheme.primary
+                    tint = CoreTokens.Muted
                 )
             }
             AnimatedVisibility(loading) {

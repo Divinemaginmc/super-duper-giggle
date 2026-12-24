@@ -32,8 +32,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEachIndexed
 import me.rerere.vexiahub.ui.theme.CustomColors
-import me.rerere.vexiahub.ui.theme.LocalDarkMode
-import me.rerere.vexiahub.ui.theme.OledTokens
+import me.rerere.vexiahub.ui.theme.CoreTokens
 
 private val CardGroupCorner = 12.dp
 private val CardGroupItemSpacing = 1.dp
@@ -163,9 +162,8 @@ fun CardGroup(
 
     Column(modifier = modifier) {
         if (title != null) {
-            val labelColor = if (LocalDarkMode.current) OledTokens.OnSurfaceMuted else MaterialTheme.colorScheme.primary
-            CompositionLocalProvider(LocalContentColor provides labelColor) {
-                ProvideTextStyle(MaterialTheme.typography.labelMedium) {
+            CompositionLocalProvider(LocalContentColor provides CoreTokens.Muted) {
+                ProvideTextStyle(MaterialTheme.typography.labelMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)) {
                     Box(modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 8.dp)) {
                         title()
                     }

@@ -90,6 +90,7 @@ import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.FullScreen
 import me.rerere.hugeicons.stroke.Zap
 import me.rerere.vexiahub.R
+import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.data.datastore.Settings
 import me.rerere.vexiahub.data.datastore.getCurrentAssistant
 import me.rerere.vexiahub.data.datastore.getCurrentChatModel
@@ -144,7 +145,7 @@ fun ChatInput(
 ) {
     val toaster = LocalToaster.current
     val assistant = settings.getCurrentAssistant()
-    val hazeTintColor = MaterialTheme.colorScheme.surfaceContainerLow
+    val hazeTintColor = CoreTokens.Elevated
     val inputHazeStyle = HazeMaterials.thin(containerColor = hazeTintColor)
 
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -212,7 +213,7 @@ fun ChatInput(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.largeIncreased)
+                    .clip(RoundedCornerShape(20.dp))
                     .then(
                         if (settings.displaySetting.enableBlurEffect) Modifier.hazeEffect(
                             state = hazeState
@@ -223,9 +224,9 @@ fun ChatInput(
                         }
                         else Modifier
                     ),
-                shape = MaterialTheme.shapes.largeIncreased,
+                shape = RoundedCornerShape(20.dp),
                 tonalElevation = 0.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+                border = BorderStroke(1.dp, CoreTokens.Outline),
                 color = if (settings.displaySetting.enableBlurEffect) Color.Transparent else hazeTintColor,
             ) {
                 Column(
@@ -359,14 +360,14 @@ fun ChatInput(
                                     )
                             ) {
                                 val containerColor = when {
-                                    loading -> MaterialTheme.colorScheme.errorContainer
-                                    state.isEmpty() -> MaterialTheme.colorScheme.surfaceContainerHigh
-                                    else -> MaterialTheme.colorScheme.primary
+                                    loading -> CoreTokens.Error.copy(alpha = 0.2f)
+                                    state.isEmpty() -> CoreTokens.Pill
+                                    else -> CoreTokens.Primary
                                 }
                                 val contentColor = when {
-                                    loading -> MaterialTheme.colorScheme.onErrorContainer
-                                    state.isEmpty() -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                                    else -> MaterialTheme.colorScheme.onPrimary
+                                    loading -> CoreTokens.Error
+                                    state.isEmpty() -> CoreTokens.Muted.copy(alpha = 0.5f)
+                                    else -> CoreTokens.OnPrimary
                                 }
                                 Surface(
                                     modifier = Modifier.fillMaxSize(),
@@ -448,7 +449,7 @@ private fun TextInputRow(
         if (state.isEditing()) {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                color = CoreTokens.Pill,
             ) {
                 Row(
                     modifier = Modifier
@@ -565,7 +566,7 @@ private fun TextInputRow(
                 .onFocusChanged {
                     isFocused = it.isFocused
                 },
-            shape = MaterialTheme.shapes.largeIncreased,
+            shape = RoundedCornerShape(20.dp),
             placeholder = {
                 Text(stringResource(R.string.chat_input_placeholder))
             },
@@ -619,7 +620,7 @@ private fun CompletionPopup(
             .heightIn(max = 280.dp),
         shape = RoundedCornerShape(18.dp),
         tonalElevation = 2.dp,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+        border = BorderStroke(1.dp, CoreTokens.Outline),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         LazyColumn(

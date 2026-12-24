@@ -44,6 +44,7 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Edit03
 import me.rerere.hugeicons.stroke.LookTop
 import me.rerere.vexiahub.R
+import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.Screen
 import me.rerere.vexiahub.data.datastore.Settings
 import me.rerere.vexiahub.data.model.Assistant
@@ -185,10 +186,10 @@ private fun AssistantPickerSheet(
                     Card(
                         onClick = { onAssistantSelected(assistant) },
                         modifier = Modifier.animateItem(),
-                        shape = MaterialTheme.shapes.large,
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(CoreTokens.CardRadius),
                         colors = CardDefaults.cardColors(
-                            containerColor = if (checked) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
-                            contentColor = if (checked) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                            containerColor = if (checked) CoreTokens.Pill else CoreTokens.Card,
+                            contentColor = CoreTokens.Ink,
                         ),
                     ) {
                         AssistantItem(

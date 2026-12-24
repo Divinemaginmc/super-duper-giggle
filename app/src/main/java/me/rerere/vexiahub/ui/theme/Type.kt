@@ -10,72 +10,31 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import me.rerere.vexiahub.R
 
-val base = Typography()
-val Typography = Typography()
+/**
+ * Original Vexia Core typography.
+ * Explicitly pins the ROND/WONK variation axes to 0 so the interface never inherits
+ * a device-level quirky or handwritten system font.
+ */
+@OptIn(ExperimentalTextApi::class)
+private fun coreFont(weight: FontWeight) = Font(
+    resId = R.font.google_sans_flex,
+    weight = weight,
+    variationSettings = FontVariation.Settings(
+        FontVariation.weight(weight.weight),
+        FontVariation.width(100f),
+        FontVariation.grade(0),
+        FontVariation.Setting("ROND", 0f),
+        FontVariation.Setting("WONK", 0f),
+    ),
+)
 
-// Set of Material typography styles to start with
-//val Typography = Typography(
-//    displayLargeEmphasized = base.displayLargeEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Display.Emphasized.Large,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    displayMediumEmphasized = base.displayMediumEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Display.Emphasized.Medium,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    displaySmallEmphasized = base.displaySmallEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Display.Emphasized.Large,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    headlineLargeEmphasized = base.headlineLargeEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Headline.Emphasized.Large,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    headlineMediumEmphasized = base.headlineMediumEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Headline.Emphasized.Medium,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    headlineSmallEmphasized = base.headlineSmallEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Headline.Emphasized.Large,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    titleLargeEmphasized = base.titleLargeEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Title.Emphasized.Large,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    titleMediumEmphasized = base.titleMediumEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Title.Emphasized.Medium,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    titleSmallEmphasized = base.titleSmallEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Title.Emphasized.Small,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    bodyLargeEmphasized = base.bodyLargeEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Body.Emphasized.Large,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    bodyMediumEmphasized = base.bodyMediumEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Body.Emphasized.Medium,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    bodySmallEmphasized = base.bodySmallEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Body.Emphasized.Small,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    labelLargeEmphasized = base.labelLargeEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Label.Emphasized.Large,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    labelMediumEmphasized = base.labelMediumEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Label.Emphasized.Medium,
-//        fontWeight = FontWeight.Bold
-//    ),
-//    labelSmallEmphasized = base.labelSmallEmphasized.copy(
-//        fontFamily = GoogleSansFlex.Label.Emphasized.Small,
-//        fontWeight = FontWeight.Bold
-//    ),
-//)
+@OptIn(ExperimentalTextApi::class)
+val VexiaSans = FontFamily(
+    coreFont(FontWeight.Normal),
+    coreFont(FontWeight.Medium),
+    coreFont(FontWeight.SemiBold),
+    coreFont(FontWeight.Bold),
+)
 
 @OptIn(ExperimentalTextApi::class)
 val JetbrainsMono = FontFamily(
@@ -86,3 +45,25 @@ val JetbrainsMono = FontFamily(
         )
     )
 )
+
+private fun TextStyle.core(): TextStyle = copy(fontFamily = VexiaSans)
+
+val Typography = Typography().let { base ->
+    base.copy(
+        displayLarge = base.displayLarge.core(),
+        displayMedium = base.displayMedium.core(),
+        displaySmall = base.displaySmall.core(),
+        headlineLarge = base.headlineLarge.core(),
+        headlineMedium = base.headlineMedium.core(),
+        headlineSmall = base.headlineSmall.core(),
+        titleLarge = base.titleLarge.core(),
+        titleMedium = base.titleMedium.core(),
+        titleSmall = base.titleSmall.core(),
+        bodyLarge = base.bodyLarge.core(),
+        bodyMedium = base.bodyMedium.core(),
+        bodySmall = base.bodySmall.core(),
+        labelLarge = base.labelLarge.core(),
+        labelMedium = base.labelMedium.core(),
+        labelSmall = base.labelSmall.core(),
+    )
+}

@@ -12,10 +12,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -62,6 +65,8 @@ import me.rerere.hugeicons.stroke.Settings03
 import me.rerere.hugeicons.stroke.Sparkles
 import me.rerere.hugeicons.stroke.TransactionHistory
 import me.rerere.vexiahub.R
+import me.rerere.vexiahub.ui.theme.CoreBadge
+import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.Screen
 import me.rerere.vexiahub.data.datastore.Settings
 import me.rerere.vexiahub.data.model.Assistant
@@ -144,11 +149,13 @@ fun ChatDrawerContent(
     var showMenuPopup by remember { mutableStateOf(false) }
 
     ModalDrawerSheet(
-        modifier = Modifier.width(300.dp)
+        modifier = Modifier.width(300.dp),
+        drawerContainerColor = CoreTokens.Canvas,
+        drawerContentColor = CoreTokens.Ink,
     ) {
         Column(
-            modifier = Modifier.padding(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(CoreTokens.GutterMd),
+            verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterMd),
         ) {
             if (settings.displaySetting.showUpdates && !isPlayStore) {
                 UpdateCard(vm)
@@ -165,7 +172,7 @@ fun ChatDrawerContent(
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterMd),
             ) {
                 UIAvatar(
                     name = settings.displaySetting.userNickname.ifBlank { stringResource(R.string.user_default_name) },
@@ -179,7 +186,7 @@ fun ChatDrawerContent(
                             )
                         )
                     },
-                    modifier = Modifier.size(50.dp),
+                    modifier = Modifier.size(36.dp),
                 )
 
                 Column(
@@ -211,9 +218,10 @@ fun ChatDrawerContent(
                         )
                     }
                     Greeting(
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelSmall.copy(color = CoreTokens.Muted),
                     )
                 }
+                CoreBadge(text = "CORE", accent = true)
             }
 
             DrawerActions(navController = navController)
@@ -475,27 +483,28 @@ private fun DrawerActions(navController: Navigator) {
             onClick = { navController.navigate(Screen.MessageSearch) },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp),
-            shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
+                .clip(RoundedCornerShape(CoreTokens.CardRadius)),
+            shape = RoundedCornerShape(CoreTokens.CardRadius),
+            color = CoreTokens.Card,
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 10.dp),
+                    .padding(horizontal = CoreTokens.GutterMd, vertical = CoreTokens.GutterMd),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterMd),
             ) {
                 Icon(
                     imageVector = HugeIcons.Search01,
                     contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(16.dp),
+                    tint = CoreTokens.Muted,
                 )
                 Text(
                     text = stringResource(R.string.chat_page_search_chats),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = CoreTokens.Ink,
                 )
             }
         }
@@ -505,27 +514,28 @@ private fun DrawerActions(navController: Navigator) {
             onClick = { navController.navigate(Screen.History) },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp),
-            shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
+                .clip(RoundedCornerShape(CoreTokens.CardRadius)),
+            shape = RoundedCornerShape(CoreTokens.CardRadius),
+            color = CoreTokens.Card,
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 10.dp),
+                    .padding(horizontal = CoreTokens.GutterMd, vertical = CoreTokens.GutterMd),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterMd),
             ) {
                 Icon(
                     imageVector = HugeIcons.TransactionHistory,
                     contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(16.dp),
+                    tint = CoreTokens.Muted,
                 )
                 Text(
                     text = stringResource(R.string.chat_page_history),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = CoreTokens.Ink,
                 )
             }
         }
@@ -542,9 +552,9 @@ private fun DrawerAction(
     Surface(
         onClick = onClick,
         modifier = modifier,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        shape = CircleShape,
-        contentColor = MaterialTheme.colorScheme.onSurface,
+        color = CoreTokens.Pill,
+        shape = RoundedCornerShape(10.dp),
+        contentColor = CoreTokens.Ink,
     ) {
         Tooltip(
             tooltip = {
@@ -553,8 +563,9 @@ private fun DrawerAction(
         ) {
             Box(
                 modifier = Modifier
+                    .border(1.dp, CoreTokens.Outline, RoundedCornerShape(10.dp))
                     .padding(10.dp)
-                    .size(20.dp),
+                    .size(18.dp),
             ) {
                 icon()
             }
@@ -571,13 +582,8 @@ private fun AssistantItem(
     Surface(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = if (isCurrentAssistant) {
-            MaterialTheme.colorScheme.surfaceVariant
-        } else {
-            MaterialTheme.colorScheme.surface
-        },
-        tonalElevation = if (isCurrentAssistant) 2.dp else 0.dp
+        shape = RoundedCornerShape(CoreTokens.CardRadius),
+        color = if (isCurrentAssistant) CoreTokens.Pill else CoreTokens.Card
     ) {
         Row(
             modifier = Modifier

@@ -100,8 +100,7 @@ import me.rerere.vexiahub.ui.context.LocalNavController
 import me.rerere.vexiahub.ui.context.LocalToaster
 import me.rerere.vexiahub.ui.context.Navigator
 import me.rerere.vexiahub.ui.hooks.ChatInputState
-import me.rerere.vexiahub.ui.theme.LocalDarkMode
-import me.rerere.vexiahub.ui.theme.OledTokens
+import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.ui.hooks.EditStateContent
 import me.rerere.vexiahub.ui.hooks.useEditState
 import me.rerere.vexiahub.utils.base64DecodeOrOriginal
@@ -1096,15 +1095,15 @@ private fun TopBar(
         onUpdateTitle(it)
     }
 
-    val oledDark = LocalDarkMode.current
     TopAppBar(
-        modifier = Modifier.then(
-            if (oledDark) Modifier.drawBehind {
-                drawRect(color = OledTokens.Outline, size = Size(size.width, 1.dp.toPx()))
-            } else Modifier
-        ),
+        modifier = Modifier.drawBehind {
+            drawRect(color = CoreTokens.Outline, size = Size(size.width, 1.dp.toPx()))
+        },
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = if (oledDark) OledTokens.Surface.copy(alpha = 0.9f) else Color.Transparent
+            containerColor = CoreTokens.Canvas,
+            titleContentColor = CoreTokens.Ink,
+            navigationIconContentColor = CoreTokens.Ink,
+            actionIconContentColor = CoreTokens.Ink,
         ),
         navigationIcon = {
             if (!bigScreen) {
@@ -1130,23 +1129,25 @@ private fun TopBar(
                 color = Color.Transparent,
             ) {
                 Column {
-                    val assistant = settings.getCurrentAssistant()
                     val model = settings.getCurrentChatModel()
                     val provider = model?.findProvider(providers = settings.providers, checkOverwrite = false)
                     Text(
                         text = conversation.title.ifBlank { stringResource(R.string.chat_page_new_chat) },
                         maxLines = 1,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                        ),
+                        color = CoreTokens.Ink,
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (model != null && provider != null) {
                         Text(
-                            text = "${assistant.name.ifBlank { stringResource(R.string.assistant_page_default_assistant) }} / ${model.displayName} (${provider.name})",
+                            text = "${model.displayName} · ${provider.name}",
                             overflow = TextOverflow.Ellipsis,
                             maxLines = 1,
-                            color = LocalContentColor.current.copy(0.65f),
+                            color = CoreTokens.Muted,
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 8.sp,
+                                fontSize = 9.sp,
                             )
                         )
                     }

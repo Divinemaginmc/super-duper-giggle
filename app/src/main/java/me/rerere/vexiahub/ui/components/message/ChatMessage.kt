@@ -8,6 +8,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -79,6 +80,7 @@ import me.rerere.hugeicons.stroke.File02
 import me.rerere.hugeicons.stroke.MusicNote03
 import me.rerere.hugeicons.stroke.Video01
 import me.rerere.vexiahub.R
+import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.Screen
 import me.rerere.vexiahub.data.model.Assistant
 import me.rerere.vexiahub.data.model.AssistantAffectScope
@@ -442,19 +444,26 @@ private fun MessagePartsBlock(
                         val textContent = @Composable {
                             if (role == MessageRole.USER) {
                                 Surface(
-                                    modifier = Modifier.animateContentSize(),
-                                    shape = RoundedCornerShape(16.dp),
+                                    modifier = Modifier
+                                        .animateContentSize()
+                                        .border(
+                                            1.dp,
+                                            when (steeringAnnotation?.persistent) {
+                                                true -> CoreTokens.Accent.copy(alpha = 0.5f)
+                                                false -> CoreTokens.OutlineStrong
+                                                null -> CoreTokens.Outline
+                                            },
+                                            RoundedCornerShape(14.dp),
+                                        ),
+                                    shape = RoundedCornerShape(14.dp),
                                     color = when (steeringAnnotation?.persistent) {
-                                        true -> Color(0xFFFFE39A)
-                                            .copy(alpha = settings.displaySetting.bubbleOpacity)
-                                        false -> Color(0xFFDCC8FF)
-                                            .copy(alpha = settings.displaySetting.bubbleOpacity)
-                                        null -> MaterialTheme.colorScheme.primaryContainer
-                                            .copy(alpha = settings.displaySetting.bubbleOpacity)
+                                        true -> CoreTokens.Accent.copy(alpha = 0.14f)
+                                        false -> CoreTokens.Pill.copy(alpha = 0.9f)
+                                        null -> CoreTokens.Pill.copy(alpha = settings.displaySetting.bubbleOpacity)
                                     },
                                     onClick = { onUserMessageClick?.invoke() },
                                 ) {
-                                    Column(modifier = Modifier.padding(8.dp)) {
+                                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
                                         MarkdownBlock(
                                             content = part.text.replaceRegexes(
                                                 assistant = assistant,
@@ -469,8 +478,8 @@ private fun MessagePartsBlock(
                                 if (settings.displaySetting.showAssistantBubble) {
                                     Surface(
                                         modifier = Modifier.animateContentSize(),
-                                        shape = RoundedCornerShape(16.dp),
-                                        color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = settings.displaySetting.bubbleOpacity),
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = CoreTokens.Card.copy(alpha = settings.displaySetting.bubbleOpacity),
                                     ) {
                                         Column(modifier = Modifier.padding(8.dp)) {
                                             MarkdownBlock(
