@@ -79,7 +79,10 @@ class HeadlessProductionFaultAndroidTest {
         withTimeout(10_000L) {
             settings.settingsFlow.first {
                 it.assistantId == assistant.id &&
-                    it.providers.any { provider -> provider.models.any { candidate -> candidate.id == model.id } }
+                    it.assistants.any { candidate -> candidate.id == assistant.id } &&
+                    it.providers.any { provider ->
+                        provider.enabled && provider.models.any { candidate -> candidate.id == model.id }
+                    }
             }
         }
         config.setEnabled(true)
