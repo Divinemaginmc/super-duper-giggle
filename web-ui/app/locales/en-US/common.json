@@ -125,10 +125,10 @@
     "web_session_open": "No password set",
     "clear_session": "Clear web session",
     "brand_caption": "Vexia Studio · 2026 Edition",
-    "appearance_description": "Customize how Zovex Kaze looks and feels.",
+    "appearance_description": "Customize how Vexia looks and feels.",
     "assistants_description": "Choose which assistant handles your chats.",
     "providers_description": "Current assistant model and provider.",
     "web_access_description": "Manage embedded web client access.",
-    "about_description": "Zovex Kaze — AI Companion by Vexia Studio."
+    "about_description": "Vexia — AI Companion by Vexia Studio."
   }
 }

@@ -47,6 +47,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -98,6 +99,8 @@ import me.rerere.vexiahub.ui.context.LocalNavController
 import me.rerere.vexiahub.ui.context.LocalToaster
 import me.rerere.vexiahub.ui.context.Navigator
 import me.rerere.vexiahub.ui.hooks.ChatInputState
+import me.rerere.vexiahub.ui.theme.LocalDarkMode
+import me.rerere.vexiahub.ui.theme.OledTokens
 import me.rerere.vexiahub.ui.hooks.EditStateContent
 import me.rerere.vexiahub.ui.hooks.useEditState
 import me.rerere.vexiahub.utils.base64DecodeOrOriginal
@@ -1092,8 +1095,16 @@ private fun TopBar(
         onUpdateTitle(it)
     }
 
+    val oledDark = LocalDarkMode.current
     TopAppBar(
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+        modifier = Modifier.then(
+            if (oledDark) Modifier.drawBehind {
+                drawRect(color = OledTokens.Outline, size = Size(size.width, 1.dp.toPx()))
+            } else Modifier
+        ),
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = if (oledDark) OledTokens.Surface.copy(alpha = 0.9f) else Color.Transparent
+        ),
         navigationIcon = {
             if (!bigScreen) {
                 IconButton(

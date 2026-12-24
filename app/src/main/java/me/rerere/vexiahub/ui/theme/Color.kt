@@ -175,17 +175,31 @@ object CustomColors {
     val topBarColors: TopAppBarColors
         @Composable get() {
             return if (!LocalDarkMode.current) TopAppBarDefaults.topAppBarColors(
-                containerColor = colorScheme.surfaceContainer,
-                scrolledContainerColor = colorScheme.surfaceContainer
-            ) else TopAppBarDefaults.topAppBarColors()
+                containerColor = OledTokens.Surface,
+                scrolledContainerColor = OledTokens.SurfaceElevated
+            ) else TopAppBarDefaults.topAppBarColors(
+                containerColor = OledTokens.Surface,
+                scrolledContainerColor = OledTokens.SurfaceElevated,
+                titleContentColor = OledTokens.OnSurface,
+                navigationIconContentColor = OledTokens.OnSurface,
+                actionIconContentColor = OledTokens.OnSurface
+            )
         }
 
     val cardColors: CardColors
-        @Composable get() = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer)
+        @Composable get() = CardDefaults.cardColors(
+            containerColor = if (LocalDarkMode.current) OledTokens.SurfaceElevated else colorScheme.surfaceContainer
+        )
 
     val cardColorsOnSurfaceContainer: CardColors
-        @Composable get() = CardDefaults.cardColors(containerColor = colorScheme.surfaceBright)
+        @Composable get() = CardDefaults.cardColors(
+            containerColor = if (LocalDarkMode.current) OledTokens.SurfacePill else colorScheme.surfaceBright
+        )
 
     val listItemColors: ListItemColors
-        @Composable get() = ListItemDefaults.colors(containerColor = colorScheme.surfaceBright)
+        @Composable get() = ListItemDefaults.colors(
+            containerColor = if (LocalDarkMode.current) OledTokens.SurfaceElevated else colorScheme.surfaceBright,
+            headlineColor = if (LocalDarkMode.current) OledTokens.OnSurface else colorScheme.onSurface,
+            supportingColor = if (LocalDarkMode.current) OledTokens.OnSurfaceMuted else colorScheme.onSurfaceVariant,
+        )
 }

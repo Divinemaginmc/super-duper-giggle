@@ -180,7 +180,7 @@ function ChainOfThoughtStepContent({
   const iconContent = icon ? (
     <div className="size-3.5">{icon}</div>
   ) : (
-    <div className="size-2 rounded-full bg-brand-cyan shadow-[0_0_8px_#1eeffe]" />
+    <div className="size-2 rounded-full bg-electric-cyan shadow-[0_0_8px_#00f0ff]" />
   );
 
   const indicator = onClick ? (

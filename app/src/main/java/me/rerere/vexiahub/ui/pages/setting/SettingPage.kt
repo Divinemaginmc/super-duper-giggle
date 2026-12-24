@@ -2,7 +2,9 @@ package me.rerere.vexiahub.ui.pages.setting
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,6 +12,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,7 +23,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -27,7 +31,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,11 +40,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import me.rerere.ai.provider.ModelType
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.AiMagic
 import me.rerere.hugeicons.stroke.Alert01
@@ -74,6 +78,16 @@ import me.rerere.hugeicons.stroke.SmartPhone01
 import me.rerere.hugeicons.stroke.Sun01
 import me.rerere.hugeicons.stroke.WavingHand01
 import me.rerere.vexiahub.R
+import me.rerere.vexiahub.ui.theme.LocalDarkMode
+import me.rerere.vexiahub.ui.theme.OledCard
+import me.rerere.vexiahub.ui.theme.OledDestructiveButton
+import me.rerere.vexiahub.ui.theme.OledIdentityBlock
+import me.rerere.vexiahub.ui.theme.OledPillSelector
+import me.rerere.vexiahub.ui.theme.OledRadioRow
+import me.rerere.vexiahub.ui.theme.OledSectionLabel
+import me.rerere.vexiahub.ui.theme.OledSliderRow
+import me.rerere.vexiahub.ui.theme.OledSwitchRow
+import me.rerere.vexiahub.ui.theme.OledTokens
 import me.rerere.vexiahub.Screen
 import me.rerere.vexiahub.data.datastore.isNotConfigured
 import me.rerere.vexiahub.data.files.FilesManager
@@ -95,8 +109,8 @@ import org.koin.compose.koinInject
 
 @Composable
 fun SettingPage(vm: SettingVM = koinViewModel()) {
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val navController = LocalNavController.current
+    val toastContext = LocalContext.current
     val settings by vm.settings.collectAsStateWithLifecycle()
     val filesManager: FilesManager = koinInject()
     val agentRuntimeHomeItem = AgentRuntimeSettingsRoute.settingsHomeItem
@@ -128,41 +142,229 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
         )
     }
 
+    var confirmClearChatFiles by remember { mutableStateOf(false) }
+    val oledDark = LocalDarkMode.current
+
+    if (confirmClearChatFiles) {
+        AlertDialog(
+            onDismissRequest = { confirmClearChatFiles = false },
+            title = { Text("Clear chat files") },
+            text = { Text("Delete cached chat attachment files? Conversations themselves are kept.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    filesManager.deleteChatFiles(filesManager.listImageFiles().map { Uri.fromFile(it) })
+                    confirmClearChatFiles = false
+                    Toast.makeText(toastContext, "Chat files cleared", Toast.LENGTH_SHORT).show()
+                }) {
+                    Text("Clear", color = OledTokens.Error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmClearChatFiles = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
+    }
+
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
+            TopAppBar(
                 title = {
-                    Text(text = stringResource(R.string.settings))
+                    Text(
+                        text = stringResource(R.string.settings),
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
                 },
                 navigationIcon = {
                     BackButton()
                 },
                 actions = {
-                    if(settings.developerMode) {
-                        IconButton(
-                            onClick = {
-                                navController.navigate(Screen.Developer)
-                            }
-                        ) {
+                    if (settings.developerMode) {
+                        IconButton(onClick = { navController.navigate(Screen.Developer) }) {
                             Icon(HugeIcons.Developer, "Developer")
                         }
+                    } else {
+                        Spacer(modifier = Modifier.width(48.dp))
                     }
                 },
-                scrollBehavior = scrollBehavior,
                 colors = CustomColors.topBarColors
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = CustomColors.topBarColors.containerColor
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = innerPadding + PaddingValues(8.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = innerPadding + PaddingValues(
+                horizontal = OledTokens.GutterLg,
+                vertical = OledTokens.GutterXl
+            ),
+            verticalArrangement = Arrangement.spacedBy(OledTokens.GutterXl),
         ) {
             if (settings.isNotConfigured()) {
                 item {
                     ProviderConfigWarningCard(navController)
+                }
+            }
+
+            if (oledDark) {
+                item("coreAgentHero") {
+                    val nickname = settings.displaySetting.userNickname.ifBlank { "Vexia Agent" }
+                    val initials = nickname.split(Regex("\\s+")).mapNotNull { it.firstOrNull() }.take(2)
+                        .joinToString("").uppercase().ifBlank { "VX" }
+                    val assistantName = settings.assistants.find { it.id == settings.assistantId }?.name
+                        ?.takeIf { it.isNotBlank() } ?: "Vexia"
+                    val modelChoices = settings.providers
+                        .filter { it.enabled }
+                        .flatMap { provider ->
+                            provider.models
+                                .filter { model -> model.type == ModelType.CHAT }
+                                .map { model -> model to provider.name }
+                        }
+                        .take(3)
+
+                    Column(verticalArrangement = Arrangement.spacedBy(OledTokens.GutterXl)) {
+                        OledIdentityBlock(
+                            initials = initials,
+                            title = nickname,
+                            subtitle = assistantName,
+                            badge = "Vexia",
+                        )
+
+                        Column(verticalArrangement = Arrangement.spacedBy(OledTokens.GutterSm)) {
+                            OledSectionLabel("Default Model")
+                            OledCard {
+                                Column {
+                                    if (modelChoices.isEmpty()) {
+                                        OledRadioRow(
+                                            title = "Configure a model",
+                                            description = "Add a provider and model to start chatting",
+                                            selected = false,
+                                            onClick = { navController.navigate(Screen.SettingModels) },
+                                        )
+                                    } else {
+                                        modelChoices.forEachIndexed { index, (model, providerName) ->
+                                            if (index > 0) {
+                                                Spacer(
+                                                    Modifier
+                                                        .fillMaxWidth()
+                                                        .padding(horizontal = OledTokens.GutterLg)
+                                                        .height(1.dp)
+                                                        .background(OledTokens.Outline)
+                                                )
+                                            }
+                                            OledRadioRow(
+                                                title = model.displayName.ifBlank { model.modelId },
+                                                description = providerName,
+                                                selected = model.id == settings.chatModelId,
+                                                onClick = {
+                                                    vm.updateSettings(settings.copy(chatModelId = model.id))
+                                                },
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(OledTokens.GutterSm)) {
+                            OledSectionLabel("Inference Parameters")
+                            OledCard {
+                                OledSliderRow(
+                                    label = "Parallel Read-Only Tools",
+                                    value = settings.maxParallelReadOnlyTools.toFloat(),
+                                    valueRange = 1f..8f,
+                                    onValueChange = {
+                                        vm.updateSettings(settings.copy(maxParallelReadOnlyTools = it.toInt()))
+                                    },
+                                    formatValue = { "%.0f".format(it) },
+                                )
+                            }
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(OledTokens.GutterSm)) {
+                            OledSectionLabel("Active Agent Skills")
+                            OledCard {
+                                Column {
+                                    OledSwitchRow(
+                                        label = "Web Search",
+                                        checked = settings.enableWebSearch,
+                                        onCheckedChange = { vm.updateSettings(settings.copy(enableWebSearch = it)) },
+                                    )
+                                    OledSwitchRow(
+                                        label = "Parallel Read-Only Tools",
+                                        checked = settings.parallelReadOnlyToolsEnabled,
+                                        onCheckedChange = {
+                                            vm.updateSettings(settings.copy(parallelReadOnlyToolsEnabled = it))
+                                        },
+                                    )
+                                    OledSwitchRow(
+                                        label = "Managed Virtual Display",
+                                        checked = settings.managedVirtualDisplayEnabled,
+                                        onCheckedChange = {
+                                            vm.updateSettings(settings.copy(managedVirtualDisplayEnabled = it))
+                                        },
+                                    )
+                                    OledSwitchRow(
+                                        label = "Plugin Runtime",
+                                        checked = settings.pluginRuntimeEnabled,
+                                        onCheckedChange = {
+                                            vm.updateSettings(settings.copy(pluginRuntimeEnabled = it))
+                                        },
+                                    )
+                                    OledSwitchRow(
+                                        label = "Haptic Tap Feedback",
+                                        checked = settings.displaySetting.enableMessageGenerationHapticEffect,
+                                        onCheckedChange = {
+                                            vm.updateSettings(
+                                                settings.copy(
+                                                    displaySetting = settings.displaySetting.copy(
+                                                        enableMessageGenerationHapticEffect = it
+                                                    )
+                                                )
+                                            )
+                                        },
+                                    )
+                                }
+                            }
+                        }
+
+                        Column(verticalArrangement = Arrangement.spacedBy(OledTokens.GutterSm)) {
+                            OledSectionLabel("Interface & Device")
+                            OledCard {
+                                Column(
+                                    modifier = Modifier.padding(OledTokens.GutterLg),
+                                    verticalArrangement = Arrangement.spacedBy(OledTokens.GutterMd),
+                                ) {
+                                    var colorMode by rememberColorMode()
+                                    OledPillSelector(
+                                        options = listOf(
+                                            stringResource(R.string.setting_page_color_mode_system),
+                                            stringResource(R.string.setting_page_color_mode_dark),
+                                            stringResource(R.string.setting_page_color_mode_light),
+                                        ),
+                                        selectedIndex = when (colorMode) {
+                                            ColorMode.SYSTEM -> 0
+                                            ColorMode.DARK -> 1
+                                            ColorMode.LIGHT -> 2
+                                        },
+                                        onSelected = { selected ->
+                                            val mode = when (selected) {
+                                                0 -> ColorMode.SYSTEM
+                                                1 -> ColorMode.DARK
+                                                else -> ColorMode.LIGHT
+                                            }
+                                            colorMode = mode
+                                            navController.navigate(Screen.Setting) {
+                                                popUpTo(Screen.Setting) { inclusive = true }
+                                            }
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
@@ -487,6 +689,14 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                         leadingContent = { Icon(HugeIcons.Share04, null) },
                         supportingContent = { Text(stringResource(R.string.setting_page_share_desc)) },
                         headlineContent = { Text(stringResource(R.string.setting_page_share)) },
+                    )
+                }
+            }
+            if (oledDark) {
+                item("clearChatFiles") {
+                    OledDestructiveButton(
+                        text = "Clear Chat Files",
+                        onClick = { confirmClearChatFiles = true },
                     )
                 }
             }

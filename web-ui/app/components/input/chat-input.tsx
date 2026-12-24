@@ -501,9 +501,9 @@ function ChatInputInner({
       <div className="mx-auto w-full max-w-3xl px-4 py-4">
         <div
           className={cn(
-            "relative flex flex-col gap-2 rounded-2xl border border-brand-cyan/25 bg-card/70 p-2 shadow-[0_8px_32px_rgb(2_12_27_/_0.45)] backdrop-blur-md transition-shadow focus-within:border-brand-cyan/60 focus-within:shadow-[0_0_28px_rgb(30_239_254_/_0.18)]",
+            "relative flex flex-col gap-2 rounded-2xl border border-outline bg-surface-elevated/90 p-2 backdrop-blur-md transition-colors duration-state-change focus-within:border-outline-strong",
             dragActive &&
-              "border-primary/40 bg-primary/5 ring-2 ring-primary/30",
+              "border-outline-strong bg-surface-pill/60",
           )}
           onDragEnter={handleDragEnter}
           onDragOver={handleDragOver}
@@ -513,12 +513,12 @@ function ChatInputInner({
           }}
         >
           {dragActive ? (
-            <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center rounded-2xl border-2 border-dashed border-brand-cyan/60 bg-background/80 px-4 text-center text-sm font-medium text-brand-cyan">
+            <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center rounded-2xl border-2 border-dashed border-electric-cyan/60 bg-surface/90 px-4 text-center text-sm font-medium text-electric-cyan">
               {t("chat.drop_to_upload")}
             </div>
           ) : null}
           {isEditing ? (
-            <div className="flex items-center justify-between rounded-xl border border-primary/30 bg-primary/5 px-3 py-2 text-xs">
+            <div className="flex items-center justify-between rounded-xl border border-outline bg-surface-pill px-3 py-2 text-xs">
               <span className="text-primary">{t("chat.editing_tip")}</span>
               <Button
                 type="button"
@@ -541,7 +541,7 @@ function ChatInputInner({
                   type="button"
                   disabled={!canUseQuickMessage}
                   className={cn(
-                    "shrink-0 rounded-full border border-brand-violet/35 bg-brand-violet/10 px-3 py-1 text-xs text-foreground transition-colors hover:bg-brand-violet/20 disabled:cursor-not-allowed disabled:opacity-50",
+                    "shrink-0 rounded-full border border-outline bg-surface-pill px-3 py-1 text-xs text-on-surface-pill transition-colors duration-state-change hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-50",
                   )}
                   onClick={() => {
                     handleSuggestionSelect(suggestion);
@@ -560,7 +560,7 @@ function ChatInputInner({
                 return (
                   <div
                     key={key}
-                    className="group inline-flex max-w-[220px] items-center gap-1 rounded-full border bg-background/80 px-2 py-1 text-xs"
+                    className="group inline-flex max-w-[220px] items-center gap-1 rounded-full border border-outline bg-surface-pill px-2 py-1 text-xs"
                   >
                     {part.type === "image" ? (
                       <img
@@ -573,7 +573,7 @@ function ChatInputInner({
                     )}
                     <span className="truncate">{partLabel(part, t)}</span>
                     <button
-                      className="rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+                      className="rounded p-0.5 text-on-surface-muted hover:bg-surface-hover hover:text-on-surface"
                       onClick={async () => {
                         if (!ready || disabled || isGenerating || submitting)
                           return;
@@ -648,7 +648,7 @@ function ChatInputInner({
                     variant="ghost"
                     size="icon"
                     disabled={!canUpload}
-                    className="size-8 rounded-full text-brand-cyan hover:text-brand-cyan hover:bg-brand-cyan/10"
+                    className="size-8 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-hover"
                   >
                     <Plus
                       className={cn(
@@ -723,10 +723,10 @@ function ChatInputInner({
               disabled={actionDisabled}
               size="icon"
               className={cn(
-                "size-9 rounded-full shadow-sm",
+                "size-9 rounded-full",
                 isGenerating && !submitting
                   ? "bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                  : "bg-brand-cyan text-brand-navy shadow-[0_0_20px_rgb(30_239_254_/_0.45)] hover:bg-brand-cyan/90",
+                  : "bg-primary text-on-primary hover:bg-on-surface-pill",
               )}
             >
               {submitting || uploading ? (
@@ -781,7 +781,7 @@ function QuickMessageButton({
           variant="ghost"
           size="icon"
           disabled={disabled}
-          className="size-8 rounded-full text-muted-foreground hover:text-brand-cyan hover:bg-brand-cyan/10"
+          className="size-8 rounded-full text-on-surface-muted hover:text-on-surface hover:bg-surface-hover"
         >
           <Zap className="size-4" />
         </Button>

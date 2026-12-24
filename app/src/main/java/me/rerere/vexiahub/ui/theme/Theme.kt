@@ -3,6 +3,9 @@ package me.rerere.vexiahub.ui.theme
 import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.LocalOverscrollFactory
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
@@ -13,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.Modifier
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -21,6 +25,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import kotlinx.serialization.Serializable
+import me.rerere.vexiahub.ui.theme.OledAmbientAccent
+import me.rerere.vexiahub.ui.theme.OledAmbientGlow
+import me.rerere.vexiahub.ui.theme.OledTokens
+import me.rerere.vexiahub.ui.theme.ProvideOledAmbient
 import me.rerere.vexiahub.ui.hooks.rememberAmoledDarkMode
 import me.rerere.vexiahub.ui.hooks.rememberCurrentColorMode
 import me.rerere.vexiahub.ui.hooks.rememberUserSettingsState
@@ -31,7 +39,6 @@ val LocalExtendColors = compositionLocalOf { ExtendLightColors }
 
 val LocalDarkMode = compositionLocalOf { false }
 
-private val AMOLED_DARK_BACKGROUND = Color(0xFF000000)
 
 @Serializable
 enum class ColorMode {
@@ -68,8 +75,20 @@ fun VexiahubTheme(
     val colorSchemeConverted = remember(darkTheme, amoledDarkMode, colorScheme) {
         if (darkTheme && amoledDarkMode) {
             colorScheme.copy(
-                background = AMOLED_DARK_BACKGROUND,
-                surface = AMOLED_DARK_BACKGROUND,
+                background = OledTokens.Surface,
+                surface = OledTokens.Surface,
+                surfaceDim = OledTokens.Surface,
+                surfaceBright = OledTokens.SurfaceElevated,
+                surfaceContainerLowest = OledTokens.Surface,
+                surfaceContainerLow = OledTokens.Surface,
+                surfaceContainer = OledTokens.SurfaceElevated,
+                surfaceContainerHigh = OledTokens.SurfaceElevated,
+                surfaceContainerHighest = OledTokens.SurfacePill,
+                outline = OledTokens.Outline,
+                outlineVariant = OledTokens.OutlineStrong,
+                primary = OledTokens.Primary,
+                onPrimary = OledTokens.OnPrimary,
+                onSurfaceVariant = OledTokens.OnSurfaceMuted,
             )
         } else {
             colorScheme
@@ -89,17 +108,29 @@ fun VexiahubTheme(
         }
     }
 
+    val oledAmbient = if (settings.dynamicColor) OledAmbientAccent.CYAN else OledAmbientAccent.VIOLET
+
     CompositionLocalProvider(
         LocalDarkMode provides darkTheme,
         LocalExtendColors provides extendColors,
         LocalOverscrollFactory provides null
     ) {
-        MaterialExpressiveTheme(
-            colorScheme = colorSchemeConverted,
-            typography = Typography,
-            content = content,
-            motionScheme = MotionScheme.expressive()
-        )
+        ProvideOledAmbient(oledAmbient) {
+            MaterialExpressiveTheme(
+                colorScheme = colorSchemeConverted,
+                typography = Typography,
+                motionScheme = MotionScheme.expressive()
+            ) {
+                if (darkTheme) {
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        OledAmbientGlow(oledAmbient, modifier = Modifier.matchParentSize())
+                        content()
+                    }
+                } else {
+                    content()
+                }
+            }
+        }
     }
 }
 
