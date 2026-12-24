@@ -5,7 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.runBlocking
 import me.rerere.rikkahub.data.db.AppDatabase
-import me.rerere.rikkahub.data.db.entity.MemoryScopeStateEntity
+import me.rerere.rikkahub.data.db.entity.DreamExperienceStateEntity
 import me.rerere.rikkahub.memory.dreaming.model.DreamRunMode
 import me.rerere.rikkahub.memory.dreaming.model.DreamScopeId
 import me.rerere.rikkahub.memory.dreaming.runtime.EnsurePendingSynthesisRunRequest
@@ -68,12 +68,12 @@ class RoomDreamSynthesisSchedulingStoreContractTest {
     }
 
     private suspend fun insertDirtyScope(scopeId: DreamScopeId) {
-        database.dreamDao().insertScopeStateIfAbsent(
-            MemoryScopeStateEntity(
-                scopeId = scopeId.value,
-                memoryEpoch = 4,
+        database.dreamExperienceDao().insertStateIfAbsent(
+            DreamExperienceStateEntity(
+                pairScopeId = scopeId.value,
+                experienceEpoch = 4,
                 observerCheckpointEpoch = 4,
-                lastAppliedMemoryEpoch = 0,
+                appliedExperienceEpoch = 0,
                 updatedAtMs = NOW,
             ),
         )

@@ -97,31 +97,21 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Generate disposable CI signing keystore
-        run: |
-          keytool -genkeypair -v \
-            -keystore "$RUNNER_TEMP/ci-debug.keystore" \
-            -storepass android -keypass android -alias androiddebugkey \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US"
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
 
       - name: Run connected Android tests on emulator
-        env:
-          CI_KEYSTORE_FILE: ${{ runner.temp }}/ci-debug.keystore
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
           target: google_apis
           arch: x86_64
           disable-linux-hw-accel: false
+          # The debug build is used because production correctness probes are
+          # gated behind BuildConfig.DEBUG (see ChatService.correctnessProbe).
           script: >-
             ./gradlew
             -I .github/ci/pnpm-web-ui.gradle
-            -I .github/ci/release-test-build-type.gradle
-            -I .github/ci/ci-signing.gradle
             -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=768m"
             -Pkotlin.daemon.jvmargs=-Xmx4g
-            connectedReleaseAndroidTest --no-daemon
+            connectedDebugAndroidTest --no-daemon

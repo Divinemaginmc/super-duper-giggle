@@ -413,6 +413,10 @@ class DreamDaoContractTest {
                 finishedAtMs = 125,
                 inputTokens = 10,
                 outputTokens = 5,
+                promptContractVersion = "v1",
+                validatorVersion = "v1",
+                inputMemoryCount = 1,
+                inputManifestHash = "manifest-1",
             ),
         )
         dao.insertRun(
