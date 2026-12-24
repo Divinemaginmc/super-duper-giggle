@@ -1,10 +1,7 @@
 package me.rerere.vexiahub.ui.components.ui
 
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -24,7 +21,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -103,17 +99,8 @@ private fun CardGroupListItem(
     val isFirst = index == 0
     val isLast = index == count - 1
 
-    val interactionSource = remember { MutableInteractionSource() }
-    val isPressed by interactionSource.collectIsPressedAsState()
-
-    val topCorner by animateDpAsState(
-        targetValue = if (isPressed || count == 1 || isFirst) CardGroupCorner else CardGroupInnerCorner,
-        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-    )
-    val bottomCorner by animateDpAsState(
-        targetValue = if (isPressed || count == 1 || isLast) CardGroupCorner else CardGroupInnerCorner,
-        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-    )
+    val topCorner = if (count == 1 || isFirst) CardGroupCorner else CardGroupInnerCorner
+    val bottomCorner = if (count == 1 || isLast) CardGroupCorner else CardGroupInnerCorner
 
     ListItem(
         headlineContent = item.headlineContent,
@@ -130,7 +117,7 @@ private fun CardGroupListItem(
             .then(
                 if (item.onClick != null) {
                     Modifier.clickable(
-                        interactionSource = interactionSource,
+                        interactionSource = null,
                         indication = LocalIndication.current,
                         onClick = item.onClick,
                     )

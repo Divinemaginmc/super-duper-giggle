@@ -1,6 +1,5 @@
 package me.rerere.vexiahub.ui.theme
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -95,33 +95,35 @@ fun OledAmbientGlow(
     accent: OledAmbientAccent,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier = modifier.fillMaxSize()) {
-        val w = size.width
-        val h = size.height
-        if (w <= 0f || h <= 0f) return@Canvas
-        val cyan = if (accent == OledAmbientAccent.VIOLET) OledTokens.NeonViolet else OledTokens.ElectricCyan
-        drawRect(
-            brush = Brush.radialGradient(
-                colors = listOf(cyan.copy(alpha = 0.11f), Color.Transparent),
-                center = Offset(w * 0.12f, -h * 0.04f),
-                radius = maxOf(w, h) * 0.65f,
-            ),
-        )
-        drawRect(
-            brush = Brush.radialGradient(
-                colors = listOf(OledTokens.NeonViolet.copy(alpha = 0.10f), Color.Transparent),
-                center = Offset(w * 0.92f, h * 0.03f),
-                radius = maxOf(w, h) * 0.6f,
-            ),
-        )
-        drawRect(
-            brush = Brush.radialGradient(
-                colors = listOf(OledTokens.CoralGold.copy(alpha = 0.06f), Color.Transparent),
-                center = Offset(w * 0.5f, h * 1.04f),
-                radius = maxOf(w, h) * 0.55f,
-            ),
-        )
-    }
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .drawWithCache {
+                val w = size.width
+                val h = size.height
+                val primary = if (accent == OledAmbientAccent.VIOLET) {
+                    OledTokens.NeonViolet
+                } else {
+                    OledTokens.ElectricCyan
+                }
+                val topLeft = Brush.radialGradient(
+                    colors = listOf(primary.copy(alpha = 0.10f), Color.Transparent),
+                    center = Offset(w * 0.12f, -h * 0.04f),
+                    radius = maxOf(w, h) * 0.55f,
+                )
+                val topRight = Brush.radialGradient(
+                    colors = listOf(OledTokens.NeonViolet.copy(alpha = 0.09f), Color.Transparent),
+                    center = Offset(w * 0.92f, h * 0.03f),
+                    radius = maxOf(w, h) * 0.5f,
+                )
+                onDrawBehind {
+                    if (w > 0f && h > 0f) {
+                        drawRect(topLeft)
+                        drawRect(topRight)
+                    }
+                }
+            }
+    )
 }
 
 /** Stitch section label: compact, medium weight, muted. */

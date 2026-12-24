@@ -390,7 +390,7 @@ private fun MessagePartsBlock(
                             it.tool.approvalState is ToolApprovalState.Pending
                     }
                     ChainOfThought(
-                        modifier = Modifier.animateContentSize(),
+                        modifier = Modifier.then(if (loading) Modifier.animateContentSize() else Modifier),
                         steps = block.steps,
                         collapsedAdaptiveWidth = isReasoningOnlyBlock,
                         forceExpanded = hasPendingApproval,
@@ -445,7 +445,7 @@ private fun MessagePartsBlock(
                             if (role == MessageRole.USER) {
                                 Surface(
                                     modifier = Modifier
-                                        .animateContentSize()
+                                        .then(if (loading) Modifier.animateContentSize() else Modifier)
                                         .border(
                                             1.dp,
                                             when (steeringAnnotation?.persistent) {
@@ -477,7 +477,7 @@ private fun MessagePartsBlock(
                             } else {
                                 if (settings.displaySetting.showAssistantBubble) {
                                     Surface(
-                                        modifier = Modifier.animateContentSize(),
+                                        modifier = Modifier.then(if (loading) Modifier.animateContentSize() else Modifier),
                                         shape = RoundedCornerShape(12.dp),
                                         color = CoreTokens.Card.copy(alpha = settings.displaySetting.bubbleOpacity),
                                     ) {
@@ -724,7 +724,7 @@ private fun MessagePartsBlock(
     // rendered above and must not inflate citation counts or create an empty details panel.
     if (referenceAnnotations.isNotEmpty()) {
         Column(
-            modifier = Modifier.animateContentSize(),
+            modifier = Modifier.then(if (loading) Modifier.animateContentSize() else Modifier),
         ) {
             var expand by remember { mutableStateOf(false) }
             if (expand) {

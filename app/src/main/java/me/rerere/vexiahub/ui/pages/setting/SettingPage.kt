@@ -140,6 +140,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
     }
 
     var confirmClearChatFiles by remember { mutableStateOf(false) }
+    var colorMode by rememberColorMode()
 
     if (confirmClearChatFiles) {
         AlertDialog(
@@ -367,7 +368,6 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
             }
 
             item("interface") {
-                var colorMode by rememberColorMode()
                 Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
                     CoreSectionLabel("INTERFACE & DEVICE")
                     CoreCard {
@@ -416,8 +416,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 }
             }
 
-            item("workspace") {
-                var colorMode by rememberColorMode()
+            item("workspaceGeneral") {
                 val selectedColorModeText = when (colorMode) {
                     ColorMode.SYSTEM -> stringResource(R.string.setting_page_color_mode_system)
                     ColorMode.LIGHT -> stringResource(R.string.setting_page_color_mode_light)
@@ -467,7 +466,14 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                             trailing = { CoreChevron() },
                             onClick = { navController.navigate(Screen.Extensions) },
                         )
-                        CoreDivider()
+                    }
+                }
+            }
+
+            item("workspaceModels") {
+                Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
+                    CoreSectionLabel("MODELS & SERVICES")
+                    CoreCard {
                         CoreRow(
                             title = stringResource(R.string.setting_page_default_model),
                             subtitle = stringResource(R.string.setting_page_default_model_desc),
@@ -507,7 +513,14 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                             trailing = { CoreChevron() },
                             onClick = { navController.navigate(Screen.SettingMcp) },
                         )
-                        CoreDivider()
+                    }
+                }
+            }
+
+            item("workspaceAutomation") {
+                Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
+                    CoreSectionLabel("AUTOMATION & CHANNELS")
+                    CoreCard {
                         CoreRow(
                             title = stringResource(R.string.setting_page_web_server),
                             subtitle = stringResource(R.string.setting_page_web_server_desc),
@@ -563,7 +576,14 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                             trailing = { CoreChevron() },
                             onClick = { navController.navigate(Screen.SettingTermux) },
                         )
-                        CoreDivider()
+                    }
+                }
+            }
+
+            item("workspaceDevice") {
+                Column(verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm)) {
+                    CoreSectionLabel("DEVICE & DIAGNOSTICS")
+                    CoreCard {
                         CoreRow(
                             title = stringResource(R.string.setting_page_doctor),
                             subtitle = stringResource(R.string.setting_page_doctor_desc),
