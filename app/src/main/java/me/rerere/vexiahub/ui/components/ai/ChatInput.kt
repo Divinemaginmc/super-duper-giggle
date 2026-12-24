@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.content.MediaType
@@ -200,6 +201,11 @@ fun ChatInput(
         }
     }
 
+    var isComposerFocused by remember { mutableStateOf(false) }
+    val quickMessages = remember(settings.quickMessages, assistant.quickMessageIds) {
+        settings.getQuickMessagesOfAssistant(assistant)
+    }
+
     Surface(
         color = Color.Transparent,
     ) {
@@ -207,13 +213,90 @@ fun ChatInput(
             modifier = modifier
                 .imePadding()
                 .navigationBarsPadding()
-                .padding(horizontal = 8.dp),
+                .padding(horizontal = 12.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            // Compact tool capsule only while the composer is idle; collapses away when typing
+            // so the active bar stays a clean single pill.
+            AnimatedVisibility(
+                visible = !isComposerFocused && !asrState.isRecording,
+                enter = fadeIn() + scaleIn(),
+                exit = fadeOut() + scaleOut(),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(CoreTokens.PillRadius))
+                        .background(CoreTokens.Pill)
+                        .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.PillRadius))
+                        .padding(horizontal = 4.dp, vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    // Model Picker
+                    ModelSelector(
+                        modelId = assistant.chatModelId ?: settings.chatModelId,
+                        providers = settings.providers,
+                        onSelect = {
+                            onUpdateChatModel(it)
+                        },
+                        type = ModelType.CHAT,
+                        onlyIcon = true,
+                        modifier = Modifier,
+                    )
+
+                    // Search
+                    val enableSearchMsg = stringResource(R.string.web_search_enabled)
+                    val disableSearchMsg = stringResource(R.string.web_search_disabled)
+                    val chatModel = settings.getCurrentChatModel()
+                    SearchPickerButton(
+                        enableSearch = enableSearch,
+                        settings = settings,
+                        onToggleSearch = { enabled ->
+                            onToggleSearch(enabled)
+                            toaster.show(
+                                message = if (enabled) enableSearchMsg else disableSearchMsg,
+                                duration = 1.seconds,
+                                type = if (enabled) {
+                                    ToastType.Success
+                                } else {
+                                    ToastType.Normal
+                                }
+                            )
+                        },
+                        onUpdateSearchService = onUpdateSearchService,
+                        model = chatModel,
+                    )
+
+                    // Reasoning
+                    val model = settings.getCurrentChatModel()
+                    if (model?.abilities?.contains(ModelAbility.REASONING) == true) {
+                        ReasoningButton(
+                            reasoningLevel = assistant.reasoningLevel,
+                            onUpdateReasoningLevel = {
+                                onUpdateAssistant(assistant.copy(reasoningLevel = it))
+                            },
+                            onlyIcon = true,
+                        )
+                    }
+
+                    if (quickMessages.isNotEmpty()) {
+                        QuickMessageButton(
+                            quickMessages = quickMessages,
+                            state = state,
+                            modifier = Modifier.size(32.dp),
+                        )
+                    }
+                }
+            }
+
+            if (state.messageContent.isNotEmpty()) {
+                MediaFileInputRow(state = state)
+            }
+
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(28.dp))
                     .then(
                         if (settings.displaySetting.enableBlurEffect) Modifier.hazeEffect(
                             state = hazeState
@@ -224,207 +307,133 @@ fun ChatInput(
                         }
                         else Modifier
                     ),
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(28.dp),
                 tonalElevation = 0.dp,
-                border = BorderStroke(1.dp, CoreTokens.Outline),
+                border = BorderStroke(1.dp, CoreTokens.OutlineStrong),
                 color = if (settings.displaySetting.enableBlurEffect) Color.Transparent else hazeTintColor,
             ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 56.dp)
+                        .padding(horizontal = 6.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    if (state.messageContent.isNotEmpty()) {
-                        MediaFileInputRow(state = state)
+                    // Leading "+" trigger for files and attachments
+                    Surface(
+                        onClick = onMoreClick,
+                        modifier = Modifier.size(36.dp),
+                        shape = CircleShape,
+                        color = CoreTokens.Pill,
+                        contentColor = CoreTokens.Ink,
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = HugeIcons.Add01,
+                                contentDescription = stringResource(R.string.more_options),
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                     }
 
                     TextInputRow(
                         state = state,
                         completionProviders = completionProviders,
-                        onSendMessage = { sendMessage() }
+                        onSendMessage = { sendMessage() },
+                        onFocusChange = { isComposerFocused = it },
+                        modifier = Modifier.weight(1f),
                     )
 
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .weight(1f)
-                                .horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            // Model Picker
-                            ModelSelector(
-                                modelId = assistant.chatModelId ?: settings.chatModelId,
-                                providers = settings.providers,
-                                onSelect = {
-                                    onUpdateChatModel(it)
-                                },
-                                type = ModelType.CHAT,
-                                onlyIcon = true,
-                                modifier = Modifier,
-                            )
-
-                            // Search
-                            val enableSearchMsg = stringResource(R.string.web_search_enabled)
-                            val disableSearchMsg = stringResource(R.string.web_search_disabled)
-                            val chatModel = settings.getCurrentChatModel()
-                            SearchPickerButton(
-                                enableSearch = enableSearch,
-                                settings = settings,
-                                onToggleSearch = { enabled ->
-                                    onToggleSearch(enabled)
-                                    toaster.show(
-                                        message = if (enabled) enableSearchMsg else disableSearchMsg,
-                                        duration = 1.seconds,
-                                        type = if (enabled) {
-                                            ToastType.Success
+                    if (asrState.isAvailable || asrState.isRecording) {
+                        AsrButton(
+                            state = asrState,
+                            onClick = {
+                                when (asrState.status) {
+                                    ASRStatus.Listening -> asr.stop()
+                                    ASRStatus.Idle, ASRStatus.Error -> {
+                                        if (!asrPermission.allRequiredPermissionsGranted) {
+                                            asrPermission.requestPermissions()
                                         } else {
-                                            ToastType.Normal
-                                        }
-                                    )
-                                },
-                                onUpdateSearchService = onUpdateSearchService,
-                                model = chatModel,
-                            )
-
-                            // Reasoning
-                            val model = settings.getCurrentChatModel()
-                            if (model?.abilities?.contains(ModelAbility.REASONING) == true) {
-                                ReasoningButton(
-                                    reasoningLevel = assistant.reasoningLevel,
-                                    onUpdateReasoningLevel = {
-                                        onUpdateAssistant(assistant.copy(reasoningLevel = it))
-                                    },
-                                    onlyIcon = true,
-                                )
-                            }
-
-                        }
-
-                        ActionIconButton(
-                            onClick = onMoreClick
-                        ) {
-                            Icon(
-                                imageVector = HugeIcons.Add01,
-                                contentDescription = stringResource(R.string.more_options)
-                            )
-                        }
-
-                        if (asrState.isAvailable || asrState.isRecording) {
-                            AsrButton(
-                                state = asrState,
-                                onClick = {
-                                    when (asrState.status) {
-                                        ASRStatus.Listening -> asr.stop()
-                                        ASRStatus.Idle, ASRStatus.Error -> {
-                                            if (!asrPermission.allRequiredPermissionsGranted) {
-                                                asrPermission.requestPermissions()
-                                            } else {
-                                                asrBaseText = state.textContent.text.toString()
-                                                asr.start { transcript ->
-                                                    val spacer =
-                                                        if (asrBaseText.isBlank() || transcript.isBlank()) "" else " "
-                                                    state.setMessageText(asrBaseText + spacer + transcript)
-                                                }
+                                            asrBaseText = state.textContent.text.toString()
+                                            asr.start { transcript ->
+                                                val spacer =
+                                                    if (asrBaseText.isBlank() || transcript.isBlank()) "" else " "
+                                                state.setMessageText(asrBaseText + spacer + transcript)
                                             }
                                         }
-
-                                        ASRStatus.Connecting, ASRStatus.Stopping -> {}
                                     }
-                                }
-                            )
-                        }
 
-                        AnimatedVisibility(
-                            visible = !asrState.isRecording,
-                            enter = fadeIn() + scaleIn(),
-                            exit = fadeOut() + scaleOut(),
+                                    ASRStatus.Connecting, ASRStatus.Stopping -> {}
+                                }
+                            }
+                        )
+                    }
+
+                    AnimatedVisibility(
+                        visible = !asrState.isRecording,
+                        enter = fadeIn() + scaleIn(),
+                        exit = fadeOut() + scaleOut(),
+                    ) {
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .size(40.dp)
+                                .testTag("chat_send_button")
+                                .clip(CircleShape)
+                                .combinedClickable(
+                                    enabled = loading || !state.isEmpty(),
+                                    onClick = {
+                                        sendMessage()
+                                    }, onLongClick = {
+                                        sendMessageWithoutAnswer()
+                                    }
+                                )
                         ) {
-                            Box(
-                                contentAlignment = Alignment.Center,
-                                modifier = Modifier
-                                    .size(30.dp)
-                                    .testTag("chat_send_button")
-                                    .clip(CircleShape)
-                                    .combinedClickable(
-                                        enabled = loading || !state.isEmpty(),
-                                        onClick = {
-                                            sendMessage()
-                                        }, onLongClick = {
-                                            sendMessageWithoutAnswer()
-                                        }
+                            val containerColor = when {
+                                loading -> CoreTokens.Error.copy(alpha = 0.2f)
+                                state.isEmpty() -> CoreTokens.Pill
+                                else -> CoreTokens.Accent
+                            }
+                            val contentColor = when {
+                                loading -> CoreTokens.Error
+                                state.isEmpty() -> CoreTokens.Muted.copy(alpha = 0.5f)
+                                else -> CoreTokens.OnPrimary
+                            }
+                            Surface(
+                                modifier = Modifier.fillMaxSize(),
+                                shape = CircleShape,
+                                color = containerColor,
+                                content = {})
+                            if (loading) {
+                                KeepScreenOn()
+                                if (state.isEmpty()) {
+                                    Icon(
+                                        imageVector = HugeIcons.Cancel01,
+                                        contentDescription = stringResource(R.string.stop),
+                                        tint = contentColor,
+                                        modifier = Modifier.size(20.dp)
                                     )
-                            ) {
-                                val containerColor = when {
-                                    loading -> CoreTokens.Error.copy(alpha = 0.2f)
-                                    state.isEmpty() -> CoreTokens.Pill
-                                    else -> CoreTokens.Primary
-                                }
-                                val contentColor = when {
-                                    loading -> CoreTokens.Error
-                                    state.isEmpty() -> CoreTokens.Muted.copy(alpha = 0.5f)
-                                    else -> CoreTokens.OnPrimary
-                                }
-                                Surface(
-                                    modifier = Modifier.fillMaxSize(),
-                                    shape = CircleShape,
-                                    color = containerColor,
-                                    content = {})
-                                if (loading) {
-                                    KeepScreenOn()
-                                    if (state.isEmpty()) {
-                                        Icon(
-                                            imageVector = HugeIcons.Cancel01,
-                                            contentDescription = stringResource(R.string.stop),
-                                            tint = contentColor,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    } else {
-                                        Icon(
-                                            imageVector = HugeIcons.ArrowUp02,
-                                            contentDescription = stringResource(R.string.send),
-                                            tint = contentColor,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    }
                                 } else {
                                     Icon(
                                         imageVector = HugeIcons.ArrowUp02,
                                         contentDescription = stringResource(R.string.send),
                                         tint = contentColor,
-                                        modifier = Modifier.size(18.dp)
+                                        modifier = Modifier.size(20.dp)
                                     )
                                 }
+                            } else {
+                                Icon(
+                                    imageVector = HugeIcons.ArrowUp02,
+                                    contentDescription = stringResource(R.string.send),
+                                    tint = contentColor,
+                                    modifier = Modifier.size(20.dp)
+                                )
                             }
                         }
                     }
                 }
             }
-
-        }
-    }
-}
-
-@Composable
-private fun ActionIconButton(
-    onClick: () -> Unit,
-    content: @Composable () -> Unit,
-) {
-    Surface(
-        onClick = onClick,
-        modifier = Modifier.size(30.dp),
-        shape = CircleShape,
-        tonalElevation = 0.dp,
-        color = Color.Transparent,
-    ) {
-        Box(
-            modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
-        ) {
-            content()
         }
     }
 }
@@ -434,16 +443,14 @@ private fun TextInputRow(
     state: ChatInputState,
     completionProviders: List<ChatCompletionProvider>,
     onSendMessage: () -> Unit,
+    onFocusChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val settings = LocalSettings.current
     val filesManager: FilesManager = koinInject()
-    val assistant = settings.getCurrentAssistant()
-    val quickMessages = remember(settings.quickMessages, assistant.quickMessageIds) {
-        settings.getQuickMessagesOfAssistant(assistant)
-    }
 
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         if (state.isEditing()) {
@@ -468,8 +475,8 @@ private fun TextInputRow(
             }
         }
 
-        var isFocused by remember { mutableStateOf(false) }
         var isFullScreen by remember { mutableStateOf(false) }
+        var isFocused by remember { mutableStateOf(false) }
         var completionList by remember { mutableStateOf<ChatCompletionList?>(null) }
         val receiveContentListener = remember(
             settings.displaySetting.pasteLongTextAsFile, settings.displaySetting.pasteLongTextThreshold
@@ -565,10 +572,14 @@ private fun TextInputRow(
                 .contentReceiver(receiveContentListener)
                 .onFocusChanged {
                     isFocused = it.isFocused
+                    onFocusChange(it.isFocused)
                 },
             shape = RoundedCornerShape(20.dp),
             placeholder = {
-                Text(stringResource(R.string.chat_input_placeholder))
+                Text(
+                    text = stringResource(R.string.chat_input_placeholder),
+                    color = CoreTokens.Muted,
+                )
             },
             lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 5),
             keyboardOptions = KeyboardOptions(
@@ -579,27 +590,27 @@ private fun TextInputRow(
                     onSendMessage()
                 }
             },
-            colors = TextFieldDefaults.colors().copy(
+            colors = TextFieldDefaults.colors(
+                unfocusedTextColor = CoreTokens.Ink,
+                focusedTextColor = CoreTokens.Ink,
+                unfocusedPlaceholderColor = CoreTokens.Muted,
+                focusedPlaceholderColor = CoreTokens.Muted,
                 unfocusedIndicatorColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
             ),
             trailingIcon = {
-                if (isFocused) {
+                if (isFocused && state.textContent.text.contains('\n')) {
                     IconButton(
                         onClick = {
                             isFullScreen = !isFullScreen
-                        }) {
-                        Icon(HugeIcons.FullScreen, null)
+                        }
+                    ) {
+                        Icon(HugeIcons.FullScreen, null, tint = CoreTokens.Muted)
                     }
                 }
             },
-            leadingIcon = if (quickMessages.isNotEmpty()) {
-                {
-                    QuickMessageButton(quickMessages = quickMessages, state = state)
-                }
-            } else null,
         )
         if (isFullScreen) {
             FullScreenEditor(state = state) {
@@ -694,12 +705,15 @@ private fun ChatInputState.applyCompletion(
 private fun QuickMessageButton(
     quickMessages: List<QuickMessage>,
     state: ChatInputState,
+    modifier: Modifier = Modifier,
 ) {
     var expanded by remember { mutableStateOf(false) }
     IconButton(
         onClick = {
             expanded = !expanded
-        }) {
+        },
+        modifier = modifier,
+    ) {
         Icon(HugeIcons.Zap, null)
         DropdownMenu(
             expanded = expanded,
