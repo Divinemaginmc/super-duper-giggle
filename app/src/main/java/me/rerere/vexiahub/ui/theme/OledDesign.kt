@@ -30,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -46,19 +47,19 @@ import androidx.compose.ui.unit.sp
  * and three dynamic ambient lighting accents.
  */
 object OledTokens {
-    val Primary = Color(0xFFFFFFFF)
-    val OnPrimary = Color(0xFF000000)
-    val Surface = Color(0xFF000000)
-    val OnSurface = Color(0xFFF4F4F5)
-    val SurfaceElevated = Color(0xFF0D0D0F)
-    val OnSurfaceElevated = Color(0xFFF4F4F5)
-    val SurfacePill = Color(0xFF18181B)
-    val OnSurfacePill = Color(0xFFFAFAFA)
-    val SurfaceHover = Color(0xFF27272A)
-    val OnSurfaceMuted = Color(0xFFA1A1AA)
-    val OnSurfaceSubtle = Color(0xFF8E9192)
-    val Outline = Color(0xFF1F1F23)
-    val OutlineStrong = Color(0xFF2E2E34)
+    val Primary = Color(0xFFF4F6FA)
+    val OnPrimary = Color(0xFF090A0F)
+    val Surface = Color(0xFF090A0F)
+    val OnSurface = Color(0xFFF4F6FA)
+    val SurfaceElevated = Color(0xFF12141D)
+    val OnSurfaceElevated = Color(0xFFF4F6FA)
+    val SurfacePill = Color(0xFF1A1D29)
+    val OnSurfacePill = Color(0xFFF4F6FA)
+    val SurfaceHover = Color(0xFF232735)
+    val OnSurfaceMuted = Color(0xFF8B93A7)
+    val OnSurfaceSubtle = Color(0xFF6B7387)
+    val Outline = Color(0x14FFFFFF)       // rgba(255,255,255,0.08)
+    val OutlineStrong = Color(0x24FFFFFF) // rgba(255,255,255,0.14)
     val Success = Color(0xFF34D399)
     val OnSuccess = Color(0xFF000000)
     val Error = Color(0xFFFF897D)
@@ -68,8 +69,8 @@ object OledTokens {
     val SyntaxString = Color(0xFF34D399)
     val SyntaxNumber = Color(0xFFFBBF24)
     val SyntaxComment = Color(0xFF8E9192)
-    val ElectricCyan = Color(0xFF00F0FF)
-    val NeonViolet = Color(0xFF8A2BE2)
+    val ElectricCyan = Color(0xFF00E5FF)
+    val NeonViolet = Color(0xFF8B5CF6)
     val CoralGold = Color(0xFFFF6B4A)
 
     val CardRadius = 16.dp
@@ -152,6 +153,7 @@ fun OledCard(
     Surface(
         modifier = modifier
             .fillMaxWidth()
+            .shadow(14.dp, RoundedCornerShape(CoreTokens.CardRadius), ambientColor = CoreTokens.ShadowAmbient, spotColor = CoreTokens.ShadowSpot)
             .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
             .clip(RoundedCornerShape(CoreTokens.CardRadius)),
         color = CoreTokens.Card,

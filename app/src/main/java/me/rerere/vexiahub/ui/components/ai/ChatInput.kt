@@ -6,8 +6,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.content.MediaType
@@ -15,7 +13,6 @@ import androidx.compose.foundation.content.ReceiveContentListener
 import androidx.compose.foundation.content.consume
 import androidx.compose.foundation.content.contentReceiver
 import androidx.compose.foundation.content.hasMediaType
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,7 +32,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -61,6 +57,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -202,7 +199,6 @@ fun ChatInput(
         }
     }
 
-    var isComposerFocused by remember { mutableStateOf(false) }
     val quickMessages = remember(settings.quickMessages, assistant.quickMessageIds) {
         settings.getQuickMessagesOfAssistant(assistant)
     }
@@ -217,79 +213,6 @@ fun ChatInput(
                 .padding(horizontal = 12.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // Compact tool capsule only while the composer is idle; collapses away when typing
-            // so the active bar stays a clean single pill.
-            AnimatedVisibility(
-                visible = !isComposerFocused && !asrState.isRecording,
-                enter = fadeIn() + scaleIn(),
-                exit = fadeOut() + scaleOut(),
-            ) {
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(CoreTokens.PillRadius))
-                        .background(CoreTokens.Pill)
-                        .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.PillRadius))
-                        .padding(horizontal = 4.dp, vertical = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                ) {
-                    // Model Picker
-                    ModelSelector(
-                        modelId = assistant.chatModelId ?: settings.chatModelId,
-                        providers = settings.providers,
-                        onSelect = {
-                            onUpdateChatModel(it)
-                        },
-                        type = ModelType.CHAT,
-                        onlyIcon = true,
-                        modifier = Modifier,
-                    )
-
-                    // Search
-                    val enableSearchMsg = stringResource(R.string.web_search_enabled)
-                    val disableSearchMsg = stringResource(R.string.web_search_disabled)
-                    val chatModel = settings.getCurrentChatModel()
-                    SearchPickerButton(
-                        enableSearch = enableSearch,
-                        settings = settings,
-                        onToggleSearch = { enabled ->
-                            onToggleSearch(enabled)
-                            toaster.show(
-                                message = if (enabled) enableSearchMsg else disableSearchMsg,
-                                duration = 1.seconds,
-                                type = if (enabled) {
-                                    ToastType.Success
-                                } else {
-                                    ToastType.Normal
-                                }
-                            )
-                        },
-                        onUpdateSearchService = onUpdateSearchService,
-                        model = chatModel,
-                    )
-
-                    // Reasoning
-                    val model = settings.getCurrentChatModel()
-                    if (model?.abilities?.contains(ModelAbility.REASONING) == true) {
-                        ReasoningButton(
-                            reasoningLevel = assistant.reasoningLevel,
-                            onUpdateReasoningLevel = {
-                                onUpdateAssistant(assistant.copy(reasoningLevel = it))
-                            },
-                            onlyIcon = true,
-                        )
-                    }
-
-                    if (quickMessages.isNotEmpty()) {
-                        QuickMessageButton(
-                            quickMessages = quickMessages,
-                            state = state,
-                            modifier = Modifier.size(32.dp),
-                        )
-                    }
-                }
-            }
-
             if (state.messageContent.isNotEmpty()) {
                 MediaFileInputRow(state = state)
             }
@@ -297,6 +220,12 @@ fun ChatInput(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .shadow(
+                        elevation = 18.dp,
+                        shape = RoundedCornerShape(28.dp),
+                        ambientColor = CoreTokens.ShadowAmbient,
+                        spotColor = CoreTokens.ShadowSpot,
+                    )
                     .clip(RoundedCornerShape(28.dp))
                     .then(
                         if (settings.displaySetting.enableBlurEffect) Modifier.hazeEffect(
@@ -342,9 +271,58 @@ fun ChatInput(
                         state = state,
                         completionProviders = completionProviders,
                         onSendMessage = { sendMessage() },
-                        onFocusChange = { isComposerFocused = it },
                         modifier = Modifier.weight(1f),
                     )
+
+                    // Integrated model, web search, reasoning and quick-prompt controls
+                    ModelSelector(
+                        modelId = assistant.chatModelId ?: settings.chatModelId,
+                        providers = settings.providers,
+                        onSelect = {
+                            onUpdateChatModel(it)
+                        },
+                        type = ModelType.CHAT,
+                        onlyIcon = true,
+                        modifier = Modifier.size(30.dp),
+                    )
+
+                    val enableSearchMsg = stringResource(R.string.web_search_enabled)
+                    val disableSearchMsg = stringResource(R.string.web_search_disabled)
+                    SearchPickerButton(
+                        enableSearch = enableSearch,
+                        settings = settings,
+                        onToggleSearch = { enabled ->
+                            onToggleSearch(enabled)
+                            toaster.show(
+                                message = if (enabled) enableSearchMsg else disableSearchMsg,
+                                duration = 1.seconds,
+                                type = if (enabled) ToastType.Success else ToastType.Normal,
+                            )
+                        },
+                        onUpdateSearchService = onUpdateSearchService,
+                        model = settings.getCurrentChatModel(),
+                        modifier = Modifier.size(30.dp),
+                    )
+
+                    val currentModel = settings.getCurrentChatModel()
+                    if (currentModel?.abilities?.contains(ModelAbility.REASONING) == true) {
+                        ReasoningButton(
+                            reasoningLevel = assistant.reasoningLevel,
+                            onUpdateReasoningLevel = {
+                                onUpdateAssistant(assistant.copy(reasoningLevel = it))
+                            },
+                            onlyIcon = true,
+                            modifier = Modifier.size(30.dp),
+                        )
+                    }
+
+                    if (quickMessages.isNotEmpty()) {
+                        QuickMessageButton(
+                            quickMessages = quickMessages,
+                            state = state,
+                            modifier = Modifier.size(30.dp),
+                        )
+                    }
 
                     if (asrState.isAvailable || asrState.isRecording) {
                         AsrButton(
@@ -402,7 +380,17 @@ fun ChatInput(
                                 else -> CoreTokens.OnPrimary
                             }
                             Surface(
-                                modifier = Modifier.fillMaxSize(),
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .then(
+                                        if (!loading && !state.isEmpty()) Modifier.shadow(
+                                            elevation = 10.dp,
+                                            shape = CircleShape,
+                                            ambientColor = CoreTokens.Accent.copy(alpha = 0.55f),
+                                            spotColor = CoreTokens.Accent.copy(alpha = 0.40f),
+                                        )
+                                        else Modifier
+                                    ),
                                 shape = CircleShape,
                                 color = containerColor,
                                 content = {})
@@ -444,7 +432,6 @@ private fun TextInputRow(
     state: ChatInputState,
     completionProviders: List<ChatCompletionProvider>,
     onSendMessage: () -> Unit,
-    onFocusChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val settings = LocalSettings.current
@@ -573,12 +560,11 @@ private fun TextInputRow(
                 .contentReceiver(receiveContentListener)
                 .onFocusChanged {
                     isFocused = it.isFocused
-                    onFocusChange(it.isFocused)
                 },
             shape = RoundedCornerShape(20.dp),
             placeholder = {
                 Text(
-                    text = stringResource(R.string.chat_input_placeholder),
+                    text = "Ask Vexia Core...",
                     color = CoreTokens.Muted,
                 )
             },

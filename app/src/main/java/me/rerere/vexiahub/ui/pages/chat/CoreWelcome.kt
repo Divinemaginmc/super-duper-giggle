@@ -1,7 +1,10 @@
 package me.rerere.vexiahub.ui.pages.chat
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,9 +20,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -36,6 +44,7 @@ import me.rerere.hugeicons.stroke.FileView
 import me.rerere.hugeicons.stroke.Idea01
 import me.rerere.hugeicons.stroke.PencilEdit01
 import me.rerere.hugeicons.stroke.Rocket01
+import me.rerere.vexiahub.ui.theme.CoreAccentGradient
 import me.rerere.vexiahub.ui.theme.CoreMark
 import me.rerere.vexiahub.ui.theme.CoreTokens
 
@@ -63,14 +72,12 @@ internal fun CoreWelcome(
     modifier: Modifier = Modifier,
 ) {
     val accent = CoreTokens.Accent
+    val violet = CoreTokens.Violet
     val ink = CoreTokens.Ink
     val muted = CoreTokens.Muted
     val outline = CoreTokens.Outline
-    val outlineStrong = CoreTokens.OutlineStrong
     val pill = CoreTokens.Pill
-    val card = CoreTokens.Card
-    val primary = CoreTokens.Primary
-    val onPrimary = CoreTokens.OnPrimary
+    val gradient = CoreAccentGradient()
 
     Column(
         modifier = modifier
@@ -79,22 +86,22 @@ internal fun CoreWelcome(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterLg),
     ) {
-        // Layered concentric hairline rings around the Core mark.
+        // Frosted squircle with a faint radial backlight behind the V emblem.
         Box(contentAlignment = Alignment.Center) {
-            Box(
-                modifier = Modifier
-                    .size(116.dp)
-                    .clip(CircleShape)
-                    .background(accent.copy(alpha = 0.04f), CircleShape)
-                    .border(1.dp, outline, CircleShape)
-            )
-            Box(
-                modifier = Modifier
-                    .size(96.dp)
-                    .clip(CircleShape)
-                    .border(1.dp, outlineStrong.copy(alpha = 0.55f), CircleShape)
-            )
-            CoreMark(diameter = 68.dp)
+            Canvas(modifier = Modifier.size(180.dp)) {
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            accent.copy(alpha = 0.14f),
+                            violet.copy(alpha = 0.07f),
+                            Color.Transparent,
+                        ),
+                        center = Offset(size.width / 2f, size.height / 2f),
+                        radius = size.width / 2f,
+                    )
+                )
+            }
+            CoreMark(diameter = 88.dp)
         }
 
         Column(
@@ -103,14 +110,14 @@ internal fun CoreWelcome(
         ) {
             Text(
                 text = buildAnnotatedString {
-                    append("How can I help")
-                    withStyle(SpanStyle(color = accent)) { append(" you today?") }
+                    append("How can I help ")
+                    withStyle(SpanStyle(brush = gradient)) { append("you today?") }
                 },
                 color = ink,
                 fontSize = 32.sp,
-                lineHeight = 38.sp,
+                lineHeight = 36.sp,
                 fontWeight = FontWeight.Bold,
-                letterSpacing = (-0.02).em,
+                letterSpacing = (-0.03).em,
                 textAlign = TextAlign.Center,
             )
             Text(
@@ -128,16 +135,21 @@ internal fun CoreWelcome(
             verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
         ) {
             CoreStarters.forEach { starter ->
+                val interactionSource = remember { MutableInteractionSource() }
+                val pressed by interactionSource.collectIsPressedAsState()
+                val chipShape = RoundedCornerShape(CoreTokens.PillRadius)
                 Surface(
                     onClick = { onPickPrompt(starter.prompt) },
-                    shape = RoundedCornerShape(CoreTokens.PillRadius),
-                    color = card,
+                    shape = chipShape,
+                    color = if (pressed) accent.copy(alpha = 0.12f) else pill.copy(alpha = 0.55f),
                     contentColor = ink,
-                    modifier = Modifier.border(
-                        1.dp,
-                        outline,
-                        RoundedCornerShape(CoreTokens.PillRadius),
-                    ),
+                    modifier = Modifier
+                        .border(
+                            1.dp,
+                            if (pressed) accent.copy(alpha = 0.45f) else outline,
+                            chipShape,
+                        ),
+                    interactionSource = interactionSource,
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -148,19 +160,19 @@ internal fun CoreWelcome(
                             modifier = Modifier
                                 .size(24.dp)
                                 .clip(CircleShape)
-                                .background(pill, CircleShape),
+                                .background(if (pressed) accent.copy(alpha = 0.18f) else pill, CircleShape),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 imageVector = starter.icon,
                                 contentDescription = null,
                                 modifier = Modifier.size(14.dp),
-                                tint = accent,
+                                tint = if (pressed) accent else muted,
                             )
                         }
                         Text(
                             text = starter.label,
-                            color = ink,
+                            color = if (pressed) accent else ink,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium,
                         )
@@ -173,8 +185,8 @@ internal fun CoreWelcome(
             Surface(
                 onClick = onOpenModelSetup,
                 shape = RoundedCornerShape(CoreTokens.PillRadius),
-                color = primary,
-                contentColor = onPrimary,
+                color = accent.copy(alpha = 0.12f),
+                contentColor = accent,
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),

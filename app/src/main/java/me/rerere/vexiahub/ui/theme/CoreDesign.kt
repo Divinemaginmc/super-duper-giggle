@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -32,20 +33,23 @@ import androidx.compose.ui.unit.sp
  * typography-first interface and dynamic ambient lighting accents.
  */
 object CoreTokens {
-    // Light mode (original monochrome + electric accents)
-    val LightCanvas = Color(0xFFF5F6F8)
+    // Light mode (crisp alabaster + hairline graphite)
+    val LightCanvas = Color(0xFFF8FAFC)
     val LightSurface = Color(0xFFFFFFFF)
-    val LightSurfaceElevated = Color(0xFFF0F2F6)
-    val LightSurfacePill = Color(0xFFE6E9F0)
+    val LightSurfaceElevated = Color(0xFFF1F5F9)
+    val LightSurfacePill = Color(0xFFE6ECF5)
     val LightOnSurface = Color(0xFF0B0D12)
     val LightOnSurfaceMuted = Color(0xFF5A6270)
-    val LightOutline = Color(0xFFDCE0E8)
-    val LightOutlineStrong = Color(0xFFC5CBD7)
+    val LightOutline = Color(0x140B0D12)   // rgba(11,13,18,0.08)
+    val LightOutlineStrong = Color(0x240B0D12)
     val LightPrimary = Color(0xFF0B0D12)
     val LightOnPrimary = Color(0xFFFFFFFF)
-    val LightAccent = Color(0xFF0099B8)
+    val LightAccent = Color(0xFF00A8C6)
     val LightError = Color(0xFFD93829)
     val LightSuccess = Color(0xFF059669)
+
+    val ShadowAmbient = Color(0x33000000)
+    val ShadowSpot = Color(0x1A000000)
 
     val CardRadius = 16.dp
     val PillRadius = 999.dp
@@ -54,6 +58,10 @@ object CoreTokens {
     val GutterMd = 14.dp
     val GutterLg = 18.dp
     val GutterXl = 24.dp
+
+    /** Electric cyan / soft violet focal accents. */
+    val Cyan = Color(0xFF00E5FF)
+    val Violet = Color(0xFF8B5CF6)
 
     val Canvas: Color @Composable get() = if (LocalDarkMode.current) OledTokens.Surface else LightCanvas
 
@@ -77,6 +85,8 @@ object CoreTokens {
 
     val Accent: Color @Composable get() = if (LocalDarkMode.current) OledTokens.ElectricCyan else LightAccent
 
+    val VioletAccent: Color @Composable get() = Violet
+
     val Error: Color @Composable get() = if (LocalDarkMode.current) OledTokens.Error else LightError
 
     val Success: Color @Composable get() = if (LocalDarkMode.current) OledTokens.Success else LightSuccess
@@ -91,6 +101,7 @@ fun CoreCard(
     Surface(
         modifier = modifier
             .fillMaxWidth()
+            .shadow(14.dp, RoundedCornerShape(CoreTokens.CardRadius), ambientColor = CoreTokens.ShadowAmbient, spotColor = CoreTokens.ShadowSpot)
             .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
             .clip(RoundedCornerShape(CoreTokens.CardRadius)),
         color = CoreTokens.Card,
@@ -242,7 +253,7 @@ fun CoreAvatar(
             .size(40.dp)
             .clip(CircleShape)
             .background(CoreTokens.Pill)
-            .border(1.dp, CoreTokens.Accent.copy(alpha = 0.55f), CircleShape),
+            .border(1.dp, CoreTokens.Outline, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Text(

@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -18,9 +19,17 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
+/** Cyan-to-violet focal gradient used on the welcome headline accent. */
+@Composable
+fun CoreAccentGradient(): Brush {
+    val cyan = CoreTokens.Cyan
+    val violet = CoreTokens.Violet
+    return Brush.linearGradient(listOf(cyan, violet))
+}
+
 /**
- * Original Vexia Core identity mark: a hairline-outlined tile with a soft ambient
- * wash and a crisp two-tone geometric "V". Used in the top bar, drawer, and hero.
+ * Original Vexia Core identity mark: a frosted squircle with a faint radial backlight,
+ * hairline rim, and a crisp two-tone geometric "V".
  */
 @Composable
 fun CoreMark(
@@ -28,29 +37,36 @@ fun CoreMark(
     diameter: Dp = 40.dp,
 ) {
     val accent = CoreTokens.Accent
-    val violet = OledTokens.NeonViolet
+    val violet = CoreTokens.Violet
     val ink = CoreTokens.Ink
-    val shape = RoundedCornerShape(diameter * 0.30f)
+    val shape = RoundedCornerShape(diameter * 0.28f)
     Box(
         modifier = modifier
             .size(diameter)
+            .shadow(
+                elevation = 12.dp,
+                shape = shape,
+                ambientColor = accent.copy(alpha = 0.18f),
+                spotColor = violet.copy(alpha = 0.14f),
+            )
             .clip(shape)
-            .background(CoreTokens.Pill)
-            .border(1.dp, accent.copy(alpha = 0.45f), shape),
+            .background(CoreTokens.Pill.copy(alpha = 0.62f))
+            .border(1.dp, CoreTokens.Outline, shape),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val w = size.width
             val h = size.height
+            // Faint radial backlight inside the frosted squircle
             drawRect(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        accent.copy(alpha = 0.30f),
-                        violet.copy(alpha = 0.14f),
+                        accent.copy(alpha = 0.22f),
+                        violet.copy(alpha = 0.10f),
                         Color.Transparent,
                     ),
-                    center = Offset(w * 0.35f, h * 0.22f),
-                    radius = maxOf(w, h) * 0.9f,
+                    center = Offset(w * 0.32f, h * 0.26f),
+                    radius = maxOf(w, h) * 0.85f,
                 )
             )
             val stroke = (w * 0.075f).coerceAtLeast(1.5f)
@@ -69,8 +85,8 @@ fun CoreMark(
                 cap = StrokeCap.Round,
             )
             drawCircle(
-                color = accent.copy(alpha = 0.9f),
-                radius = stroke * 0.75f,
+                color = violet.copy(alpha = 0.85f),
+                radius = stroke * 0.7f,
                 center = Offset(w * 0.50f, h * 0.20f),
             )
         }

@@ -5,6 +5,21 @@ import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.text.font.FontWeight
+import me.rerere.hugeicons.stroke.ArrowDown01
+import me.rerere.hugeicons.stroke.MoreVertical
+import me.rerere.hugeicons.stroke.PencilEdit01
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -384,6 +399,7 @@ private fun ChatPageContent(
                                 Screen.SettingDiagnosticsForConversation(conversation.id.toString())
                             )
                         },
+                        onOpenModels = { navController.navigate(Screen.SettingModels) },
                         onUpdateTitle = { vm.updateTitle(it) },
                     )
                     PetDialogueCard(
@@ -1091,6 +1107,7 @@ private fun TopBar(
     previewMode: Boolean,
     onClickMenu: () -> Unit,
     onOpenDiagnostics: () -> Unit,
+    onOpenModels: () -> Unit,
     onNewChat: () -> Unit,
     onUpdateTitle: (String) -> Unit
 ) {
@@ -1099,97 +1116,167 @@ private fun TopBar(
     val titleState = useEditState<String> {
         onUpdateTitle(it)
     }
+    var showOverflow by remember { mutableStateOf(false) }
 
-    val outlineColor = CoreTokens.Outline
     val canvasColor = CoreTokens.Canvas
-    TopAppBar(
-        modifier = Modifier.drawBehind {
-            drawRect(color = outlineColor, size = Size(size.width, 1.dp.toPx()))
-        },
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = canvasColor,
-            titleContentColor = CoreTokens.Ink,
-            navigationIconContentColor = CoreTokens.Ink,
-            actionIconContentColor = CoreTokens.Ink,
-        ),
-        navigationIcon = {
-            if (!bigScreen) {
-                IconButton(
-                    onClick = {
-                        scope.launch { drawerState.open() }
-                    }
-                ) {
-                    Icon(HugeIcons.Menu03, "Messages")
-                }
-            }
-        },
-        title = {
-            val editTitleWarning = stringResource(R.string.chat_page_edit_title_warning)
-            Surface(
-                onClick = {
-                    if (conversation.messageNodes.isNotEmpty()) {
-                        titleState.open(conversation.title)
-                    } else {
-                        toaster.show(editTitleWarning, type = ToastType.Warning)
-                    }
-                },
-                color = Color.Transparent,
+    val outlineColor = CoreTokens.Outline
+    val pillColor = CoreTokens.Pill
+    val ink = CoreTokens.Ink
+    val muted = CoreTokens.Muted
+    val accent = CoreTokens.Accent
+    val barShape = RoundedCornerShape(24.dp)
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = 18.dp,
+                    shape = barShape,
+                    ambientColor = CoreTokens.ShadowAmbient,
+                    spotColor = CoreTokens.ShadowSpot,
+                )
+                .border(1.dp, outlineColor, barShape),
+            shape = barShape,
+            color = canvasColor.copy(alpha = 0.78f),
+            contentColor = ink,
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 62.dp)
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
+                if (!bigScreen) {
+                    IconButton(onClick = { scope.launch { drawerState.open() } }) {
+                        Icon(HugeIcons.Menu03, "Messages", tint = ink)
+                    }
+                }
+
+                CoreMark(diameter = 32.dp)
+
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    CoreMark(diameter = 28.dp)
-                    Column {
-                        val model = settings.getCurrentChatModel()
-                        val provider = model?.findProvider(providers = settings.providers, checkOverwrite = false)
-                        Text(
-                            text = conversation.title.ifBlank { stringResource(R.string.chat_page_new_chat) },
-                            maxLines = 1,
-                            style = MaterialTheme.typography.titleSmall.copy(
-                                fontSize = 15.sp,
-                                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-                            ),
-                            color = CoreTokens.Ink,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        if (model != null && provider != null) {
+                    Text(
+                        text = "Vexia Core",
+                        color = ink,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                    )
+                    Surface(
+                        onClick = onOpenModels,
+                        shape = RoundedCornerShape(CoreTokens.PillRadius),
+                        color = pillColor,
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            val model = settings.getCurrentChatModel()
+                            val provider = model?.findProvider(
+                                providers = settings.providers,
+                                checkOverwrite = false,
+                            )
+                            val modelLabel = when {
+                                model != null && provider != null -> "${model.displayName} • ${provider.name}"
+                                model != null -> model.displayName
+                                else -> "Select model"
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .size(6.dp)
+                                    .clip(CircleShape)
+                                    .background(accent),
+                            )
                             Text(
-                                text = "${model.displayName} · ${provider.name}",
-                                overflow = TextOverflow.Ellipsis,
+                                text = modelLabel,
+                                color = muted,
+                                fontSize = 10.sp,
                                 maxLines = 1,
-                                color = CoreTokens.Muted,
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 11.sp,
-                                )
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false),
+                            )
+                            Icon(
+                                imageVector = HugeIcons.ArrowDown01,
+                                contentDescription = null,
+                                modifier = Modifier.size(12.dp),
+                                tint = muted,
                             )
                         }
                     }
                 }
-            }
-        },
-        actions = {
-            IconButton(onClick = onOpenDiagnostics) {
-                Icon(HugeIcons.Activity01, "Runtime Diagnostics")
-            }
 
-            IconButton(
-                onClick = {
-                    onClickMenu()
+                Box {
+                    IconButton(onClick = { showOverflow = true }) {
+                        Icon(HugeIcons.MoreVertical, "More options", tint = muted)
+                    }
+                    DropdownMenu(
+                        expanded = showOverflow,
+                        onDismissRequest = { showOverflow = false },
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.chat_page_edit_title)) },
+                            leadingIcon = { Icon(HugeIcons.PencilEdit01, null) },
+                            onClick = {
+                                showOverflow = false
+                                if (conversation.messageNodes.isNotEmpty()) {
+                                    titleState.open(conversation.title)
+                                } else {
+                                    toaster.show(
+                                        stringResource(R.string.chat_page_edit_title_warning),
+                                        type = ToastType.Warning,
+                                    )
+                                }
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Runtime Diagnostics") },
+                            leadingIcon = { Icon(HugeIcons.Activity01, null) },
+                            onClick = {
+                                showOverflow = false
+                                onOpenDiagnostics()
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(if (previewMode) "Exit Preview" else "Preview Mode") },
+                            leadingIcon = { Icon(HugeIcons.LeftToRightListBullet, null) },
+                            onClick = {
+                                showOverflow = false
+                                onClickMenu()
+                            },
+                        )
+                    }
                 }
-            ) {
-                Icon(if (previewMode) HugeIcons.Cancel01 else HugeIcons.LeftToRightListBullet, "Chat Options")
-            }
 
-            IconButton(
-                onClick = {
-                    onNewChat()
+                Surface(
+                    onClick = onNewChat,
+                    shape = CircleShape,
+                    color = accent.copy(alpha = 0.14f),
+                    contentColor = accent,
+                ) {
+                    Box(Modifier.size(38.dp), contentAlignment = Alignment.Center) {
+                        Icon(
+                            HugeIcons.MessageAdd01,
+                            "New Chat",
+                            modifier = Modifier.size(19.dp),
+                        )
+                    }
                 }
-            ) {
-                Icon(HugeIcons.MessageAdd01, "New Message")
             }
-        },
-    )
+        }
+    }
+
     titleState.EditStateContent { title, onUpdate ->
         AlertDialog(
             onDismissRequest = {

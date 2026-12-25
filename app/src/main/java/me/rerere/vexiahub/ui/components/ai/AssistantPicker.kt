@@ -1,5 +1,13 @@
 package me.rerere.vexiahub.ui.components.ai
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.material3.Surface
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+import me.rerere.hugeicons.stroke.ArrowRight01
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,7 +31,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
@@ -42,7 +49,6 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Edit03
-import me.rerere.hugeicons.stroke.LookTop
 import me.rerere.vexiahub.R
 import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.Screen
@@ -64,35 +70,73 @@ fun AssistantPicker(
     val defaultAssistantName = stringResource(R.string.assistant_page_default_assistant)
     var showPicker by remember { mutableStateOf(false) }
 
-    NavigationDrawerItem(
-        icon = {
-            Icon(HugeIcons.LookTop, contentDescription = null)
-        },
-        label = {
+    val cardShape = RoundedCornerShape(CoreTokens.CardRadius)
+    Surface(
+        onClick = { showPicker = true },
+        modifier = modifier
+            .shadow(
+                elevation = 12.dp,
+                shape = cardShape,
+                ambientColor = CoreTokens.ShadowAmbient,
+                spotColor = CoreTokens.ShadowSpot,
+            )
+            .border(1.dp, CoreTokens.Outline, cardShape),
+        shape = cardShape,
+        color = CoreTokens.Elevated,
+        contentColor = CoreTokens.Ink,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.assistant_page_default_assistant).uppercase(),
+                fontSize = 10.sp,
+                letterSpacing = 0.08.em,
+                fontWeight = FontWeight.SemiBold,
+                color = CoreTokens.Muted,
+            )
             Row(
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text(
-                    text = state.currentAssistant.name.ifEmpty { defaultAssistantName },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-
-                Spacer(Modifier.weight(1f))
-
                 UIAvatar(
                     name = state.currentAssistant.name.ifEmpty { defaultAssistantName },
                     value = state.currentAssistant.avatar,
-                    onClick = onClickSetting
+                    modifier = Modifier.size(34.dp),
+                )
+                Text(
+                    text = state.currentAssistant.name.ifEmpty { defaultAssistantName },
+                    color = CoreTokens.Ink,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(
+                    onClick = onClickSetting,
+                    modifier = Modifier.size(24.dp),
+                ) {
+                    Icon(
+                        imageVector = HugeIcons.Edit03,
+                        contentDescription = null,
+                        modifier = Modifier.size(14.dp),
+                        tint = CoreTokens.Muted,
+                    )
+                }
+                Icon(
+                    imageVector = HugeIcons.ArrowRight01,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = CoreTokens.Muted,
                 )
             }
-        },
-        onClick = {
-            showPicker = true
-        },
-        modifier = modifier,
-        selected = false,
-    )
+        }
+    }
 
     if (showPicker) {
         AssistantPickerSheet(

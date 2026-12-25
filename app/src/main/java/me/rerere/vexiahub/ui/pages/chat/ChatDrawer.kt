@@ -2,6 +2,8 @@ package me.rerere.vexiahub.ui.pages.chat
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -68,7 +71,6 @@ import me.rerere.hugeicons.stroke.Settings03
 import me.rerere.hugeicons.stroke.Sparkles
 import me.rerere.hugeicons.stroke.TransactionHistory
 import me.rerere.vexiahub.R
-import me.rerere.vexiahub.ui.theme.CoreBadge
 import me.rerere.vexiahub.ui.theme.CoreMark
 import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.Screen
@@ -186,7 +188,6 @@ fun ChatDrawerContent(
                     letterSpacing = (-0.01).em,
                     modifier = Modifier.weight(1f),
                 )
-                CoreBadge(text = "AGENT", accent = true)
             }
 
             // 用户头像和昵称自定义区域
@@ -244,7 +245,12 @@ fun ChatDrawerContent(
                         style = MaterialTheme.typography.labelSmall.copy(color = CoreTokens.Muted),
                     )
                 }
-                CoreBadge(text = "CORE", accent = true)
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(CoreTokens.Success, CircleShape),
+                )
             }
 
             DrawerActions(navController = navController)
@@ -331,7 +337,7 @@ fun ChatDrawerContent(
                         )
                     },
                     label = {
-                        Text(stringResource(R.string.assistant_page_title))
+                        Text(stringResource(R.string.assistant_page_title), fontSize = 9.sp, color = CoreTokens.Muted, maxLines = 1)
                     },
                     onClick = {
                         navController.navigate(Screen.Assistant)
@@ -344,7 +350,7 @@ fun ChatDrawerContent(
                             Icon(HugeIcons.Sparkles, "Menu")
                         },
                         label = {
-                            Text(stringResource(R.string.menu))
+                            Text(stringResource(R.string.menu), fontSize = 9.sp, color = CoreTokens.Muted, maxLines = 1)
                         },
                         onClick = {
                             showMenuPopup = true
@@ -378,7 +384,7 @@ fun ChatDrawerContent(
                         Icon(HugeIcons.InLove, stringResource(R.string.favorite_page_title))
                     },
                     label = {
-                        Text(stringResource(R.string.favorite_page_title))
+                        Text(stringResource(R.string.favorite_page_title), fontSize = 9.sp, color = CoreTokens.Muted, maxLines = 1)
                     },
                     onClick = {
                         navController.navigate(Screen.Favorite)
@@ -390,7 +396,7 @@ fun ChatDrawerContent(
                         Icon(HugeIcons.ChartColumn, stringResource(R.string.chat_drawer_statistics))
                     },
                     label = {
-                        Text(stringResource(R.string.chat_drawer_statistics))
+                        Text(stringResource(R.string.chat_drawer_statistics), fontSize = 9.sp, color = CoreTokens.Muted, maxLines = 1)
                     },
                     onClick = {
                         navController.navigate(Screen.Stats)
@@ -403,7 +409,7 @@ fun ChatDrawerContent(
                     icon = {
                         Icon(HugeIcons.Settings03, null)
                     },
-                    label = { Text(stringResource(R.string.settings)) },
+                    label = { Text(stringResource(R.string.settings), fontSize = 9.sp, color = CoreTokens.Muted, maxLines = 1) },
                     onClick = {
                         navController.navigate(Screen.Setting)
                     },
@@ -500,23 +506,31 @@ fun ChatDrawerContent(
 
 @Composable
 private fun DrawerActions(navController: Navigator) {
-    Column {
-        // 搜索入口
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
+    ) {
         Surface(
             onClick = { navController.navigate(Screen.MessageSearch) },
             modifier = Modifier
-                .fillMaxWidth()
-                .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
-                .clip(RoundedCornerShape(CoreTokens.CardRadius)),
-            shape = RoundedCornerShape(CoreTokens.CardRadius),
-            color = CoreTokens.Card,
+                .weight(1f)
+                .shadow(
+                    elevation = 8.dp,
+                    shape = RoundedCornerShape(CoreTokens.PillRadius),
+                    ambientColor = CoreTokens.ShadowAmbient,
+                    spotColor = CoreTokens.ShadowSpot,
+                ),
+            shape = RoundedCornerShape(CoreTokens.PillRadius),
+            color = CoreTokens.Elevated,
+            contentColor = CoreTokens.Ink,
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = CoreTokens.GutterMd, vertical = CoreTokens.GutterMd),
+                    .padding(horizontal = CoreTokens.GutterMd, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterMd),
+                horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
             ) {
                 Icon(
                     imageVector = HugeIcons.Search01,
@@ -526,39 +540,28 @@ private fun DrawerActions(navController: Navigator) {
                 )
                 Text(
                     text = stringResource(R.string.chat_page_search_chats),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = CoreTokens.Ink,
+                    fontSize = 13.sp,
+                    color = CoreTokens.Muted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
 
-        // 历史记录入口
         Surface(
             onClick = { navController.navigate(Screen.History) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
-                .clip(RoundedCornerShape(CoreTokens.CardRadius)),
-            shape = RoundedCornerShape(CoreTokens.CardRadius),
-            color = CoreTokens.Card,
+            shape = CircleShape,
+            color = CoreTokens.Elevated,
+            contentColor = CoreTokens.Muted,
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = CoreTokens.GutterMd, vertical = CoreTokens.GutterMd),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterMd),
+            Box(
+                modifier = Modifier.size(38.dp),
+                contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = HugeIcons.TransactionHistory,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                    tint = CoreTokens.Muted,
-                )
-                Text(
-                    text = stringResource(R.string.chat_page_history),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = CoreTokens.Ink,
+                    contentDescription = stringResource(R.string.chat_page_history),
+                    modifier = Modifier.size(18.dp),
                 )
             }
         }
@@ -572,26 +575,25 @@ private fun DrawerAction(
     label: @Composable () -> Unit,
     onClick: () -> Unit,
 ) {
-    Surface(
-        onClick = onClick,
-        modifier = modifier,
-        color = CoreTokens.Pill,
-        shape = RoundedCornerShape(10.dp),
-        contentColor = CoreTokens.Ink,
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp, horizontal = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Tooltip(
-            tooltip = {
-                label()
-            }
+        Box(
+            modifier = Modifier
+                .size(30.dp)
+                .clip(CircleShape)
+                .background(Color.Transparent, CircleShape),
+            contentAlignment = Alignment.Center,
         ) {
-            Box(
-                modifier = Modifier
-                    .border(1.dp, CoreTokens.Outline, RoundedCornerShape(10.dp))
-                    .padding(10.dp)
-                    .size(18.dp),
-            ) {
-                icon()
-            }
+            icon()
+        }
+        Box(contentAlignment = Alignment.Center) {
+            label()
         }
     }
 }

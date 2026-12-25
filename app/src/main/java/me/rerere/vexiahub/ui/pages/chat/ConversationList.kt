@@ -51,6 +51,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
@@ -285,15 +288,17 @@ private fun DateHeaderItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(CoreTokens.Pill)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+            .padding(top = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = label,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = CoreTokens.Muted
+            text = label.uppercase(),
+            fontSize = 10.sp,
+            lineHeight = 14.sp,
+            letterSpacing = 0.08.em,
+            fontWeight = FontWeight.SemiBold,
+            color = CoreTokens.Muted,
         )
     }
 }
@@ -305,21 +310,23 @@ private fun PinnedHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(CoreTokens.Pill)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+            .padding(top = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(
             imageVector = HugeIcons.Pin,
             contentDescription = null,
-            modifier = Modifier.size(16.dp),
+            modifier = Modifier.size(12.dp),
             tint = CoreTokens.Muted
         )
-        Spacer(Modifier.size(8.dp))
         Text(
-            text = stringResource(R.string.pinned_chats),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
+            text = stringResource(R.string.pinned_chats).uppercase(),
+            fontSize = 10.sp,
+            lineHeight = 14.sp,
+            letterSpacing = 0.08.em,
+            fontWeight = FontWeight.SemiBold,
             color = CoreTokens.Muted
         )
     }
@@ -338,17 +345,18 @@ private fun ConversationItem(
     onClick: (Conversation) -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    val backgroundColor = if (selected) {
-        CoreTokens.Pill
-    } else {
-        Color.Transparent
+    val pressed by interactionSource.collectIsPressedAsState()
+    val backgroundColor = when {
+        selected -> CoreTokens.Pill
+        pressed -> CoreTokens.Elevated
+        else -> Color.Transparent
     }
     var showDropdownMenu by remember {
         mutableStateOf(false)
     }
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(50f))
+            .clip(RoundedCornerShape(CoreTokens.CardRadius))
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = LocalIndication.current,
@@ -362,7 +370,7 @@ private fun ConversationItem(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+                .padding(horizontal = 10.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
