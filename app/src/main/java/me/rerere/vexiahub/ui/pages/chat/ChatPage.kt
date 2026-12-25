@@ -9,6 +9,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -1124,6 +1125,8 @@ private fun TopBar(
     val ink = CoreTokens.Ink
     val muted = CoreTokens.Muted
     val accent = CoreTokens.Accent
+    val editTitleLabel = stringResource(R.string.chat_page_edit_title)
+    val editTitleWarning = stringResource(R.string.chat_page_edit_title_warning)
     val barShape = RoundedCornerShape(24.dp)
 
     Box(
@@ -1226,7 +1229,7 @@ private fun TopBar(
                         onDismissRequest = { showOverflow = false },
                     ) {
                         DropdownMenuItem(
-                            text = { Text(stringResource(R.string.chat_page_edit_title)) },
+                            text = { Text(editTitleLabel) },
                             leadingIcon = { Icon(HugeIcons.PencilEdit01, null) },
                             onClick = {
                                 showOverflow = false
@@ -1234,7 +1237,7 @@ private fun TopBar(
                                     titleState.open(conversation.title)
                                 } else {
                                     toaster.show(
-                                        stringResource(R.string.chat_page_edit_title_warning),
+                                        editTitleWarning,
                                         type = ToastType.Warning,
                                     )
                                 }
