@@ -9,7 +9,6 @@ import me.rerere.hugeicons.stroke.Delete01
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -28,7 +28,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -122,13 +121,11 @@ fun ColumnScope.ConversationList(
 ) {
     var hasScrolledToCurrent by remember(current.id) { mutableStateOf(false) }
     val refreshState = conversations.loadState.refresh
+    // Latch once so a stuck Paging refresh can never leave a perpetual spinner on screen.
     var loadTimedOut by remember { mutableStateOf(false) }
-    LaunchedEffect(refreshState) {
-        loadTimedOut = false
-        if (refreshState is LoadState.Loading) {
-            delay(2500)
-            loadTimedOut = true
-        }
+    LaunchedEffect(Unit) {
+        delay(1800)
+        loadTimedOut = true
     }
     val presentation = conversationListPresentation(
         itemCount = conversations.itemCount,
@@ -156,27 +153,7 @@ fun ColumnScope.ConversationList(
     ) {
         when (presentation) {
             ConversationListPresentation.Loading -> item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(CoreTokens.GutterMd)
-                        .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
-                        .background(CoreTokens.Card, RoundedCornerShape(CoreTokens.CardRadius))
-                        .padding(CoreTokens.GutterMd),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
-                ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(16.dp),
-                        strokeWidth = 2.dp,
-                        color = CoreTokens.Accent,
-                    )
-                    Text(
-                        text = "Loading threads...",
-                        color = CoreTokens.Muted,
-                        style = MaterialTheme.typography.labelMedium,
-                    )
-                }
+                Spacer(Modifier.height(CoreTokens.GutterMd))
             }
 
             ConversationListPresentation.Error -> item {

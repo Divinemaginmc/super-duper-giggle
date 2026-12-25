@@ -1127,19 +1127,19 @@ private fun TopBar(
     val accent = CoreTokens.Accent
     val editTitleLabel = stringResource(R.string.chat_page_edit_title)
     val editTitleWarning = stringResource(R.string.chat_page_edit_title_warning)
-    val barShape = RoundedCornerShape(24.dp)
+    val barShape = RoundedCornerShape(CoreTokens.PillRadius)
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .statusBarsPadding()
-            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .padding(horizontal = 10.dp, vertical = 4.dp)
     ) {
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
                 .shadow(
-                    elevation = 18.dp,
+                    elevation = 6.dp,
                     shape = barShape,
                     ambientColor = CoreTokens.ShadowAmbient,
                     spotColor = CoreTokens.ShadowSpot,
@@ -1152,77 +1152,85 @@ private fun TopBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 62.dp)
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 6.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 if (!bigScreen) {
-                    IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                        Icon(HugeIcons.Menu03, "Messages", tint = ink)
+                    IconButton(
+                        onClick = { scope.launch { drawerState.open() } },
+                        modifier = Modifier.size(36.dp),
+                    ) {
+                        Icon(HugeIcons.Menu03, "Messages", modifier = Modifier.size(20.dp), tint = ink)
                     }
                 }
 
-                CoreMark(diameter = 32.dp)
+                CoreMark(diameter = 26.dp)
 
-                Column(
+                Text(
+                    text = "Vexia Core",
+                    color = ink,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                )
+
+                Surface(
+                    onClick = onOpenModels,
+                    shape = RoundedCornerShape(CoreTokens.PillRadius),
+                    color = pillColor,
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    Text(
-                        text = "Vexia Core",
-                        color = ink,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                    )
-                    Surface(
-                        onClick = onOpenModels,
-                        shape = RoundedCornerShape(CoreTokens.PillRadius),
-                        color = pillColor,
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            val model = settings.getCurrentChatModel()
-                            val provider = model?.findProvider(
-                                providers = settings.providers,
-                                checkOverwrite = false,
-                            )
-                            val modelLabel = when {
-                                model != null && provider != null -> "${model.displayName} • ${provider.name}"
-                                model != null -> model.displayName
-                                else -> "Select model"
-                            }
-                            Box(
-                                modifier = Modifier
-                                    .size(6.dp)
-                                    .clip(CircleShape)
-                                    .background(accent),
-                            )
-                            Text(
-                                text = modelLabel,
-                                color = muted,
-                                fontSize = 10.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f, fill = false),
-                            )
-                            Icon(
-                                imageVector = HugeIcons.ArrowDown01,
-                                contentDescription = null,
-                                modifier = Modifier.size(12.dp),
-                                tint = muted,
-                            )
+                        val model = settings.getCurrentChatModel()
+                        val provider = model?.findProvider(
+                            providers = settings.providers,
+                            checkOverwrite = false,
+                        )
+                        val modelLabel = when {
+                            model != null && provider != null -> "${model.displayName} • ${provider.name}"
+                            model != null -> model.displayName
+                            else -> "Select model"
                         }
+                        Box(
+                            modifier = Modifier
+                                .size(5.dp)
+                                .clip(CircleShape)
+                                .background(accent),
+                        )
+                        Text(
+                            text = modelLabel,
+                            color = muted,
+                            fontSize = 10.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Icon(
+                            imageVector = HugeIcons.ArrowDown01,
+                            contentDescription = null,
+                            modifier = Modifier.size(11.dp),
+                            tint = muted,
+                        )
                     }
                 }
 
                 Box {
-                    IconButton(onClick = { showOverflow = true }) {
-                        Icon(HugeIcons.MoreVertical, "More options", tint = muted)
+                    IconButton(
+                        onClick = { showOverflow = true },
+                        modifier = Modifier.size(34.dp),
+                    ) {
+                        Icon(
+                            HugeIcons.MoreVertical,
+                            "More options",
+                            modifier = Modifier.size(18.dp),
+                            tint = muted,
+                        )
                     }
                     DropdownMenu(
                         expanded = showOverflow,
@@ -1268,11 +1276,11 @@ private fun TopBar(
                     color = accent.copy(alpha = 0.14f),
                     contentColor = accent,
                 ) {
-                    Box(Modifier.size(38.dp), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
                         Icon(
                             HugeIcons.MessageAdd01,
                             "New Chat",
-                            modifier = Modifier.size(19.dp),
+                            modifier = Modifier.size(18.dp),
                         )
                     }
                 }

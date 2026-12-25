@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.content.MediaType
@@ -16,6 +17,7 @@ import androidx.compose.foundation.content.hasMediaType
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -202,6 +204,15 @@ fun ChatInput(
     val quickMessages = remember(settings.quickMessages, assistant.quickMessageIds) {
         settings.getQuickMessagesOfAssistant(assistant)
     }
+    var composerFocused by remember { mutableStateOf(false) }
+
+    val pillShape = RoundedCornerShape(CoreTokens.PillRadius)
+    val pillColor = CoreTokens.Elevated
+    val outlineColor = CoreTokens.Outline
+    val ink = CoreTokens.Ink
+    val muted = CoreTokens.Muted
+    val toolShape = RoundedCornerShape(CoreTokens.PillRadius)
+    val toolColor = CoreTokens.Pill
 
     Surface(
         color = Color.Transparent,
@@ -217,73 +228,24 @@ fun ChatInput(
                 MediaFileInputRow(state = state)
             }
 
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .shadow(
-                        elevation = 18.dp,
-                        shape = RoundedCornerShape(28.dp),
-                        ambientColor = CoreTokens.ShadowAmbient,
-                        spotColor = CoreTokens.ShadowSpot,
-                    )
-                    .clip(RoundedCornerShape(28.dp))
-                    .then(
-                        if (settings.displaySetting.enableBlurEffect) Modifier.hazeEffect(
-                            state = hazeState
-                        ) {
-                            blurEffect {
-                                style = inputHazeStyle
-                            }
-                        }
-                        else Modifier
-                    ),
-                shape = RoundedCornerShape(28.dp),
-                tonalElevation = 0.dp,
-                border = BorderStroke(1.dp, CoreTokens.OutlineStrong),
-                color = if (settings.displaySetting.enableBlurEffect) Color.Transparent else hazeTintColor,
+            // Tools stay one tap away when composing, without cluttering the pill itself.
+            AnimatedVisibility(
+                visible = composerFocused,
+                enter = fadeIn() + scaleIn(),
+                exit = fadeOut() + scaleOut(),
             ) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp)
-                        .padding(horizontal = 6.dp, vertical = 4.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    // Leading "+" trigger for files and attachments
-                    Surface(
-                        onClick = onMoreClick,
-                        modifier = Modifier.size(36.dp),
-                        shape = CircleShape,
-                        color = CoreTokens.Pill,
-                        contentColor = CoreTokens.Ink,
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = HugeIcons.Add01,
-                                contentDescription = stringResource(R.string.more_options),
-                                modifier = Modifier.size(20.dp),
-                            )
-                        }
-                    }
-
-                    TextInputRow(
-                        state = state,
-                        completionProviders = completionProviders,
-                        onSendMessage = { sendMessage() },
-                        modifier = Modifier.weight(1f),
-                    )
-
-                    // Integrated model, web search, reasoning and quick-prompt controls
                     ModelSelector(
                         modelId = assistant.chatModelId ?: settings.chatModelId,
                         providers = settings.providers,
-                        onSelect = {
-                            onUpdateChatModel(it)
-                        },
+                        onSelect = { onUpdateChatModel(it) },
                         type = ModelType.CHAT,
                         onlyIcon = true,
-                        modifier = Modifier.size(30.dp),
+                        modifier = Modifier.size(36.dp).clip(toolShape).background(toolColor),
                     )
 
                     val enableSearchMsg = stringResource(R.string.web_search_enabled)
@@ -301,7 +263,7 @@ fun ChatInput(
                         },
                         onUpdateSearchService = onUpdateSearchService,
                         model = settings.getCurrentChatModel(),
-                        modifier = Modifier.size(30.dp),
+                        modifier = Modifier.clip(toolShape).background(toolColor),
                     )
 
                     val currentModel = settings.getCurrentChatModel()
@@ -312,7 +274,7 @@ fun ChatInput(
                                 onUpdateAssistant(assistant.copy(reasoningLevel = it))
                             },
                             onlyIcon = true,
-                            modifier = Modifier.size(30.dp),
+                            modifier = Modifier.clip(toolShape).background(toolColor),
                         )
                     }
 
@@ -320,105 +282,174 @@ fun ChatInput(
                         QuickMessageButton(
                             quickMessages = quickMessages,
                             state = state,
-                            modifier = Modifier.size(30.dp),
+                            modifier = Modifier.size(36.dp).clip(toolShape).background(toolColor),
                         )
                     }
+                }
+            }
 
-                    if (asrState.isAvailable || asrState.isRecording) {
-                        AsrButton(
-                            state = asrState,
-                            onClick = {
-                                when (asrState.status) {
-                                    ASRStatus.Listening -> asr.stop()
-                                    ASRStatus.Idle, ASRStatus.Error -> {
-                                        if (!asrPermission.allRequiredPermissionsGranted) {
-                                            asrPermission.requestPermissions()
-                                        } else {
-                                            asrBaseText = state.textContent.text.toString()
-                                            asr.start { transcript ->
-                                                val spacer =
-                                                    if (asrBaseText.isBlank() || transcript.isBlank()) "" else " "
-                                                state.setMessageText(asrBaseText + spacer + transcript)
-                                            }
-                                        }
-                                    }
-
-                                    ASRStatus.Connecting, ASRStatus.Stopping -> {}
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .shadow(
+                            elevation = 6.dp,
+                            shape = pillShape,
+                            ambientColor = CoreTokens.ShadowAmbient,
+                            spotColor = CoreTokens.ShadowSpot,
+                        )
+                        .clip(pillShape)
+                        .then(
+                            if (settings.displaySetting.enableBlurEffect) Modifier.hazeEffect(
+                                state = hazeState
+                            ) {
+                                blurEffect {
+                                    style = inputHazeStyle
                                 }
                             }
-                        )
-                    }
-
-                    AnimatedVisibility(
-                        visible = !asrState.isRecording,
-                        enter = fadeIn() + scaleIn(),
-                        exit = fadeOut() + scaleOut(),
+                            else Modifier
+                        ),
+                    shape = pillShape,
+                    tonalElevation = 0.dp,
+                    border = BorderStroke(1.dp, outlineColor),
+                    color = if (settings.displaySetting.enableBlurEffect) Color.Transparent else pillColor,
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 52.dp)
+                            .padding(horizontal = 4.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier
-                                .size(40.dp)
-                                .testTag("chat_send_button")
-                                .clip(CircleShape)
-                                .combinedClickable(
-                                    enabled = loading || !state.isEmpty(),
-                                    onClick = {
-                                        sendMessage()
-                                    }, onLongClick = {
-                                        sendMessageWithoutAnswer()
-                                    }
-                                )
+                        // Plain "+" trigger for files and attachments
+                        IconButton(
+                            onClick = onMoreClick,
+                            modifier = Modifier.size(40.dp),
                         ) {
-                            val containerColor = when {
-                                loading -> CoreTokens.Error.copy(alpha = 0.2f)
-                                state.isEmpty() -> CoreTokens.Pill
-                                else -> CoreTokens.Accent
-                            }
-                            val contentColor = when {
-                                loading -> CoreTokens.Error
-                                state.isEmpty() -> CoreTokens.Muted.copy(alpha = 0.5f)
-                                else -> CoreTokens.OnPrimary
-                            }
-                            Surface(
+                            Icon(
+                                imageVector = HugeIcons.Add01,
+                                contentDescription = stringResource(R.string.more_options),
+                                modifier = Modifier.size(22.dp),
+                                tint = ink,
+                            )
+                        }
+
+                        TextInputRow(
+                            state = state,
+                            completionProviders = completionProviders,
+                            onSendMessage = { sendMessage() },
+                            onFocusChange = { composerFocused = it },
+                            modifier = Modifier.weight(1f),
+                        )
+
+                        AnimatedVisibility(
+                            visible = !asrState.isRecording,
+                            enter = fadeIn() + scaleIn(),
+                            exit = fadeOut() + scaleOut(),
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .fillMaxSize()
-                                    .then(
-                                        if (!loading && !state.isEmpty()) Modifier.shadow(
-                                            elevation = 10.dp,
-                                            shape = CircleShape,
-                                            ambientColor = CoreTokens.Accent.copy(alpha = 0.55f),
-                                            spotColor = CoreTokens.Accent.copy(alpha = 0.40f),
-                                        )
-                                        else Modifier
-                                    ),
-                                shape = CircleShape,
-                                color = containerColor,
-                                content = {})
-                            if (loading) {
-                                KeepScreenOn()
-                                if (state.isEmpty()) {
+                                    .size(38.dp)
+                                    .testTag("chat_send_button")
+                                    .clip(CircleShape)
+                                    .combinedClickable(
+                                        enabled = loading || !state.isEmpty(),
+                                        onClick = { sendMessage() },
+                                        onLongClick = { sendMessageWithoutAnswer() }
+                                    )
+                            ) {
+                                val containerColor = when {
+                                    loading -> CoreTokens.Error.copy(alpha = 0.2f)
+                                    state.isEmpty() -> CoreTokens.Pill
+                                    else -> CoreTokens.Accent
+                                }
+                                val contentColor = when {
+                                    loading -> CoreTokens.Error
+                                    state.isEmpty() -> muted.copy(alpha = 0.6f)
+                                    else -> CoreTokens.OnPrimary
+                                }
+                                Surface(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .then(
+                                            if (!loading && !state.isEmpty()) Modifier.shadow(
+                                                elevation = 8.dp,
+                                                shape = CircleShape,
+                                                ambientColor = CoreTokens.Accent.copy(alpha = 0.45f),
+                                                spotColor = CoreTokens.Accent.copy(alpha = 0.30f),
+                                            )
+                                            else Modifier
+                                        ),
+                                    shape = CircleShape,
+                                    color = containerColor,
+                                    content = {})
+                                if (loading) {
+                                    KeepScreenOn()
                                     Icon(
-                                        imageVector = HugeIcons.Cancel01,
-                                        contentDescription = stringResource(R.string.stop),
+                                        imageVector = if (state.isEmpty()) HugeIcons.Cancel01 else HugeIcons.ArrowUp02,
+                                        contentDescription = stringResource(
+                                            if (state.isEmpty()) R.string.stop else R.string.send
+                                        ),
                                         tint = contentColor,
-                                        modifier = Modifier.size(20.dp)
+                                        modifier = Modifier.size(19.dp)
                                     )
                                 } else {
                                     Icon(
                                         imageVector = HugeIcons.ArrowUp02,
                                         contentDescription = stringResource(R.string.send),
                                         tint = contentColor,
-                                        modifier = Modifier.size(20.dp)
+                                        modifier = Modifier.size(19.dp),
                                     )
                                 }
-                            } else {
-                                Icon(
-                                    imageVector = HugeIcons.ArrowUp02,
-                                    contentDescription = stringResource(R.string.send),
-                                    tint = contentColor,
-                                    modifier = Modifier.size(20.dp)
-                                )
                             }
+                        }
+                    }
+                }
+
+                // Separate circular voice control, matching the compact pill composer
+                if (asrState.isAvailable || asrState.isRecording) {
+                    Surface(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .shadow(
+                                elevation = 6.dp,
+                                shape = CircleShape,
+                                ambientColor = CoreTokens.ShadowAmbient,
+                                spotColor = CoreTokens.ShadowSpot,
+                            ),
+                        shape = CircleShape,
+                        color = CoreTokens.Card,
+                        border = BorderStroke(1.dp, outlineColor),
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            AsrButton(
+                                state = asrState,
+                                onClick = {
+                                    when (asrState.status) {
+                                        ASRStatus.Listening -> asr.stop()
+                                        ASRStatus.Idle, ASRStatus.Error -> {
+                                            if (!asrPermission.allRequiredPermissionsGranted) {
+                                                asrPermission.requestPermissions()
+                                            } else {
+                                                asrBaseText = state.textContent.text.toString()
+                                                asr.start { transcript ->
+                                                    val spacer =
+                                                        if (asrBaseText.isBlank() || transcript.isBlank()) "" else " "
+                                                    state.setMessageText(asrBaseText + spacer + transcript)
+                                                }
+                                            }
+                                        }
+
+                                        ASRStatus.Connecting, ASRStatus.Stopping -> {}
+                                    }
+                                }
+                            )
                         }
                     }
                 }
@@ -432,6 +463,7 @@ private fun TextInputRow(
     state: ChatInputState,
     completionProviders: List<ChatCompletionProvider>,
     onSendMessage: () -> Unit,
+    onFocusChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val settings = LocalSettings.current
@@ -560,14 +592,18 @@ private fun TextInputRow(
                 .contentReceiver(receiveContentListener)
                 .onFocusChanged {
                     isFocused = it.isFocused
+                    onFocusChange(it.isFocused)
                 },
             shape = RoundedCornerShape(20.dp),
             placeholder = {
                 Text(
-                    text = "Ask Vexia Core...",
+                    text = "Ask anything",
                     color = CoreTokens.Muted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             },
+            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
             lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 5),
             keyboardOptions = KeyboardOptions(
                 imeAction = if (settings.displaySetting.sendOnEnter) ImeAction.Send else ImeAction.Default
