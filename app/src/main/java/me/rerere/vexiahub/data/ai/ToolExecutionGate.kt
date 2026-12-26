@@ -383,11 +383,11 @@ class ToolExecutionGate(
             "clear storage",
             "force stop",
             "disable",
-            "卸载",
-            "清除数据",
-            "清除存储",
-            "强行停止",
-            "停用",
+            "Uninstall",
+            "Clear data",
+            "Clear storage",
+            "Force stop",
+            "Disable",
         ).any(text::contains)
         return identifiesSelf && destructiveSurface
     }

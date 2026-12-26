@@ -65,10 +65,10 @@ private enum class NarrativeRole {
 private val ROLE_LABEL_REPLACEMENTS = listOf(
     Regex("(?i)\\bthe\\s+user\\b") to NarrativeRole.SELF,
     Regex("(?i)\\buser\\b") to NarrativeRole.SELF,
-    Regex("用户") to NarrativeRole.SELF,
-    Regex("用戶") to NarrativeRole.SELF,
+    Regex("user") to NarrativeRole.SELF,
+    Regex("user") to NarrativeRole.SELF,
     Regex("(?i)\\bthe\\s+assistant\\b") to NarrativeRole.COMPANION,
     Regex("(?i)\\bassistant\\b") to NarrativeRole.COMPANION,
-    Regex("助手") to NarrativeRole.COMPANION,
-    Regex("助理") to NarrativeRole.COMPANION,
+    Regex("Assistant") to NarrativeRole.COMPANION,
+    Regex("Assistant") to NarrativeRole.COMPANION,
 )

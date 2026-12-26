@@ -42,6 +42,7 @@ import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -49,6 +50,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -89,6 +91,7 @@ import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.ArrowUp02
 import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.FullScreen
+import me.rerere.hugeicons.stroke.Mic01
 import me.rerere.hugeicons.stroke.Zap
 import me.rerere.vexiahub.R
 import me.rerere.vexiahub.ui.theme.CoreTokens
@@ -206,8 +209,27 @@ fun ChatInput(
     }
     var composerFocused by remember { mutableStateOf(false) }
 
+    fun toggleAsr() {
+        when (asrState.status) {
+            ASRStatus.Listening -> asr.stop()
+            ASRStatus.Idle, ASRStatus.Error -> {
+                if (!asrPermission.allRequiredPermissionsGranted) {
+                    asrPermission.requestPermissions()
+                } else {
+                    asrBaseText = state.textContent.text.toString()
+                    asr.start { transcript ->
+                        val spacer = if (asrBaseText.isBlank() || transcript.isBlank()) "" else " "
+                        state.setMessageText(asrBaseText + spacer + transcript)
+                    }
+                }
+            }
+
+            ASRStatus.Connecting, ASRStatus.Stopping -> {}
+        }
+    }
+
     val pillShape = RoundedCornerShape(CoreTokens.PillRadius)
-    val pillColor = CoreTokens.Elevated
+    val pillColor = CoreTokens.Composer
     val outlineColor = CoreTokens.Outline
     val ink = CoreTokens.Ink
     val muted = CoreTokens.Muted
@@ -321,8 +343,8 @@ fun ChatInput(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 52.dp)
-                            .padding(horizontal = 4.dp, vertical = 4.dp),
+                            .heightIn(min = 56.dp)
+                            .padding(horizontal = 6.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
@@ -334,8 +356,8 @@ fun ChatInput(
                             Icon(
                                 imageVector = HugeIcons.Add01,
                                 contentDescription = stringResource(R.string.more_options),
-                                modifier = Modifier.size(22.dp),
-                                tint = ink,
+                                modifier = Modifier.size(21.dp),
+                                tint = ink.copy(alpha = 0.92f),
                             )
                         }
 
@@ -348,14 +370,14 @@ fun ChatInput(
                         )
 
                         AnimatedVisibility(
-                            visible = !asrState.isRecording,
+                            visible = loading || !state.isEmpty(),
                             enter = fadeIn() + scaleIn(),
                             exit = fadeOut() + scaleOut(),
                         ) {
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(38.dp)
+                                    .size(40.dp)
                                     .testTag("chat_send_button")
                                     .clip(CircleShape)
                                     .combinedClickable(
@@ -366,12 +388,10 @@ fun ChatInput(
                             ) {
                                 val containerColor = when {
                                     loading -> CoreTokens.Error.copy(alpha = 0.2f)
-                                    state.isEmpty() -> CoreTokens.Pill
                                     else -> CoreTokens.Accent
                                 }
                                 val contentColor = when {
                                     loading -> CoreTokens.Error
-                                    state.isEmpty() -> muted.copy(alpha = 0.6f)
                                     else -> CoreTokens.OnPrimary
                                 }
                                 Surface(
@@ -409,47 +429,50 @@ fun ChatInput(
                                 }
                             }
                         }
+
+                        // Outline mic at rest, matching the ChatGPT composer balance
+                        AnimatedVisibility(
+                            visible = !loading && state.isEmpty() && !asrState.isRecording && (asrState.isAvailable),
+                            enter = fadeIn(),
+                            exit = fadeOut(),
+                        ) {
+                            IconButton(
+                                onClick = toggleAsr,
+                                modifier = Modifier.size(40.dp),
+                            ) {
+                                Icon(
+                                    imageVector = HugeIcons.Mic01,
+                                    contentDescription = stringResource(R.string.asr_button_content_description),
+                                    modifier = Modifier.size(22.dp),
+                                    tint = ink,
+                                )
+                            }
+                        }
                     }
                 }
 
-                // Separate circular voice control, matching the compact pill composer
+                // Separate filled voice-mode control, matching the compact pill composer
                 if (asrState.isAvailable || asrState.isRecording) {
                     Surface(
                         modifier = Modifier
                             .size(48.dp)
                             .shadow(
-                                elevation = 6.dp,
+                                elevation = 8.dp,
                                 shape = CircleShape,
-                                ambientColor = CoreTokens.ShadowAmbient,
-                                spotColor = CoreTokens.ShadowSpot,
+                                ambientColor = CoreTokens.Accent.copy(alpha = 0.35f),
+                                spotColor = CoreTokens.Accent.copy(alpha = 0.25f),
                             ),
                         shape = CircleShape,
-                        color = CoreTokens.Card,
-                        border = BorderStroke(1.dp, outlineColor),
+                        color = CoreTokens.Accent,
+                        contentColor = CoreTokens.OnPrimary,
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            AsrButton(
-                                state = asrState,
-                                onClick = {
-                                    when (asrState.status) {
-                                        ASRStatus.Listening -> asr.stop()
-                                        ASRStatus.Idle, ASRStatus.Error -> {
-                                            if (!asrPermission.allRequiredPermissionsGranted) {
-                                                asrPermission.requestPermissions()
-                                            } else {
-                                                asrBaseText = state.textContent.text.toString()
-                                                asr.start { transcript ->
-                                                    val spacer =
-                                                        if (asrBaseText.isBlank() || transcript.isBlank()) "" else " "
-                                                    state.setMessageText(asrBaseText + spacer + transcript)
-                                                }
-                                            }
-                                        }
-
-                                        ASRStatus.Connecting, ASRStatus.Stopping -> {}
-                                    }
-                                }
-                            )
+                            CompositionLocalProvider(LocalContentColor provides CoreTokens.OnPrimary) {
+                                AsrButton(
+                                    state = asrState,
+                                    onClick = toggleAsr,
+                                )
+                            }
                         }
                     }
                 }

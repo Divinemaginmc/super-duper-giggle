@@ -17,32 +17,32 @@ object DeterministicTemporalParser {
     private val isoDateTimePrefix = Regex("^\\d{4}-\\d{2}-\\d{2}T.+$")
     private val isoLookingPrefix = Regex("^\\d{4}-.*$")
     private val relativeExpressions = setOf(
-        "今天",
-        "今早",
-        "今晚",
-        "明天",
-        "明早",
-        "明晚",
-        "后天",
-        "本周",
-        "下周",
-        "本月",
-        "下月",
-        "下个月",
-        "本周一",
-        "本周二",
-        "本周三",
-        "本周四",
-        "本周五",
-        "本周六",
-        "本周日",
-        "下周一",
-        "下周二",
-        "下周三",
-        "下周四",
-        "下周五",
-        "下周六",
-        "下周日",
+        "today",
+        "this morning",
+        "tonight",
+        "tomorrow",
+        "tomorrow morning",
+        "tomorrow evening",
+        "the day after tomorrow",
+        "this week",
+        "next week",
+        "this month",
+        "next month",
+        "next month",
+        "this Monday",
+        "this Tuesday",
+        "this Wednesday",
+        "this Thursday",
+        "this Friday",
+        "this Saturday",
+        "this Sunday",
+        "next Monday",
+        "next Tuesday",
+        "next Wednesday",
+        "next Thursday",
+        "next Friday",
+        "next Saturday",
+        "next Sunday",
     )
 
     fun parse(request: TemporalParseRequest): TemporalParseResult {
@@ -86,39 +86,39 @@ object DeterministicTemporalParser {
     ): TemporalParseResult {
         val sourceDate = Instant.ofEpochMilli(sourceTimestampEpochMs).atZone(zone).toLocalDate()
         val resolved = when (expression) {
-            "今天" -> dateWindow(sourceDate, zone) to TemporalPrecision.DATE
-            "明天" -> dateWindow(sourceDate.plusDays(1), zone) to TemporalPrecision.DATE
-            "后天" -> dateWindow(sourceDate.plusDays(2), zone) to TemporalPrecision.DATE
-            "今早" -> partOfDayWindow(sourceDate, LocalTime.of(6, 0), LocalTime.NOON, zone) to
+            "today" -> dateWindow(sourceDate, zone) to TemporalPrecision.DATE
+            "tomorrow" -> dateWindow(sourceDate.plusDays(1), zone) to TemporalPrecision.DATE
+            "the day after tomorrow" -> dateWindow(sourceDate.plusDays(2), zone) to TemporalPrecision.DATE
+            "this morning" -> partOfDayWindow(sourceDate, LocalTime.of(6, 0), LocalTime.NOON, zone) to
                 TemporalPrecision.PART_OF_DAY
-            "今晚" -> partOfDayWindow(
+            "tonight" -> partOfDayWindow(
                 sourceDate,
                 LocalTime.of(18, 0),
                 LocalTime.MIDNIGHT,
                 zone,
                 endOnNextDay = true,
             ) to TemporalPrecision.PART_OF_DAY
-            "明早" -> partOfDayWindow(
+            "tomorrow morning" -> partOfDayWindow(
                 sourceDate.plusDays(1),
                 LocalTime.of(6, 0),
                 LocalTime.NOON,
                 zone,
             ) to TemporalPrecision.PART_OF_DAY
-            "明晚" -> partOfDayWindow(
+            "tomorrow evening" -> partOfDayWindow(
                 sourceDate.plusDays(1),
                 LocalTime.of(18, 0),
                 LocalTime.MIDNIGHT,
                 zone,
                 endOnNextDay = true,
             ) to TemporalPrecision.PART_OF_DAY
-            "本周" -> weekWindow(sourceDate, plusWeeks = 0, zone) to TemporalPrecision.WEEK
-            "下周" -> weekWindow(sourceDate, plusWeeks = 1, zone) to TemporalPrecision.WEEK
-            "本月" -> monthWindow(sourceDate, plusMonths = 0, zone) to TemporalPrecision.MONTH
-            "下月", "下个月" ->
+            "this week" -> weekWindow(sourceDate, plusWeeks = 0, zone) to TemporalPrecision.WEEK
+            "next week" -> weekWindow(sourceDate, plusWeeks = 1, zone) to TemporalPrecision.WEEK
+            "this month" -> monthWindow(sourceDate, plusMonths = 0, zone) to TemporalPrecision.MONTH
+            "next month", "next month" ->
                 monthWindow(sourceDate, plusMonths = 1, zone) to TemporalPrecision.MONTH
             else -> {
-                val nextWeek = expression.startsWith("下周")
-                val dayText = expression.removePrefix(if (nextWeek) "下周" else "本周")
+                val nextWeek = expression.startsWith("next week")
+                val dayText = expression.removePrefix(if (nextWeek) "next week" else "this week")
                 val dayOffset = chineseWeekdayOffset(dayText)
                     ?: return request.unknown(TemporalParseReason.UNSUPPORTED_EXPRESSION)
                 val monday = sourceDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
@@ -300,13 +300,13 @@ object DeterministicTemporalParser {
     }
 
     private fun chineseWeekdayOffset(text: String): Int? = when (text) {
-        "一" -> 0
-        "二" -> 1
-        "三" -> 2
-        "四" -> 3
-        "五" -> 4
-        "六" -> 5
-        "日" -> 6
+        "one" -> 0
+        "two" -> 1
+        "three" -> 2
+        "four" -> 3
+        "five" -> 4
+        "six" -> 5
+        "day" -> 6
         else -> null
     }
 }

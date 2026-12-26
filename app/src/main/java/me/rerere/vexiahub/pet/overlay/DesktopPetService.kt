@@ -152,8 +152,8 @@ class DesktopPetService : Service() {
             NOTIFICATION_ID,
             NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(applicationInfo.icon)
-                .setContentTitle("桌宠正在运行")
-                .setContentText("与第二用户绑定的本地桌宠")
+                .setContentTitle("Desktop pet is running")
+                .setContentText("Local desktop pet bound to the Second User")
                 .setOngoing(true)
                 .setSilent(true)
                 .build(),
@@ -181,7 +181,7 @@ class DesktopPetService : Service() {
                 }
                 transientHandoffBubble = completion.text
                 dialogueOverlay?.setStatus(
-                    if (completion.failed) "第二用户任务未完成" else "第二用户已回复",
+                    if (completion.failed) "Second User task incomplete" else "Second User replied",
                     error = completion.failed,
                 )
                 behavior.submit(
@@ -347,7 +347,7 @@ class DesktopPetService : Service() {
                 refreshIdlePool()
                 refreshBubble()
                 dialogueOverlay?.setStatus(
-                    currentStatusBubble ?: if (sidecarAllowed) "可以和桌宠聊天" else "第二用户正在处理任务",
+                    currentStatusBubble ?: if (sidecarAllowed) "You can chat with your pet" else "Second User is working on a task",
                 )
                 refreshVisibility()
             }
@@ -569,9 +569,9 @@ class DesktopPetService : Service() {
             onQuickAction = { action ->
                 showPetOverlay(quickMenu = false)
                 when (action) {
-                    PetQuickAction.FORTUNE -> submitOverlayText("用桌宠的口吻说一句今天的运势，轻松娱乐即可。")
-                    PetQuickAction.JOKE -> submitOverlayText("讲一个简短、友善的笑话。")
-                    PetQuickAction.WEATHER -> handoffOverlayText("请查询我当前位置今天的天气，并给出简短建议。")
+                    PetQuickAction.FORTUNE -> submitOverlayText("Say a line about today's fortune in the pet's voice — keep it light and fun.")
+                    PetQuickAction.JOKE -> submitOverlayText("Tell a short, friendly joke.")
+                    PetQuickAction.WEATHER -> handoffOverlayText("Check today's weather at my current location and give brief suggestions.")
                 }
             },
             onClose = ::closePetOverlay,
@@ -599,7 +599,7 @@ class DesktopPetService : Service() {
                                 PetOverlayTurnUi(
                                     userText = when (turn.inputKind) {
                                         PetDialogueInputKind.HANDOFF_RESULT.name -> null
-                                        PetDialogueInputKind.TOUCH.name -> "触摸互动"
+                                        PetDialogueInputKind.TOUCH.name -> "Touch interaction"
                                         else -> turn.userText
                                     },
                                     assistantText = turn.assistantText,
@@ -625,11 +625,11 @@ class DesktopPetService : Service() {
         }
         if (quickMenu) {
             view.showQuickMenu(assistant.name)
-            view.setStatus("选择后会在桌宠小窗中继续")
+            view.setStatus("Selection continues in the pet mini-window")
         } else {
             view.showDialogue(assistant.name)
             view.setStatus(
-                currentStatusBubble ?: if (sidecarAllowed) "可以和桌宠聊天" else "第二用户正在处理任务",
+                currentStatusBubble ?: if (sidecarAllowed) "You can chat with your pet" else "Second User is working on a task",
             )
             view.postDelayed({
                 val input = view.focusInput()
@@ -739,7 +739,7 @@ class DesktopPetService : Service() {
                     }
                 }
                 if (slot is PetInteractionSlotResult.Busy) {
-                    showTouchResponse("我先陪着你，等一下再聊呀。", localAction(region))
+                    showTouchResponse("I'll keep you company for now — let's chat in a bit.", localAction(region))
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -774,20 +774,20 @@ class DesktopPetService : Service() {
 
     private fun touchPrompt(region: me.rerere.vexiahub.pet.PetBodyRegion): String = when (region) {
         me.rerere.vexiahub.pet.PetBodyRegion.HEAD ->
-            "用户轻轻摸了摸你的头。只用一句温柔、简短的话回应这次互动；不要转交任务。"
+            "The user gently patted your head. Respond with one warm, short sentence; do not hand off tasks."
         me.rerere.vexiahub.pet.PetBodyRegion.BODY ->
-            "用户轻轻碰了碰你。只用一句自然、简短的话回应这次互动；不要转交任务。"
+            "The user gently touched you. Respond with one natural, short sentence; do not hand off tasks."
         me.rerere.vexiahub.pet.PetBodyRegion.FEET ->
-            "用户轻轻碰了碰你的脚边。只用一句俏皮、简短的话回应这次互动；不要转交任务。"
+            "The user gently touched the edge of your foot. Respond with one playful, short sentence; do not hand off tasks."
         me.rerere.vexiahub.pet.PetBodyRegion.UNKNOWN ->
-            "用户刚刚触摸了你。只用一句简短的话回应这次互动；不要转交任务。"
+            "The user just touched you. Respond with one short sentence; do not hand off tasks."
     }
 
     private fun touchFallback(region: me.rerere.vexiahub.pet.PetBodyRegion): String = when (region) {
-        me.rerere.vexiahub.pet.PetBodyRegion.HEAD -> "摸摸头，我在呢。"
-        me.rerere.vexiahub.pet.PetBodyRegion.BODY -> "嘿嘿，我收到啦。"
-        me.rerere.vexiahub.pet.PetBodyRegion.FEET -> "轻一点，我会痒呀。"
-        me.rerere.vexiahub.pet.PetBodyRegion.UNKNOWN -> "我在呢。"
+        me.rerere.vexiahub.pet.PetBodyRegion.HEAD -> "Pat pat, I'm here."
+        me.rerere.vexiahub.pet.PetBodyRegion.BODY -> "Hehe, I got it!"
+        me.rerere.vexiahub.pet.PetBodyRegion.FEET -> "Easy there, that tickles!"
+        me.rerere.vexiahub.pet.PetBodyRegion.UNKNOWN -> "I'm here."
     }
 
     private fun localAction(region: me.rerere.vexiahub.pet.PetBodyRegion): PetActionId {
@@ -820,16 +820,16 @@ class DesktopPetService : Service() {
         val conversationId = assistant.privilegedConversationId ?: return
         if (!sidecarAllowed) {
             dialogueOverlay?.restoreInput(text)
-            dialogueOverlay?.setStatus("第二用户正在处理任务；可以改用“交给第二用户”排队。", error = true)
+            dialogueOverlay?.setStatus("Second User is working on a task; you can use "Hand off to Second User" to queue it instead.", error = true)
             return
         }
         if (interactionJob?.isActive == true) {
             dialogueOverlay?.restoreInput(text)
-            dialogueOverlay?.setStatus("上一条消息还在处理中。", error = true)
+            dialogueOverlay?.setStatus("The previous message is still being processed.", error = true)
             return
         }
         dialogueOverlay?.setSending(true)
-        dialogueOverlay?.setStatus("桌宠正在回应……")
+        dialogueOverlay?.setStatus("Pet is responding...")
         behavior.submit(
             PetBehaviorIntent.Operational(
                 action = CorePetActions.REVIEW,
@@ -880,9 +880,9 @@ class DesktopPetService : Service() {
                             if (mode == PetHandoffMode.AUTO) {
                                 autoHandoffId = updated.turns.lastOrNull()?.handoffRequestId
                             } else if (generated.handoff != null) {
-                                dialogueOverlay?.setStatus("已整理转交草稿；需要时可直接点“交给第二用户”。")
+                                dialogueOverlay?.setStatus("Handoff draft prepared; tap "Hand off to Second User" when ready.")
                             } else {
-                                dialogueOverlay?.setStatus("桌宠已回复")
+                                dialogueOverlay?.setStatus("Pet replied")
                             }
                         }
                         PetGenerationResult.LocalAnimationOnly -> {
@@ -906,15 +906,15 @@ class DesktopPetService : Service() {
                 if (slot is PetInteractionSlotResult.Busy) {
                     behavior.submit(PetBehaviorIntent.ClearSource(PetActionSource.DIALOGUE))
                     dialogueOverlay?.restoreInput(text)
-                    dialogueOverlay?.setStatus("第二用户主任务已开始，这条消息没有发送。", error = true)
+                    dialogueOverlay?.setStatus("Second User's main task has started; this message was not sent.", error = true)
                 } else {
                     autoHandoffId?.let { requestId ->
                         val result = handoffCoordinator.submit(requestId, automatic = true)
                         dialogueOverlay?.setStatus(
                             if (result is PetHandoffSubmitResult.Submitted) {
-                                "已自动交给第二用户处理"
+                                "Automatically handed to the Second User"
                             } else {
-                                "自动转交暂未成功"
+                                "Automatic handoff did not succeed"
                             },
                             error = result !is PetHandoffSubmitResult.Submitted,
                         )
@@ -925,7 +925,7 @@ class DesktopPetService : Service() {
             } catch (_: Throwable) {
                 behavior.submit(PetBehaviorIntent.ClearSource(PetActionSource.DIALOGUE))
                 dialogueOverlay?.restoreInput(text)
-                dialogueOverlay?.setStatus("桌宠回复失败，请重试。", error = true)
+                dialogueOverlay?.setStatus("Pet reply failed; please retry.", error = true)
             } finally {
                 dialogueOverlay?.setSending(false)
             }
@@ -937,11 +937,11 @@ class DesktopPetService : Service() {
         val conversationId = assistant.privilegedConversationId ?: return
         if (interactionJob?.isActive == true) {
             dialogueOverlay?.restoreInput(text)
-            dialogueOverlay?.setStatus("上一条消息还在处理中。", error = true)
+            dialogueOverlay?.setStatus("The previous message is still being processed.", error = true)
             return
         }
         dialogueOverlay?.setSending(true)
-        dialogueOverlay?.setStatus("正在交给第二用户……")
+        dialogueOverlay?.setStatus("Handing off to the Second User...")
         interactionJob = scope.launch {
             try {
                 val safeRequest = PetBubbleSanitizer.sanitizeDraft(text).take(2_000)
@@ -951,7 +951,7 @@ class DesktopPetService : Service() {
                     PetDialogueTurnDraft(
                         inputKind = PetDialogueInputKind.TEXT,
                         userText = text,
-                        assistantText = "我把这件事交给第二用户处理。",
+                        assistantText = "I'll hand this over to the Second User.",
                         action = PetAction.RUNNING,
                         handoff = PetHandoffDraft(
                             mode = PetHandoffMode.CONFIRM,
@@ -964,9 +964,9 @@ class DesktopPetService : Service() {
                 val result = requestId?.let { handoffCoordinator.submit(it, automatic = false) }
                 dialogueOverlay?.setStatus(
                     if (result is PetHandoffSubmitResult.Submitted) {
-                        "已交给第二用户，会按普通任务排队"
+                        "Handed off to the Second User; queued as a normal task"
                     } else {
-                        "转交暂未成功，请重试"
+                        "Handoff did not succeed; please retry"
                     },
                     error = result !is PetHandoffSubmitResult.Submitted,
                 )
@@ -975,7 +975,7 @@ class DesktopPetService : Service() {
                 throw cancelled
             } catch (_: Throwable) {
                 dialogueOverlay?.restoreInput(text)
-                dialogueOverlay?.setStatus("转交暂未成功，请重试。", error = true)
+                dialogueOverlay?.setStatus("Handoff did not succeed; please try again.", error = true)
             } finally {
                 dialogueOverlay?.setSending(false)
             }
@@ -983,14 +983,14 @@ class DesktopPetService : Service() {
     }
 
     private fun confirmHandoffDraft(requestId: String) {
-        dialogueOverlay?.setStatus("正在交给第二用户……")
+        dialogueOverlay?.setStatus("Handing off to the Second User...")
         scope.launch {
             val result = handoffCoordinator.submit(requestId, automatic = false)
             dialogueOverlay?.setStatus(
                 if (result is PetHandoffSubmitResult.Submitted) {
-                    "已交给第二用户，完成后会回到桌宠"
+                    "Handed off to the Second User; will return to the pet when done"
                 } else {
-                    "转交暂未成功，请重试"
+                    "Handoff did not succeed; please retry"
                 },
                 error = result !is PetHandoffSubmitResult.Submitted,
             )
@@ -1001,7 +1001,7 @@ class DesktopPetService : Service() {
         scope.launch {
             val dismissed = handoffCoordinator.dismiss(requestId, stateVersion)
             dialogueOverlay?.setStatus(
-                if (dismissed) "已拒绝这份转交草稿" else "草稿状态已变化，请重试",
+                if (dismissed) "Declined this handoff draft" else "Draft state changed; please retry",
                 error = !dismissed,
             )
         }
@@ -1092,7 +1092,7 @@ class DesktopPetService : Service() {
     private fun createChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "桌宠", NotificationManager.IMPORTANCE_LOW),
+                NotificationChannel(CHANNEL_ID, "desktop pet", NotificationManager.IMPORTANCE_LOW),
             )
         }
     }

@@ -867,9 +867,9 @@ private data class QQGroup(
 )
 
 private val QQ_GROUPS = listOf(
-    QQGroup("VexiaHub 一群", "4POE46u9e_zoy1TkNfWdCvueR9CKFJdk"),
-    QQGroup("VexiaHub 二群", "Qsm0whzbPsm1UyNpR683ulLyMZ2Pqrw0"),
-    QQGroup("VexiaHub 三群", "Qc9oP-9tXioZeQEvEvI2_owWtBAIx3lS"),
+    QQGroup("VexiaHub Group 1", "4POE46u9e_zoy1TkNfWdCvueR9CKFJdk"),
+    QQGroup("VexiaHub Group 2", "Qsm0whzbPsm1UyNpR683ulLyMZ2Pqrw0"),
+    QQGroup("VexiaHub Group 3", "Qc9oP-9tXioZeQEvEvI2_owWtBAIx3lS"),
 )
 
 @Composable

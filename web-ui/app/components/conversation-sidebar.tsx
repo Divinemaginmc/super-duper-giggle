@@ -126,7 +126,6 @@ const COLOR_THEME_OPTIONS: Array<{
 ];
 
 const LANGUAGE_OPTIONS = [
-  { value: "zh-CN", label: "Chinese (Simplified)" },
   { value: "en-US", label: "English" },
 ] as const;
 
@@ -477,7 +476,7 @@ const ConversationListRow = React.memo(({
 });
 
 function resolveLanguage(language: string): (typeof LANGUAGE_OPTIONS)[number]["value"] {
-  return language.startsWith("zh") ? "zh-CN" : "en-US";
+  return "en-US";
 }
 
 function LanguageSwitcher() {

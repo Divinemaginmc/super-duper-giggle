@@ -69,6 +69,9 @@ object CoreTokens {
 
     val Pill: Color @Composable get() = if (LocalDarkMode.current) OledTokens.SurfacePill else LightSurfacePill
 
+    /** Distinctly lifted composer surface, matching the ChatGPT pill contrast. */
+    val Composer: Color @Composable get() = if (LocalDarkMode.current) OledTokens.SurfaceHover else Color(0xFFEDF1F7)
+
     val Elevated: Color @Composable get() = if (LocalDarkMode.current) OledTokens.SurfaceElevated else LightSurfaceElevated
 
     val Ink: Color @Composable get() = if (LocalDarkMode.current) OledTokens.OnSurface else LightOnSurface

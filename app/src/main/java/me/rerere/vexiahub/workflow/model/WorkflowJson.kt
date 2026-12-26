@@ -135,7 +135,7 @@ object WorkflowJson {
         if (name.isBlank()) return ParseResult.Err("invalid_name", "name must be non-blank")
         if (name.length > WorkflowConstants.MAX_NAME_LENGTH) {
             return ParseResult.Err("invalid_name",
-                "name must be 鈮?${WorkflowConstants.MAX_NAME_LENGTH} chars")
+                "name must be <= ${WorkflowConstants.MAX_NAME_LENGTH} chars")
         }
 
         val description = when (val element = obj["description"]) {
@@ -181,7 +181,7 @@ object WorkflowJson {
         }
         if (actionsArr.size > WorkflowConstants.MAX_ACTIONS) {
             return ParseResult.Err("too_many_actions",
-                "actions must be 鈮?${WorkflowConstants.MAX_ACTIONS}")
+                "actions must be <= ${WorkflowConstants.MAX_ACTIONS}")
         }
         val actions = mutableListOf<WorkflowAction>()
         for ((idx, el) in actionsArr.withIndex()) {

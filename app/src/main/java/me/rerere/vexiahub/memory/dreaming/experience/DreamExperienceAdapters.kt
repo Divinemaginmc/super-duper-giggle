@@ -36,9 +36,9 @@ class ConversationEpisodeAdapter(
         val sourceRef = "conversation:$conversationId:$userMessageId:$assistantMessageId"
         val digest = sha256("$userText\n\u0000\n$assistantText")
         val summary = buildString {
-            append("斯啾伊：")
+            append("Sijiuyi:")
             append(userText.compactForDream())
-            append("\n七七：")
+            append("\nQiqi:")
             append(assistantText.compactForDream())
         }.take(MAX_EXPERIENCE_SUMMARY_CHARS)
         val manifest = Json.encodeToString(
@@ -255,7 +255,7 @@ class DreamExperienceIngestor(
 private fun MemoryEntity.toDreamSummary(): String = buildString {
     title?.takeIf(String::isNotBlank)?.let {
         append(it.trim())
-        append("：")
+        append(": ")
     }
     append(content.trim())
 }.take(MAX_EXPERIENCE_SUMMARY_CHARS)

@@ -14,17 +14,17 @@ was completed, what remains, and why.
 """
 
 const val DEFAULT_FINAL_ANSWER_REMINDER_PROMPT = """
-继续完成同一轮助手回复。当前回复最后一个有意义的内容仍然是思考，而不是用户可见的
-最终回答。请只依据本轮用户请求和已经完成的工具结果，立即给出完整、直接、可执行的
-最终回答。如果前面曾出现正文，但后面又继续思考，则前面的正文不算本轮最终回答。
+Continue completing the same assistant turn. The last meaningful block of this reply is still thinking rather than a user-visible
+final answer. Based only on this turn's user request and completed tool results, immediately produce a complete, direct, actionable
+final answer. If body text appeared earlier but thinking continued afterwards, that earlier text does not count as this turn's final answer.
 
-不得再次调用任何工具，不得输出隐藏思考或 <think> 标签，不得复述本提醒，也不得只回答
-“完成了”。只输出应当展示给用户的最终回答，并确保整轮最后一个语义块是非空正文，正文
-之后不得继续追加思考。如果任务未能完全完成，请明确说明已经完成什么、还剩什么以及原因。
+Do not call any more tools, do not output hidden thinking or <think> tags, do not repeat this reminder, and do not just answer
+"Done". Output only the final answer meant for the user, and ensure the last semantic block of the turn is non-empty body text with
+no further thinking appended. If the task is not fully complete, clearly state what was done, what remains, and why.
 
-必须沿用当前用户正在使用的语言。只有在自然直接称呼用户时才使用本对话已有的称呼；
-称呼不得单独作为回答、不得重复，也不得代替对用户请求的实际回答。不得把内部角色标签
-USER、user、ASSISTANT、assistant 或它们的残缺形式（例如 urse）当作用户姓名或称呼。
+Continue using the language the user is currently using. Only use an existing form of address from this conversation when naturally
+addressing the user; never let it stand alone as the answer, repeat it, or substitute it for actually answering. Never treat internal
+role labels USER, user, ASSISTANT, assistant, or fragments of them (such as urse) as the user's name or form of address.
 """
 
 fun resolveFinalAnswerReminderPrompt(stored: String?): String {
@@ -35,9 +35,9 @@ fun resolveFinalAnswerReminderPrompt(stored: String?): String {
             DEFAULT_FINAL_ANSWER_REMINDER_PROMPT
         // Upgrade the previous built-in Chinese default for existing DataStore values too.
         // Otherwise only fresh installs receive the safer name-handling instruction.
-        candidate.contains("必须沿用当前用户正在使用的语言以及本对话已有的称呼。") &&
-            candidate.contains("不得把内部角色标签") &&
-            candidate.contains("ASSISTANT、assistant") ->
+        candidate.contains("Continue using the language the user is currently using and any existing forms of address in this conversation.") &&
+            candidate.contains("Do not treat internal role labels") &&
+            candidate.contains("ASSISTANT, assistant") ->
             DEFAULT_FINAL_ANSWER_REMINDER_PROMPT
         else -> stored.orEmpty()
     }

@@ -60,7 +60,7 @@ fun buildSteeringUserGuidanceMessage(deliveries: List<SteeringDelivery>): UIMess
                 $guidance
 
                 Apply this guidance now. Stop any old-plan steps that have not started yet
-                （停止尚未开始的旧计划步骤）, preserve already completed work, and continue from
+                (stop any old-plan steps that have not started yet), preserve already completed work, and continue from
                 the current verified state.
                 """.trimIndent(),
             )

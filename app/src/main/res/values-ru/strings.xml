@@ -733,7 +733,7 @@
   <string name="language_korean">🇰🇷 Корейский</string>
   <string name="language_simplified_chinese">🇷🇺 Упрощённый китайский</string>
   <string name="language_spanish">🇪🇸 Испанский</string>
-  <string name="language_traditional_chinese">🇨🇳 繁體中文</string>
+  <string name="language_traditional_chinese">🇨🇳 Traditional Chinese</string>
   <string name="learning_policy_revoke_suspend">Отозвать и приостановить</string>
   <string name="local_llm_accelerator_label">Ускоритель: %1$s</string>
   <string name="local_llm_catalog_install">Установить</string>

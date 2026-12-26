@@ -19,26 +19,26 @@ data class UiSafetyDecision(
  */
 object SensitiveUiPolicy {
     private val passwordTerms = listOf(
-        "password", "passcode", "screen lock", "unlock code", "密码", "口令", "锁屏密码",
+        "password", "passcode", "screen lock", "unlock code", "password", "passphrase", "Lock-screen password",
     )
     private val biometricTerms = listOf(
-        "biometric", "fingerprint", "face recognition", "face unlock", "生物识别", "指纹", "人脸识别",
+        "biometric", "fingerprint", "face recognition", "face unlock", "Biometrics", "Fingerprint", "Face recognition",
     )
     private val paymentTerms = listOf(
         "payment", "pay now", "bank", "transfer", "remit",
-        "付款", "支付", "银行", "转账", "汇款",
+        "payment", "payment", "Bank", "Transfer", "remittance",
     )
     private val destructiveTerms = listOf(
         "factory reset", "erase all data", "reset phone", "remove device admin",
-        "deactivate device administrator", "remove device owner", "恢复出厂", "清除所有数据",
-        "删除设备管理员", "停用设备管理", "移除设备所有者",
+        "deactivate device administrator", "remove device owner", "Factory reset", "Clear all data",
+        "Remove device admin", "Disable device admin", "Remove device owner",
     )
     private val otpTerms = listOf(
-        "verification code", "one-time code", "one time code", "otp", "验证码", "校验码", "动态码",
+        "verification code", "one-time code", "one time code", "otp", "verification code", "check code", "one-time code",
     )
     private val confirmationTerms = listOf(
         "confirm", "submit", "continue", "verify", "pay", "transfer",
-        "确认", "提交", "继续", "验证", "支付", "转账",
+        "Confirm", "Submit", "Continue", "Verify", "payment", "Transfer",
     )
 
     fun check(

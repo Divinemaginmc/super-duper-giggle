@@ -151,8 +151,8 @@ class AndroidAccessibilityContextReader(
         const val MAX_VISITED_NODES = 320
         const val MAX_LINES = 120
         val SENSITIVE_NODE_TERMS = listOf(
-            "password", "passwd", "passcode", "pin", "otp", "verification", "验证码",
-            "银行卡", "card_number", "security_code", "cvv", "api_key", "token", "secret",
+            "password", "passwd", "passcode", "pin", "otp", "verification", "verification code",
+            "Bank card", "card_number", "security_code", "cvv", "api_key", "token", "secret",
         )
     }
 }

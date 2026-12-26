@@ -89,4 +89,4 @@ object DefaultPrivilegedSessionResolver : PrivilegedSessionResolver {
 
 }
 
-const val DEFAULT_PRIVILEGED_IDENTITY_NAME = "第二用户"
+const val DEFAULT_PRIVILEGED_IDENTITY_NAME = "Second User"

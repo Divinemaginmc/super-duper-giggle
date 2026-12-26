@@ -380,15 +380,15 @@ class ChatVM(
         when (result) {
             is SubmitResult.Accepted -> Unit
             is SubmitResult.QueueFull -> chatService.addError(
-                IllegalStateException("现在等着处理的消息已满（最多 ${result.limit} 条），请稍后再发"),
+                IllegalStateException("The pending queue is full (max ${result.limit}); please try again later"),
                 conversationId = _conversationId,
             )
             is SubmitResult.RuntimeUnavailable -> chatService.addError(
-                IllegalStateException("这次对话暂时没有准备好：${result.reason}"),
+                IllegalStateException("This conversation is not ready yet: ${result.reason}"),
                 conversationId = _conversationId,
             )
             is SubmitResult.Rejected -> chatService.addError(
-                IllegalStateException("这条消息暂时没能接收：${result.reason}"),
+                IllegalStateException("This message could not be accepted right now: ${result.reason}"),
                 conversationId = _conversationId,
             )
         }

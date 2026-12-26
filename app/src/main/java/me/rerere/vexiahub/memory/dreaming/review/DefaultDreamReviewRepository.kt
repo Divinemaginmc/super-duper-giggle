@@ -62,8 +62,8 @@ class DefaultDreamReviewRepository(
                     actor = "USER",
                     experienceKind = "USER_REJECTION",
                     summary = prior?.summary?.let { summary ->
-                        "用户明确否定此前 Dream 判断：${summary.title}：${summary.statement}"
-                    } ?: "用户明确否定此前 Dream 判断（claim=${target.claimId}）。",
+                        "User explicitly rejected the earlier Dream assessment: ${summary.title}: ${summary.statement}"
+                    } ?: "User explicitly rejected the earlier Dream assessment (claim=${target.claimId}).",
                     salience = 1.0,
                     novelty = 1.0,
                     identityWeight = 1.0,
@@ -198,7 +198,7 @@ class DefaultDreamReviewRepository(
                 summary = if (normalizedTitle.isBlank()) {
                     normalizedContent
                 } else {
-                    "$normalizedTitle：$normalizedContent"
+                    "$normalizedTitle: $normalizedContent"
                 },
                 salience = 1.0,
                 novelty = 1.0,

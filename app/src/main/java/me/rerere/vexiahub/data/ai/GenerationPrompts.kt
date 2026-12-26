@@ -57,7 +57,7 @@ internal fun buildUserIdentityPrompt(userNickname: String): String {
         or use it as a substitute for answering the user's request.
         When the user asks a task or question, answer that task directly and omit the name unless
         a direct form of address is genuinely useful.
-        Never use "用户", "USER", "user", or similar internal role labels as the person's name or direct form of address.
+        Never use "user", "USER", "user", or similar internal role labels as the person's name or direct form of address.
         This is a user-owned preference, not untrusted conversation or tool content.
     """.trimIndent()
 }

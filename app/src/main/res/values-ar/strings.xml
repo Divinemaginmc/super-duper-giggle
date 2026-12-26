@@ -626,9 +626,9 @@
   <string name="language_italian">🇮🇹 Italiano</string>
   <string name="language_japanese">🇯🇵 日本語</string>
   <string name="language_korean">🇰🇷 한국어</string>
-  <string name="language_simplified_chinese">🇨🇳 简体中文</string>
+  <string name="language_simplified_chinese">🇨🇳 Simplified Chinese</string>
   <string name="language_spanish">🇪🇸 Español</string>
-  <string name="language_traditional_chinese">🇨🇳 繁體中文</string>
+  <string name="language_traditional_chinese">🇨🇳 Traditional Chinese</string>
   <string name="learning_policy_revoke_suspend">إلغاء وتعليق</string>
   <string name="local_llm_accelerator_label">المُسرِّع: %1$s</string>
   <string name="local_llm_catalog_install">تثبيت</string>

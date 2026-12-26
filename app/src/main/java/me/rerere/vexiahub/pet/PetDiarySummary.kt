@@ -61,7 +61,7 @@ class PetDiarySummarizer(
             provider.generateText(
                 providerSetting,
                 listOf(
-                    UIMessage.system("把桌宠短对白整理为日记元数据。只输出 JSON：{\"title\":\"不超过20字\",\"summary\":\"不超过200字\"}。不添加未发生的事实。"),
+                    UIMessage.system("Summarize short pet dialogue into diary metadata. Output JSON only: {\"title\":\"no more than 20 characters\",\"summary\":\"no more than 200 characters\"}. Do not add facts that did not happen."),
                     UIMessage.user(transcript.take(30_000)),
                 ),
                 TextGenerationParams(
@@ -102,7 +102,7 @@ class PetDiarySummaryWorker(
             session.summaryState == PetSummaryState.READY.name
         ) return Result.success()
         val transcript = dao.getTurns(sessionId).joinToString("\n") { turn ->
-            "用户：${turn.userText ?: turn.interactionJson.orEmpty()}\n桌宠：${turn.assistantText.orEmpty()}"
+            "User: ${turn.userText ?: turn.interactionJson.orEmpty()}\nPet: ${turn.assistantText.orEmpty()}"
         }
         return runCatching { summarizer.summarize(session.assistantId, transcript) }
             .fold(
