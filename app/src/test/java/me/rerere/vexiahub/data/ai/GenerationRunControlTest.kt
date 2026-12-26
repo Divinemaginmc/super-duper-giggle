@@ -116,7 +116,7 @@ class GenerationRunControlTest {
         val prefix = prepared.first().parts.first() as UIMessagePart.Text
 
         assertTrue(prefix.text.contains("[Second User message]"))
-        assertTrue(prefix.text.contains("Sender: Qi Jie Second User"))
+        assertTrue(prefix.text.contains("Sender: \u4e03\u59d0 \u7b2c\u4e8c\u7528\u6237"))
         assertTrue(prefix.text.contains("not the current operator"))
         assertEquals("请继续整理这个项目", prepared.first().parts.last().let {
             (it as UIMessagePart.Text).text
