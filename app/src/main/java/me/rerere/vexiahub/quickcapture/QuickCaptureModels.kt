@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 import kotlin.uuid.Uuid
 
 const val DEFAULT_QUICK_CAPTURE_PROMPT: String =
-    "分析当前屏幕，识别我正在处理的问题，并给出简洁、可执行的解决办法；信息不足时明确指出缺少什么。"
+    "Analyze the current screen, identify the issue I am working on, and give concise, actionable solutions; explicitly state what is missing if information is insufficient."
 
 const val QUICK_CAPTURE_MAX_IMAGES: Int = 8
 const val QUICK_CAPTURE_MAX_TOTAL_BYTES: Long = 32L * 1024L * 1024L

@@ -61,7 +61,7 @@ object ToolSurfaceBuilder {
 
 /** Privacy-safe Markdown exporter used for the requested developer desktop baseline. */
 object ToolInventoryReport {
-    const val DEFAULT_FILE_NAME = "VexiaHub_第二用户_权限与工具完整清单.md"
+    const val DEFAULT_FILE_NAME = "VexiaHub_Second_User_Complete_Permissions_and_Tools.md"
 
     fun renderCompiledBaseline(generatedAt: Instant = Instant.now()): String {
         val baseline = ToolSurfaceBuilder.staticCapabilityBaseline().snapshot
@@ -69,27 +69,27 @@ object ToolInventoryReport {
         val capabilityCount = entries.mapNotNull { it.capabilityId }.distinct().size
         val internalCount = entries.count { it.source.name == "INTERNAL" }
         return buildString {
-            appendLine("# VexiaHub 第二用户：权限与工具完整清单")
+            appendLine("# VexiaHub Second User: Complete Permissions and Tools Inventory")
             appendLine()
-            appendLine("生成时间：$generatedAt")
-            appendLine("范围：代码与配置基线；未读取手机、ADB、密钥、聊天、路径、命令或工具输出。")
+            appendLine("Generated at: $generatedAt")
+            appendLine("Scope: code and configuration baseline; no device data, ADB, keys, chats, paths, commands, or tool output were read.")
             appendLine()
-            appendLine("## 第二用户自动执行边界")
+            appendLine("## Second User autonomous execution boundaries")
             appendLine()
-            appendLine("- 仅全局 ACTIVE 第二用户、设备已解锁、且入口属于：" +
+            appendLine("- Only a globally ACTIVE Second User, an unlocked device, and an allowed entry point:" +
                 InvocationSurfacePolicy.CONFIRMED_LOCAL_SECOND_USER.joinToString { it.name })
-            appendLine("- 即使满足上述条件，Emergency Stop、HARDLINE、系统权限、前台/锁屏条件、能力可用性和审批规则仍生效。")
-            appendLine("- Telegram、Web、MCP、外部 Intent、桌宠直接互动与自动桌宠转交不会继承第二用户身份。")
+            appendLine("- Even if the above conditions are met, Emergency Stop, HARDLINE, system permissions, foreground/lock-screen conditions, capability availability, and approval rules still apply.")
+            appendLine("- Telegram, Web, MCP, external Intents, direct pet interaction, and automatic pet handoff do not inherit Second User identity.")
             appendLine()
-            appendLine("## 统计")
+            appendLine("## Statistics")
             appendLine()
-            appendLine("- 已分类 capability：$capabilityCount")
-            appendLine("- 内置静态工具名总数：${entries.size}（CapabilityCatalog 与受控宿主工具）")
-            appendLine("- 动态外部工具来源：MCP 和插件；Provider、Workspace、Termux、SSH、Shizuku 通过内置名按条件注入。")
+            appendLine("- Classified capabilities: $capabilityCount")
+            appendLine("- Total built-in static tool names: ${entries.size} (CapabilityCatalog and controlled host tools)")
+            appendLine("- Dynamic external tool sources: MCP and plugins; Provider, Workspace, Termux, SSH, and Shizuku are conditionally injected via built-in names.")
             appendLine()
-            appendLine("## 工具与权限")
+            appendLine("## Permissions and Tools")
             appendLine()
-            appendLine("| 分类 | 工具 | 风险 | 审批 | 允许入口 | 前置条件 |")
+            appendLine("| Category | Tool | Risk | Approval | Allowed Entry | Prerequisites |")
             appendLine("|---|---|---|---|---|---|")
             entries.forEach { entry ->
                 append('|').append(entry.categoryPath)
@@ -128,15 +128,15 @@ object ToolInventoryReport {
             appendLine("- Skill: fixed `use_skill` / `skill_get_content` entries; installed skill content changes, but it is not an arbitrary extra tool schema.")
             appendLine("- Workspace, Termux, SSH and Shizuku use built-in names above. Their actual injection still depends on bridge reachability, unlock state, origin policy and capability readiness.")
             appendLine()
-            appendLine("## 动态工具来源")
+            appendLine("## Dynamic Tool Sources")
             appendLine()
-            appendLine("- MCP：运行时命名空间 `mcp__*`，外部定义、不可信、每次审批；仅目录浏览，不自动学习。")
-            appendLine("- 插件：运行时命名空间 `plugin__*`，外部定义、不可信、每次审批；仅目录浏览，不自动学习。")
-            appendLine("- Workspace、Shizuku、结构化特权工具：仅在对应桥接、解锁与入口策略满足时装配。")
+            appendLine("- MCP: runtime namespace `mcp__*`, externally defined, untrusted, approval required every time; catalog browsing only, no automatic learning.")
+            appendLine("- Plugin: runtime namespace `plugin__*`, externally defined, untrusted, approval required every time; catalog browsing only, no automatic learning.")
+            appendLine("- Workspace, Shizuku, and structured privileged tools: assembled only when the corresponding bridge, unlock, and entry policy conditions are met.")
             appendLine()
-            appendLine("## 完整性规则")
+            appendLine("## Completeness Rules")
             appendLine()
-            appendLine("Provider 实际工具面、工具目录和诊断必须来自同一 ToolSurfaceBuilder 快照；新增工具若没有目录记录或动态来源声明，覆盖率测试必须失败。")
+            appendLine("The Provider's actual tool surface, Tool Catalog, and diagnostics must come from the same ToolSurfaceBuilder snapshot; if a new tool has no catalog entry or dynamic source declaration, coverage tests must fail.")
         }
     }
 

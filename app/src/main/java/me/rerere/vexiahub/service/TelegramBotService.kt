@@ -646,7 +646,7 @@ class TelegramBotService : Service() {
             try {
                 client.sendMessage(
                     chatId = m.chatId,
-                    text = "收到，我会先把手头这件事处理完，再接着看这条。想调整当前任务可以用 /steer，想立即改做这条可以用 /interrupt。",
+                    text = "Got it — I'll finish the current task before looking at this. Use /steer to adjust it or /interrupt to switch now.",
                     replyToMessageId = m.messageId,
                 )
             } catch (_: Throwable) {}
@@ -758,15 +758,15 @@ class TelegramBotService : Service() {
 
         when (val submission = chatService.submitUserMessage(convId, parts, origin = CommandOrigin.TELEGRAM)) {
             is SubmitResult.QueueFull -> {
-                client.sendMessage(m.chatId, "队列已满（上限 ${submission.limit}），请稍后再试。")
+                client.sendMessage(m.chatId, "Queue is full (limit ${submission.limit}); please try again later.")
                 return
             }
             is SubmitResult.Rejected -> {
-                client.sendMessage(m.chatId, "消息未接受：${submission.reason}")
+                client.sendMessage(m.chatId, "Message not accepted: ${submission.reason}")
                 return
             }
             is SubmitResult.RuntimeUnavailable -> {
-                client.sendMessage(m.chatId, "会话暂不可用：${submission.reason}")
+                client.sendMessage(m.chatId, "Conversation unavailable: ${submission.reason}")
                 return
             }
             is SubmitResult.Accepted -> Unit

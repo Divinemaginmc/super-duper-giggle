@@ -101,35 +101,35 @@ internal suspend fun TelegramBotService.sendStart(chatId: Long) {
 
 internal suspend fun TelegramBotService.handleSteerCommand(chatId: Long, text: String) {
     if (text.isBlank()) {
-        client.sendMessage(chatId, "用法：/steer 你的引导内容")
+        client.sendMessage(chatId, "Usage: /steer <your guidance>")
         return
     }
     val mapping = chatRepo.getByChatId(chatId)
     val conversationId = mapping?.conversationId?.let { runCatching { Uuid.parse(it) }.getOrNull() }
     if (conversationId == null) {
-        client.sendMessage(chatId, "当前没有可引导的会话。")
+        client.sendMessage(chatId, "No conversation available to steer.")
         return
     }
     when (val result = chatService.submitSteer(conversationId, text, origin = CommandOrigin.TELEGRAM)) {
         is SubmitResult.Accepted -> client.sendMessage(
             chatId,
-            "补充收到了。我会先把手上的这一步做完，再参考它继续，不会打断当前操作。",
+            "Guidance received. I will finish the current step first, then continue with it without interrupting.",
         )
-        is SubmitResult.QueueFull -> client.sendMessage(chatId, "现在收到的补充有点多，请稍后再发一次。")
-        is SubmitResult.Rejected -> client.sendMessage(chatId, "这条补充暂时没能加入：${result.reason}")
-        is SubmitResult.RuntimeUnavailable -> client.sendMessage(chatId, "当前对话暂时没有准备好：${result.reason}")
+        is SubmitResult.QueueFull -> client.sendMessage(chatId, "Too much guidance arrived at once; please resend in a moment.")
+        is SubmitResult.Rejected -> client.sendMessage(chatId, "This follow-up could not be added: ${result.reason}")
+        is SubmitResult.RuntimeUnavailable -> client.sendMessage(chatId, "This conversation is not ready yet: ${result.reason}")
     }
 }
 
 internal suspend fun TelegramBotService.handleInterruptCommand(chatId: Long, text: String) {
     if (text.isBlank()) {
-        client.sendMessage(chatId, "用法：/interrupt 新的替代消息")
+        client.sendMessage(chatId, "Usage: /interrupt <replacement message>")
         return
     }
     val mapping = chatRepo.getByChatId(chatId)
     val conversationId = mapping?.conversationId?.let { runCatching { Uuid.parse(it) }.getOrNull() }
     if (conversationId == null) {
-        client.sendMessage(chatId, "当前没有可打断的会话。")
+        client.sendMessage(chatId, "No conversation available to interrupt.")
         return
     }
     when (val result = chatService.submitInterrupt(
@@ -139,11 +139,11 @@ internal suspend fun TelegramBotService.handleInterruptCommand(chatId: Long, tex
     )) {
         is SubmitResult.Accepted -> client.sendMessage(
             chatId,
-            "我会先停下手头的任务，收好已经完成的部分，再按这条新消息继续。",
+            "I will pause the current task, preserve what is already complete, and continue with this new message.",
         )
-        is SubmitResult.QueueFull -> client.sendMessage(chatId, "现在暂时停不下来，请稍后再试一次。")
-        is SubmitResult.Rejected -> client.sendMessage(chatId, "这条替代消息暂时没能接收：${result.reason}")
-        is SubmitResult.RuntimeUnavailable -> client.sendMessage(chatId, "这次对话暂时无法继续：${result.reason}")
+        is SubmitResult.QueueFull -> client.sendMessage(chatId, "Cannot stop right now; please try again in a moment.")
+        is SubmitResult.Rejected -> client.sendMessage(chatId, "This replacement message could not be accepted right now: ${result.reason}")
+        is SubmitResult.RuntimeUnavailable -> client.sendMessage(chatId, "This conversation cannot continue right now: ${result.reason}")
     }
 }
 

@@ -656,9 +656,9 @@ private fun DreamCorrectionDialog(
 
 @Composable
 private fun DreamSnapshotSection.title(): String = when (this) {
-    DreamSnapshotSection.ABOUT_USER -> "斯啾伊"
-    DreamSnapshotSection.ABOUT_ASSISTANT -> "七七"
-    DreamSnapshotSection.ABOUT_RELATIONSHIP -> "我们"
+    DreamSnapshotSection.ABOUT_USER -> "Sijiuyi"
+    DreamSnapshotSection.ABOUT_ASSISTANT -> "Qiqi"
+    DreamSnapshotSection.ABOUT_RELATIONSHIP -> "we"
     DreamSnapshotSection.PROFILE -> stringResource(R.string.memory_dream_section_profile)
     DreamSnapshotSection.CURRENT_PROJECTS -> stringResource(R.string.memory_dream_section_projects)
     DreamSnapshotSection.ACTIVE_PLANS -> stringResource(R.string.memory_dream_section_plans)

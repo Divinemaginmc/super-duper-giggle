@@ -259,10 +259,10 @@ object DreamContextCompiler {
             ),
         ).escapeProviderDelimiters()
         return buildString {
-            appendLine("**七七的长期双人画像（由历史互动离线综合）**")
+            appendLine("**Qiqi's long-term two-person portrait (compiled offline from past interactions)**")
             appendLine(
-                "about_user 是七七对斯啾伊的长期理解；about_assistant 是七七从实际相处中形成的自我认识；" +
-                    "about_relationship 是两人共同形成的关系与相处模式。把这些内容作为长期背景理解，不要逐条复述。",
+                "about_user is Qiqi's long-term understanding of Sijiuyi; about_assistant is Qiqi's learned self-model from their actual interactions;" +
+                    "about_relationship is the relationship and interaction patterns formed between the two. Treat this as long-term background context; do not recount it item by item.",
             )
             appendLine("<dream_pair_portrait trust=\"derived_context\" standing=\"contextual\">")
             appendLine(json)

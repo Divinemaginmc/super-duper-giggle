@@ -54,7 +54,6 @@ const SECTIONS: Array<{
 
 const THEME_MODES: ThemeMode[] = ["dark", "light", "system"];
 const LANGUAGES = [
-  { value: "zh-CN", label: "Chinese (Simplified)" },
   { value: "en-US", label: "English" },
 ] as const;
 

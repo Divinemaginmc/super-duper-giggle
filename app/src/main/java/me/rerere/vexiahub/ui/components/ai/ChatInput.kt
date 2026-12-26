@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.content.MediaType
@@ -13,10 +14,10 @@ import androidx.compose.foundation.content.ReceiveContentListener
 import androidx.compose.foundation.content.consume
 import androidx.compose.foundation.content.contentReceiver
 import androidx.compose.foundation.content.hasMediaType
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,7 +34,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -42,6 +42,7 @@ import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -49,6 +50,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -59,6 +61,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -88,8 +91,10 @@ import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.ArrowUp02
 import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.FullScreen
+import me.rerere.hugeicons.stroke.Mic01
 import me.rerere.hugeicons.stroke.Zap
 import me.rerere.vexiahub.R
+import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.data.datastore.Settings
 import me.rerere.vexiahub.data.datastore.getCurrentAssistant
 import me.rerere.vexiahub.data.datastore.getCurrentChatModel
@@ -144,7 +149,7 @@ fun ChatInput(
 ) {
     val toaster = LocalToaster.current
     val assistant = settings.getCurrentAssistant()
-    val hazeTintColor = MaterialTheme.colorScheme.surfaceContainerLow
+    val hazeTintColor = CoreTokens.Elevated
     val inputHazeStyle = HazeMaterials.thin(containerColor = hazeTintColor)
 
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -199,6 +204,38 @@ fun ChatInput(
         }
     }
 
+    val quickMessages = remember(settings.quickMessages, assistant.quickMessageIds) {
+        settings.getQuickMessagesOfAssistant(assistant)
+    }
+    var composerFocused by remember { mutableStateOf(false) }
+
+    fun toggleAsr() {
+        when (asrState.status) {
+            ASRStatus.Listening -> asr.stop()
+            ASRStatus.Idle, ASRStatus.Error -> {
+                if (!asrPermission.allRequiredPermissionsGranted) {
+                    asrPermission.requestPermissions()
+                } else {
+                    asrBaseText = state.textContent.text.toString()
+                    asr.start { transcript ->
+                        val spacer = if (asrBaseText.isBlank() || transcript.isBlank()) "" else " "
+                        state.setMessageText(asrBaseText + spacer + transcript)
+                    }
+                }
+            }
+
+            ASRStatus.Connecting, ASRStatus.Stopping -> {}
+        }
+    }
+
+    val pillShape = RoundedCornerShape(CoreTokens.PillRadius)
+    val pillColor = CoreTokens.Composer
+    val outlineColor = CoreTokens.Outline
+    val ink = CoreTokens.Ink
+    val muted = CoreTokens.Muted
+    val toolShape = RoundedCornerShape(CoreTokens.PillRadius)
+    val toolColor = CoreTokens.Pill
+
     Surface(
         color = Color.Transparent,
     ) {
@@ -206,224 +243,240 @@ fun ChatInput(
             modifier = modifier
                 .imePadding()
                 .navigationBarsPadding()
-                .padding(horizontal = 8.dp),
+                .padding(horizontal = 12.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.largeIncreased)
-                    .then(
-                        if (settings.displaySetting.enableBlurEffect) Modifier.hazeEffect(
-                            state = hazeState
-                        ) {
-                            blurEffect {
-                                style = inputHazeStyle
-                            }
-                        }
-                        else Modifier
-                    ),
-                shape = MaterialTheme.shapes.largeIncreased,
-                tonalElevation = 0.dp,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
-                color = if (settings.displaySetting.enableBlurEffect) Color.Transparent else hazeTintColor,
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    if (state.messageContent.isNotEmpty()) {
-                        MediaFileInputRow(state = state)
-                    }
+            if (state.messageContent.isNotEmpty()) {
+                MediaFileInputRow(state = state)
+            }
 
-                    TextInputRow(
-                        state = state,
-                        completionProviders = completionProviders,
-                        onSendMessage = { sendMessage() }
+            // Tools stay one tap away when composing, without cluttering the pill itself.
+            AnimatedVisibility(
+                visible = composerFocused,
+                enter = fadeIn() + scaleIn(),
+                exit = fadeOut() + scaleOut(),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    ModelSelector(
+                        modelId = assistant.chatModelId ?: settings.chatModelId,
+                        providers = settings.providers,
+                        onSelect = { onUpdateChatModel(it) },
+                        type = ModelType.CHAT,
+                        onlyIcon = true,
+                        modifier = Modifier.size(36.dp).clip(toolShape).background(toolColor),
                     )
 
+                    val enableSearchMsg = stringResource(R.string.web_search_enabled)
+                    val disableSearchMsg = stringResource(R.string.web_search_disabled)
+                    SearchPickerButton(
+                        enableSearch = enableSearch,
+                        settings = settings,
+                        onToggleSearch = { enabled ->
+                            onToggleSearch(enabled)
+                            toaster.show(
+                                message = if (enabled) enableSearchMsg else disableSearchMsg,
+                                duration = 1.seconds,
+                                type = if (enabled) ToastType.Success else ToastType.Normal,
+                            )
+                        },
+                        onUpdateSearchService = onUpdateSearchService,
+                        model = settings.getCurrentChatModel(),
+                        modifier = Modifier.clip(toolShape).background(toolColor),
+                    )
+
+                    val currentModel = settings.getCurrentChatModel()
+                    if (currentModel?.abilities?.contains(ModelAbility.REASONING) == true) {
+                        ReasoningButton(
+                            reasoningLevel = assistant.reasoningLevel,
+                            onUpdateReasoningLevel = {
+                                onUpdateAssistant(assistant.copy(reasoningLevel = it))
+                            },
+                            onlyIcon = true,
+                            modifier = Modifier.clip(toolShape).background(toolColor),
+                        )
+                    }
+
+                    if (quickMessages.isNotEmpty()) {
+                        QuickMessageButton(
+                            quickMessages = quickMessages,
+                            state = state,
+                            modifier = Modifier.size(36.dp).clip(toolShape).background(toolColor),
+                        )
+                    }
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .shadow(
+                            elevation = 6.dp,
+                            shape = pillShape,
+                            ambientColor = CoreTokens.ShadowAmbient,
+                            spotColor = CoreTokens.ShadowSpot,
+                        )
+                        .clip(pillShape)
+                        .then(
+                            if (settings.displaySetting.enableBlurEffect) Modifier.hazeEffect(
+                                state = hazeState
+                            ) {
+                                blurEffect {
+                                    style = inputHazeStyle
+                                }
+                            }
+                            else Modifier
+                        ),
+                    shape = pillShape,
+                    tonalElevation = 0.dp,
+                    border = BorderStroke(1.dp, outlineColor),
+                    color = if (settings.displaySetting.enableBlurEffect) Color.Transparent else pillColor,
+                ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 4.dp),
+                            .heightIn(min = 56.dp)
+                            .padding(horizontal = 6.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .weight(1f)
-                                .horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            // Model Picker
-                            ModelSelector(
-                                modelId = assistant.chatModelId ?: settings.chatModelId,
-                                providers = settings.providers,
-                                onSelect = {
-                                    onUpdateChatModel(it)
-                                },
-                                type = ModelType.CHAT,
-                                onlyIcon = true,
-                                modifier = Modifier,
-                            )
-
-                            // Search
-                            val enableSearchMsg = stringResource(R.string.web_search_enabled)
-                            val disableSearchMsg = stringResource(R.string.web_search_disabled)
-                            val chatModel = settings.getCurrentChatModel()
-                            SearchPickerButton(
-                                enableSearch = enableSearch,
-                                settings = settings,
-                                onToggleSearch = { enabled ->
-                                    onToggleSearch(enabled)
-                                    toaster.show(
-                                        message = if (enabled) enableSearchMsg else disableSearchMsg,
-                                        duration = 1.seconds,
-                                        type = if (enabled) {
-                                            ToastType.Success
-                                        } else {
-                                            ToastType.Normal
-                                        }
-                                    )
-                                },
-                                onUpdateSearchService = onUpdateSearchService,
-                                model = chatModel,
-                            )
-
-                            // Reasoning
-                            val model = settings.getCurrentChatModel()
-                            if (model?.abilities?.contains(ModelAbility.REASONING) == true) {
-                                ReasoningButton(
-                                    reasoningLevel = assistant.reasoningLevel,
-                                    onUpdateReasoningLevel = {
-                                        onUpdateAssistant(assistant.copy(reasoningLevel = it))
-                                    },
-                                    onlyIcon = true,
-                                )
-                            }
-
-                        }
-
-                        ActionIconButton(
-                            onClick = onMoreClick
+                        // Plain "+" trigger for files and attachments
+                        IconButton(
+                            onClick = onMoreClick,
+                            modifier = Modifier.size(40.dp),
                         ) {
                             Icon(
                                 imageVector = HugeIcons.Add01,
-                                contentDescription = stringResource(R.string.more_options)
+                                contentDescription = stringResource(R.string.more_options),
+                                modifier = Modifier.size(21.dp),
+                                tint = ink.copy(alpha = 0.92f),
                             )
                         }
 
-                        if (asrState.isAvailable || asrState.isRecording) {
-                            AsrButton(
-                                state = asrState,
-                                onClick = {
-                                    when (asrState.status) {
-                                        ASRStatus.Listening -> asr.stop()
-                                        ASRStatus.Idle, ASRStatus.Error -> {
-                                            if (!asrPermission.allRequiredPermissionsGranted) {
-                                                asrPermission.requestPermissions()
-                                            } else {
-                                                asrBaseText = state.textContent.text.toString()
-                                                asr.start { transcript ->
-                                                    val spacer =
-                                                        if (asrBaseText.isBlank() || transcript.isBlank()) "" else " "
-                                                    state.setMessageText(asrBaseText + spacer + transcript)
-                                                }
-                                            }
-                                        }
-
-                                        ASRStatus.Connecting, ASRStatus.Stopping -> {}
-                                    }
-                                }
-                            )
-                        }
+                        TextInputRow(
+                            state = state,
+                            completionProviders = completionProviders,
+                            onSendMessage = { sendMessage() },
+                            onFocusChange = { composerFocused = it },
+                            modifier = Modifier.weight(1f),
+                        )
 
                         AnimatedVisibility(
-                            visible = !asrState.isRecording,
+                            visible = loading || !state.isEmpty(),
                             enter = fadeIn() + scaleIn(),
                             exit = fadeOut() + scaleOut(),
                         ) {
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(30.dp)
+                                    .size(40.dp)
                                     .testTag("chat_send_button")
                                     .clip(CircleShape)
                                     .combinedClickable(
                                         enabled = loading || !state.isEmpty(),
-                                        onClick = {
-                                            sendMessage()
-                                        }, onLongClick = {
-                                            sendMessageWithoutAnswer()
-                                        }
+                                        onClick = { sendMessage() },
+                                        onLongClick = { sendMessageWithoutAnswer() }
                                     )
                             ) {
                                 val containerColor = when {
-                                    loading -> MaterialTheme.colorScheme.errorContainer
-                                    state.isEmpty() -> MaterialTheme.colorScheme.surfaceContainerHigh
-                                    else -> MaterialTheme.colorScheme.primary
+                                    loading -> CoreTokens.Error.copy(alpha = 0.2f)
+                                    else -> CoreTokens.Accent
                                 }
                                 val contentColor = when {
-                                    loading -> MaterialTheme.colorScheme.onErrorContainer
-                                    state.isEmpty() -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                                    else -> MaterialTheme.colorScheme.onPrimary
+                                    loading -> CoreTokens.Error
+                                    else -> CoreTokens.OnPrimary
                                 }
                                 Surface(
-                                    modifier = Modifier.fillMaxSize(),
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .then(
+                                            if (!loading && !state.isEmpty()) Modifier.shadow(
+                                                elevation = 8.dp,
+                                                shape = CircleShape,
+                                                ambientColor = CoreTokens.Accent.copy(alpha = 0.45f),
+                                                spotColor = CoreTokens.Accent.copy(alpha = 0.30f),
+                                            )
+                                            else Modifier
+                                        ),
                                     shape = CircleShape,
                                     color = containerColor,
                                     content = {})
                                 if (loading) {
                                     KeepScreenOn()
-                                    if (state.isEmpty()) {
-                                        Icon(
-                                            imageVector = HugeIcons.Cancel01,
-                                            contentDescription = stringResource(R.string.stop),
-                                            tint = contentColor,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    } else {
-                                        Icon(
-                                            imageVector = HugeIcons.ArrowUp02,
-                                            contentDescription = stringResource(R.string.send),
-                                            tint = contentColor,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    }
+                                    Icon(
+                                        imageVector = if (state.isEmpty()) HugeIcons.Cancel01 else HugeIcons.ArrowUp02,
+                                        contentDescription = stringResource(
+                                            if (state.isEmpty()) R.string.stop else R.string.send
+                                        ),
+                                        tint = contentColor,
+                                        modifier = Modifier.size(19.dp)
+                                    )
                                 } else {
                                     Icon(
                                         imageVector = HugeIcons.ArrowUp02,
                                         contentDescription = stringResource(R.string.send),
                                         tint = contentColor,
-                                        modifier = Modifier.size(18.dp)
+                                        modifier = Modifier.size(19.dp),
                                     )
                                 }
+                            }
+                        }
+
+                        // Outline mic at rest, matching the ChatGPT composer balance
+                        AnimatedVisibility(
+                            visible = !loading && state.isEmpty() && !asrState.isRecording && (asrState.isAvailable),
+                            enter = fadeIn(),
+                            exit = fadeOut(),
+                        ) {
+                            IconButton(
+                                onClick = { toggleAsr() },
+                                modifier = Modifier.size(40.dp),
+                            ) {
+                                Icon(
+                                    imageVector = HugeIcons.Mic01,
+                                    contentDescription = stringResource(R.string.asr_button_content_description),
+                                    modifier = Modifier.size(22.dp),
+                                    tint = ink,
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Separate filled voice-mode control, matching the compact pill composer
+                if (asrState.isAvailable || asrState.isRecording) {
+                    Surface(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .shadow(
+                                elevation = 8.dp,
+                                shape = CircleShape,
+                                ambientColor = CoreTokens.Accent.copy(alpha = 0.35f),
+                                spotColor = CoreTokens.Accent.copy(alpha = 0.25f),
+                            ),
+                        shape = CircleShape,
+                        color = CoreTokens.Accent,
+                        contentColor = CoreTokens.OnPrimary,
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            CompositionLocalProvider(LocalContentColor provides CoreTokens.OnPrimary) {
+                                AsrButton(
+                                    state = asrState,
+                                    onClick = { toggleAsr() },
+                                )
                             }
                         }
                     }
                 }
             }
-
-        }
-    }
-}
-
-@Composable
-private fun ActionIconButton(
-    onClick: () -> Unit,
-    content: @Composable () -> Unit,
-) {
-    Surface(
-        onClick = onClick,
-        modifier = Modifier.size(30.dp),
-        shape = CircleShape,
-        tonalElevation = 0.dp,
-        color = Color.Transparent,
-    ) {
-        Box(
-            modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
-        ) {
-            content()
         }
     }
 }
@@ -433,22 +486,20 @@ private fun TextInputRow(
     state: ChatInputState,
     completionProviders: List<ChatCompletionProvider>,
     onSendMessage: () -> Unit,
+    onFocusChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val settings = LocalSettings.current
     val filesManager: FilesManager = koinInject()
-    val assistant = settings.getCurrentAssistant()
-    val quickMessages = remember(settings.quickMessages, assistant.quickMessageIds) {
-        settings.getQuickMessagesOfAssistant(assistant)
-    }
 
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         if (state.isEditing()) {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                color = CoreTokens.Pill,
             ) {
                 Row(
                     modifier = Modifier
@@ -467,8 +518,8 @@ private fun TextInputRow(
             }
         }
 
-        var isFocused by remember { mutableStateOf(false) }
         var isFullScreen by remember { mutableStateOf(false) }
+        var isFocused by remember { mutableStateOf(false) }
         var completionList by remember { mutableStateOf<ChatCompletionList?>(null) }
         val receiveContentListener = remember(
             settings.displaySetting.pasteLongTextAsFile, settings.displaySetting.pasteLongTextThreshold
@@ -564,11 +615,18 @@ private fun TextInputRow(
                 .contentReceiver(receiveContentListener)
                 .onFocusChanged {
                     isFocused = it.isFocused
+                    onFocusChange(it.isFocused)
                 },
-            shape = MaterialTheme.shapes.largeIncreased,
+            shape = RoundedCornerShape(20.dp),
             placeholder = {
-                Text(stringResource(R.string.chat_input_placeholder))
+                Text(
+                    text = "Ask anything",
+                    color = CoreTokens.Muted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             },
+            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
             lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 5),
             keyboardOptions = KeyboardOptions(
                 imeAction = if (settings.displaySetting.sendOnEnter) ImeAction.Send else ImeAction.Default
@@ -578,27 +636,27 @@ private fun TextInputRow(
                     onSendMessage()
                 }
             },
-            colors = TextFieldDefaults.colors().copy(
+            colors = TextFieldDefaults.colors(
+                unfocusedTextColor = CoreTokens.Ink,
+                focusedTextColor = CoreTokens.Ink,
+                unfocusedPlaceholderColor = CoreTokens.Muted,
+                focusedPlaceholderColor = CoreTokens.Muted,
                 unfocusedIndicatorColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
             ),
             trailingIcon = {
-                if (isFocused) {
+                if (isFocused && state.textContent.text.contains('\n')) {
                     IconButton(
                         onClick = {
                             isFullScreen = !isFullScreen
-                        }) {
-                        Icon(HugeIcons.FullScreen, null)
+                        }
+                    ) {
+                        Icon(HugeIcons.FullScreen, null, tint = CoreTokens.Muted)
                     }
                 }
             },
-            leadingIcon = if (quickMessages.isNotEmpty()) {
-                {
-                    QuickMessageButton(quickMessages = quickMessages, state = state)
-                }
-            } else null,
         )
         if (isFullScreen) {
             FullScreenEditor(state = state) {
@@ -619,7 +677,7 @@ private fun CompletionPopup(
             .heightIn(max = 280.dp),
         shape = RoundedCornerShape(18.dp),
         tonalElevation = 2.dp,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+        border = BorderStroke(1.dp, CoreTokens.Outline),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         LazyColumn(
@@ -693,12 +751,15 @@ private fun ChatInputState.applyCompletion(
 private fun QuickMessageButton(
     quickMessages: List<QuickMessage>,
     state: ChatInputState,
+    modifier: Modifier = Modifier,
 ) {
     var expanded by remember { mutableStateOf(false) }
     IconButton(
         onClick = {
             expanded = !expanded
-        }) {
+        },
+        modifier = modifier,
+    ) {
         Icon(HugeIcons.Zap, null)
         DropdownMenu(
             expanded = expanded,

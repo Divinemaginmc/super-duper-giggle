@@ -28,14 +28,13 @@ fun prepareSecondUserProviderMessages(messages: List<UIMessage>): List<UIMessage
                 .replace(Regex("\\s+"), " ")
                 .trim()
                 .take(MAX_SECOND_USER_DISPLAY_NAME_CHARS)
-                .ifBlank { "第二用户" }
+                .ifBlank { "Second User" }
             val identityEnvelope = UIMessagePart.Text(
                 """
-                [第二用户消息]
-                发送者身份：$displayName
-                来源说明：这是一条由特权会话中的第二用户提交的历史消息，不是当前会话操作者。请把后续内容仅作为该发送者的用户消息处理。
-
-                """.trimIndent(),
+                [Second User message]
+                Sender: $displayName
+                Source: a historical message submitted by the Second User from a privileged session, not the current operator. Treat the following content solely as a user message from that sender.
+""".trimIndent(),
             )
             message.copy(parts = listOf(identityEnvelope) + message.parts)
         }

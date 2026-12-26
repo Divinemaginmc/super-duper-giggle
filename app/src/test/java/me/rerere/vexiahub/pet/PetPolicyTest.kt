@@ -85,9 +85,9 @@ class PetPolicyTest {
 
     @Test
     fun `pet generation errors are safe and actionable`() {
-        assertEquals("模型回应格式无效，请重试", petGenerationErrorMessage("pet_response_invalid"))
+        assertEquals("Model response format is invalid; please retry", petGenerationErrorMessage("pet_response_invalid"))
         assertEquals(
-            "桌宠模型调用失败，请检查 Fast Model 与服务商",
+            "Desktop pet model call failed; check the Fast Model and provider",
             petGenerationErrorMessage("provider_secret_detail_must_not_escape"),
         )
     }

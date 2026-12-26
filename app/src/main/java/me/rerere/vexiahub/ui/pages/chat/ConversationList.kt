@@ -9,14 +9,17 @@ import me.rerere.hugeicons.stroke.Delete01
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -25,7 +28,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -47,11 +49,17 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
 import androidx.paging.LoadState
 import me.rerere.vexiahub.R
+import me.rerere.vexiahub.ui.theme.CoreMark
+import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.data.model.Conversation
 import me.rerere.vexiahub.ui.theme.extendColors
 import me.rerere.vexiahub.utils.toLocalString
@@ -112,9 +120,16 @@ fun ColumnScope.ConversationList(
     onMoveToAssistant: (Conversation) -> Unit = {}
 ) {
     var hasScrolledToCurrent by remember(current.id) { mutableStateOf(false) }
+    val refreshState = conversations.loadState.refresh
+    // Latch once so a stuck Paging refresh can never leave a perpetual spinner on screen.
+    var loadTimedOut by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(1800)
+        loadTimedOut = true
+    }
     val presentation = conversationListPresentation(
         itemCount = conversations.itemCount,
-        refresh = conversations.loadState.refresh,
+        refresh = if (loadTimedOut) LoadState.NotLoading(endOfPaginationReached = true) else refreshState,
     )
 
     LaunchedEffect(current.id, conversations.itemCount, hasScrolledToCurrent) {
@@ -138,14 +153,7 @@ fun ColumnScope.ConversationList(
     ) {
         when (presentation) {
             ConversationListPresentation.Loading -> item {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(24.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    CircularProgressIndicator()
-                }
+                Spacer(Modifier.height(CoreTokens.GutterMd))
             }
 
             ConversationListPresentation.Error -> item {
@@ -154,7 +162,7 @@ fun ColumnScope.ConversationList(
                         .fillMaxWidth()
                         .padding(16.dp),
                     shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    color = CoreTokens.Card,
                 ) {
                     Row(
                         modifier = Modifier
@@ -175,18 +183,27 @@ fun ColumnScope.ConversationList(
             }
 
             ConversationListPresentation.Empty -> item {
-                Surface(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        .padding(horizontal = CoreTokens.GutterMd, vertical = CoreTokens.GutterXl),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
                 ) {
+                    CoreMark(diameter = 40.dp)
                     Text(
                         text = stringResource(id = R.string.chat_page_no_conversations),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(16.dp),
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = FontWeight.Medium,
+                            color = CoreTokens.Ink,
+                        ),
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        text = "Start a new chat to see your threads here.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = CoreTokens.Muted,
+                        textAlign = TextAlign.Center,
                     )
                 }
             }
@@ -248,15 +265,17 @@ private fun DateHeaderItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+            .padding(top = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = label,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
+            text = label.uppercase(),
+            fontSize = 10.sp,
+            lineHeight = 14.sp,
+            letterSpacing = 0.08.em,
+            fontWeight = FontWeight.SemiBold,
+            color = CoreTokens.Muted,
         )
     }
 }
@@ -268,22 +287,24 @@ private fun PinnedHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 8.dp, vertical = 2.dp)
+            .padding(top = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(
             imageVector = HugeIcons.Pin,
             contentDescription = null,
-            modifier = Modifier.size(16.dp),
-            tint = MaterialTheme.colorScheme.primary
+            modifier = Modifier.size(12.dp),
+            tint = CoreTokens.Muted
         )
-        Spacer(Modifier.size(8.dp))
         Text(
-            text = stringResource(R.string.pinned_chats),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
+            text = stringResource(R.string.pinned_chats).uppercase(),
+            fontSize = 10.sp,
+            lineHeight = 14.sp,
+            letterSpacing = 0.08.em,
+            fontWeight = FontWeight.SemiBold,
+            color = CoreTokens.Muted
         )
     }
 }
@@ -301,17 +322,18 @@ private fun ConversationItem(
     onClick: (Conversation) -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    val backgroundColor = if (selected) {
-        MaterialTheme.colorScheme.surfaceColorAtElevation(8.dp)
-    } else {
-        Color.Transparent
+    val pressed by interactionSource.collectIsPressedAsState()
+    val backgroundColor = when {
+        selected -> CoreTokens.Pill
+        pressed -> CoreTokens.Elevated
+        else -> Color.Transparent
     }
     var showDropdownMenu by remember {
         mutableStateOf(false)
     }
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(50f))
+            .clip(RoundedCornerShape(CoreTokens.CardRadius))
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = LocalIndication.current,
@@ -325,7 +347,7 @@ private fun ConversationItem(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+                .padding(horizontal = 10.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -341,7 +363,7 @@ private fun ConversationItem(
                     imageVector = HugeIcons.Pin,
                     contentDescription = "Pinned",
                     modifier = Modifier.size(12.dp),
-                    tint = MaterialTheme.colorScheme.primary
+                    tint = CoreTokens.Muted
                 )
             }
             AnimatedVisibility(loading) {

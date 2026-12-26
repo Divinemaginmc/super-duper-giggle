@@ -5,6 +5,22 @@ import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.text.font.FontWeight
+import me.rerere.hugeicons.stroke.ArrowDown01
+import me.rerere.hugeicons.stroke.MoreVertical
+import me.rerere.hugeicons.stroke.PencilEdit01
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -46,6 +62,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
@@ -100,8 +117,8 @@ import me.rerere.vexiahub.ui.context.LocalNavController
 import me.rerere.vexiahub.ui.context.LocalToaster
 import me.rerere.vexiahub.ui.context.Navigator
 import me.rerere.vexiahub.ui.hooks.ChatInputState
-import me.rerere.vexiahub.ui.theme.LocalDarkMode
-import me.rerere.vexiahub.ui.theme.OledTokens
+import me.rerere.vexiahub.ui.theme.CoreMark
+import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.ui.hooks.EditStateContent
 import me.rerere.vexiahub.ui.hooks.useEditState
 import me.rerere.vexiahub.utils.base64DecodeOrOriginal
@@ -344,7 +361,7 @@ private fun ChatPageContent(
             ChatSendAction.SOFT_STEER -> {
                 if (text.isBlank()) {
                     toaster.show(
-                        "这类补充目前需要包含文字；附件可以选择稍后处理或立即改做。",
+                        "Follow-ups need text; attachments can be queued for later or replace the current task.",
                         type = ToastType.Warning,
                     )
                     return
@@ -383,6 +400,7 @@ private fun ChatPageContent(
                                 Screen.SettingDiagnosticsForConversation(conversation.id.toString())
                             )
                         },
+                        onOpenModels = { navController.navigate(Screen.SettingModels) },
                         onUpdateTitle = { vm.updateTitle(it) },
                     )
                     PetDialogueCard(
@@ -396,13 +414,13 @@ private fun ChatPageContent(
                 Column {
                     val statusText = when (val state = runtimeState) {
                         RuntimeState.Idle -> null
-                        RuntimeState.Hydrating -> "正在准备对话"
-                        RuntimeState.Running -> "正在处理，发来的补充会在下一步看"
-                        RuntimeState.Paused -> "当前任务已暂停"
-                        RuntimeState.WaitingApproval -> "正在等你确认工具操作"
-                        is RuntimeState.Cancelling -> "正在停止当前任务"
-                        is RuntimeState.HydrationFailed -> "对话恢复失败"
-                        is RuntimeState.Fatal -> "这次对话暂时无法继续"
+                        RuntimeState.Hydrating -> "Preparing conversation"
+                        RuntimeState.Running -> "Processing — follow-ups will be read in the next step"
+                        RuntimeState.Paused -> "Current task is paused"
+                        RuntimeState.WaitingApproval -> "Waiting for your tool approval"
+                        is RuntimeState.Cancelling -> "Stopping current task"
+                        is RuntimeState.HydrationFailed -> "Failed to resume conversation"
+                        is RuntimeState.Fatal -> "This conversation cannot continue right now"
                     }
                     val visibleSteering = selectVisibleSteeringEntries(steeringEntries.values)
                     if (visibleSteering.isNotEmpty()) {
@@ -413,7 +431,7 @@ private fun ChatPageContent(
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             Text(
-                                text = "我正在记着",
+                                text = "I'm remembering this",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -421,11 +439,11 @@ private fun ChatPageContent(
                                 val persistent = entry.historyMode == SteeringHistoryMode.PERSISTENT
                                 val stateLabel = when (entry.state) {
                                     me.rerere.vexiahub.data.ai.SteeringState.PENDING,
-                                    me.rerere.vexiahub.data.ai.SteeringState.DELIVERING -> "等我做完这一步就看"
-                                    me.rerere.vexiahub.data.ai.SteeringState.APPLIED -> "已看见，可继续切换是否保留"
-                                    me.rerere.vexiahub.data.ai.SteeringState.FALLBACK_QUEUED -> "没赶上这一步，已经放到下一条"
-                                    me.rerere.vexiahub.data.ai.SteeringState.NOT_APPLIED_RUN_FINISHED -> "这次没来得及用上，请重新发一次"
-                                    me.rerere.vexiahub.data.ai.SteeringState.REJECTED_NOT_STEERABLE -> "这条补充没能接上，请重新发一次"
+                                    me.rerere.vexiahub.data.ai.SteeringState.DELIVERING -> "I'll check this once I finish this step"
+                                    me.rerere.vexiahub.data.ai.SteeringState.APPLIED -> "Seen; you can still toggle whether to keep it"
+                                    me.rerere.vexiahub.data.ai.SteeringState.FALLBACK_QUEUED -> "Missed this step; queued for the next message"
+                                    me.rerere.vexiahub.data.ai.SteeringState.NOT_APPLIED_RUN_FINISHED -> "This did not get used in time; please resend it"
+                                    me.rerere.vexiahub.data.ai.SteeringState.REJECTED_NOT_STEERABLE -> "This follow-up could not be attached; please resend it"
                                 }
                                 Surface(
                                     onClick = { vm.toggleSteeringHistoryMode(entry.commandId) },
@@ -443,9 +461,9 @@ private fun ChatPageContent(
                                         )
                                         Text(
                                             text = if (persistent) {
-                                                "$stateLabel · 黄色：以后聊天也会记得"
+                                                "$stateLabel · Yellow: will also be remembered in future chats"
                                             } else {
-                                                "$stateLabel · 紫色：只在这次任务里参考"
+                                                "$stateLabel · Purple: used only for this task"
                                             },
                                             style = MaterialTheme.typography.labelSmall,
                                         )
@@ -479,16 +497,16 @@ private fun ChatPageContent(
                             ) {
                                 Text(
                                     text = if (queueStatus.paused) {
-                                        "等这件事做完再看 · 已暂停"
+                                        "Review after this is done · Paused"
                                     } else {
-                                        "等这件事做完再看"
+                                        "Review after this is done"
                                     },
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 if (queueStatus.paused) {
                                     TextButton(onClick = vm::resumeQueue) {
-                                        Text("恢复")
+                                        Text("Resume")
                                     }
                                 }
                             }
@@ -499,13 +517,13 @@ private fun ChatPageContent(
                                     .trim()
                                 val attachmentLabel = entry.content.parts
                                     .filterNot { it is UIMessagePart.Text }
-                                    .joinToString("、") { part ->
+                                    .joinToString(", ") { part ->
                                         when (part) {
-                                            is UIMessagePart.Image -> "图片"
-                                            is UIMessagePart.Video -> "视频"
-                                            is UIMessagePart.Audio -> "音频"
-                                            is UIMessagePart.Document -> part.fileName.ifBlank { "文件" }
-                                            else -> "附件"
+                                            is UIMessagePart.Image -> "Image"
+                                            is UIMessagePart.Video -> "Video"
+                                            is UIMessagePart.Audio -> "Audio"
+                                            is UIMessagePart.Document -> part.fileName.ifBlank { "File" }
+                                            else -> "Attachment"
                                         }
                                     }
                                 Surface(
@@ -518,7 +536,7 @@ private fun ChatPageContent(
                                         verticalArrangement = Arrangement.spacedBy(4.dp),
                                     ) {
                                         Text(
-                                            text = text.ifBlank { attachmentLabel.ifBlank { "空消息" } },
+                                            text = text.ifBlank { attachmentLabel.ifBlank { "Empty message" } },
                                             maxLines = 2,
                                             overflow = TextOverflow.Ellipsis,
                                             style = MaterialTheme.typography.bodySmall,
@@ -532,7 +550,7 @@ private fun ChatPageContent(
                                             )
                                         }
                                         Text(
-                                            text = "第 ${entry.position} 条",
+                                            text = "Message ${entry.position}",
                                             style = MaterialTheme.typography.labelSmall,
                                         )
                                         Row(
@@ -543,13 +561,13 @@ private fun ChatPageContent(
                                                 enabled = text.isNotBlank(),
                                                 onClick = { vm.promoteQueuedMessage(entry.commandId) },
                                             ) {
-                                                Text("现在提醒它")
+                                                Text("Notify now")
                                             }
                                             TextButton(onClick = { vm.beginEditQueuedMessage(entry) }) {
-                                                Text("修改")
+                                                Text("Edit")
                                             }
                                             TextButton(onClick = { vm.cancelQueuedMessage(entry.commandId) }) {
-                                                Text("不发了")
+                                                Text("Discard")
                                             }
                                         }
                                     }
@@ -734,6 +752,9 @@ private fun ChatPageContent(
                     inputState.editingQueuedCommand = null
                     inputState.setMessageText(suggestion)
                 },
+                onOpenModelSetup = {
+                    navController.navigate(Screen.SettingModels)
+                },
                 onTranslate = { message, locale ->
                     vm.translateMessage(message, locale)
                 },
@@ -797,28 +818,28 @@ private fun ChatPageContent(
         if (showSendModeDialog) {
             AlertDialog(
                 onDismissRequest = { showSendModeDialog = false },
-                title = { Text("这条消息怎么处理？") },
+                title = { Text("How should this message be handled?") },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SendModeOption(
-                            title = "继续做，下一步参考这条",
-                            description = "不打断正在执行的工具；做完当前这一步后，AI 会按你的补充调整后续操作。",
+                            title = "Continue; use this as guidance for the next step",
+                            description = "Do not interrupt the running tool; after this step finishes, the AI will adjust subsequent steps according to your follow-up.",
                             color = Color(0xFFE4C7FF),
                             onClick = {
                                 submitRunningChoice(RunningSendChoice.CONTINUE_WITH_GUIDANCE)
                             },
                         )
                         SendModeOption(
-                            title = "做完当前任务，再处理这条",
-                            description = "把它放到下一条，不改变现在这项任务。",
+                            title = "Finish the current task, then handle this message",
+                            description = "Queue it for the next message without changing the current task.",
                             color = MaterialTheme.colorScheme.surfaceContainerHigh,
                             onClick = {
                                 submitRunningChoice(RunningSendChoice.HANDLE_AFTER_CURRENT_TASK)
                             },
                         )
                         SendModeOption(
-                            title = "现在停下来，改做这条",
-                            description = "先停下手头这件事，收好已经做到的部分，再从这条消息重新开始。",
+                            title = "Stop now and work on this instead",
+                            description = "Stop the current work, preserve what has been done, and start again from this message.",
                             color = MaterialTheme.colorScheme.errorContainer,
                             onClick = {
                                 submitRunningChoice(RunningSendChoice.STOP_AND_REPLACE)
@@ -828,7 +849,7 @@ private fun ChatPageContent(
                 },
                 confirmButton = {
                     TextButton(onClick = { showSendModeDialog = false }) {
-                        Text("先不发送")
+                        Text("Don't send")
                     }
                 },
             )
@@ -1087,6 +1108,7 @@ private fun TopBar(
     previewMode: Boolean,
     onClickMenu: () -> Unit,
     onOpenDiagnostics: () -> Unit,
+    onOpenModels: () -> Unit,
     onNewChat: () -> Unit,
     onUpdateTitle: (String) -> Unit
 ) {
@@ -1095,86 +1117,177 @@ private fun TopBar(
     val titleState = useEditState<String> {
         onUpdateTitle(it)
     }
+    var showOverflow by remember { mutableStateOf(false) }
 
-    val oledDark = LocalDarkMode.current
-    TopAppBar(
-        modifier = Modifier.then(
-            if (oledDark) Modifier.drawBehind {
-                drawRect(color = OledTokens.Outline, size = Size(size.width, 1.dp.toPx()))
-            } else Modifier
-        ),
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = if (oledDark) OledTokens.Surface.copy(alpha = 0.9f) else Color.Transparent
-        ),
-        navigationIcon = {
-            if (!bigScreen) {
-                IconButton(
-                    onClick = {
-                        scope.launch { drawerState.open() }
-                    }
-                ) {
-                    Icon(HugeIcons.Menu03, "Messages")
-                }
-            }
-        },
-        title = {
-            val editTitleWarning = stringResource(R.string.chat_page_edit_title_warning)
-            Surface(
-                onClick = {
-                    if (conversation.messageNodes.isNotEmpty()) {
-                        titleState.open(conversation.title)
-                    } else {
-                        toaster.show(editTitleWarning, type = ToastType.Warning)
-                    }
-                },
-                color = Color.Transparent,
+    val canvasColor = CoreTokens.Canvas
+    val outlineColor = CoreTokens.Outline
+    val pillColor = CoreTokens.Pill
+    val ink = CoreTokens.Ink
+    val muted = CoreTokens.Muted
+    val accent = CoreTokens.Accent
+    val editTitleLabel = stringResource(R.string.chat_page_edit_title)
+    val editTitleWarning = stringResource(R.string.chat_page_edit_title_warning)
+    val barShape = RoundedCornerShape(CoreTokens.PillRadius)
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(horizontal = 10.dp, vertical = 4.dp)
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = 6.dp,
+                    shape = barShape,
+                    ambientColor = CoreTokens.ShadowAmbient,
+                    spotColor = CoreTokens.ShadowSpot,
+                )
+                .border(1.dp, outlineColor, barShape),
+            shape = barShape,
+            color = canvasColor.copy(alpha = 0.78f),
+            contentColor = ink,
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .padding(horizontal = 6.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Column {
-                    val assistant = settings.getCurrentAssistant()
-                    val model = settings.getCurrentChatModel()
-                    val provider = model?.findProvider(providers = settings.providers, checkOverwrite = false)
-                    Text(
-                        text = conversation.title.ifBlank { stringResource(R.string.chat_page_new_chat) },
-                        maxLines = 1,
-                        style = MaterialTheme.typography.bodyMedium,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (model != null && provider != null) {
+                if (!bigScreen) {
+                    IconButton(
+                        onClick = { scope.launch { drawerState.open() } },
+                        modifier = Modifier.size(36.dp),
+                    ) {
+                        Icon(HugeIcons.Menu03, "Messages", modifier = Modifier.size(20.dp), tint = ink)
+                    }
+                }
+
+                CoreMark(diameter = 26.dp)
+
+                Text(
+                    text = "Vexia Core",
+                    color = ink,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                )
+
+                Surface(
+                    onClick = onOpenModels,
+                    shape = RoundedCornerShape(CoreTokens.PillRadius),
+                    color = pillColor,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        val model = settings.getCurrentChatModel()
+                        val provider = model?.findProvider(
+                            providers = settings.providers,
+                            checkOverwrite = false,
+                        )
+                        val modelLabel = when {
+                            model != null && provider != null -> "${model.displayName} • ${provider.name}"
+                            model != null -> model.displayName
+                            else -> "Select model"
+                        }
+                        Box(
+                            modifier = Modifier
+                                .size(5.dp)
+                                .clip(CircleShape)
+                                .background(accent),
+                        )
                         Text(
-                            text = "${assistant.name.ifBlank { stringResource(R.string.assistant_page_default_assistant) }} / ${model.displayName} (${provider.name})",
-                            overflow = TextOverflow.Ellipsis,
+                            text = modelLabel,
+                            color = muted,
+                            fontSize = 10.sp,
                             maxLines = 1,
-                            color = LocalContentColor.current.copy(0.65f),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 8.sp,
-                            )
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Icon(
+                            imageVector = HugeIcons.ArrowDown01,
+                            contentDescription = null,
+                            modifier = Modifier.size(11.dp),
+                            tint = muted,
+                        )
+                    }
+                }
+
+                Box {
+                    IconButton(
+                        onClick = { showOverflow = true },
+                        modifier = Modifier.size(34.dp),
+                    ) {
+                        Icon(
+                            HugeIcons.MoreVertical,
+                            "More options",
+                            modifier = Modifier.size(18.dp),
+                            tint = muted,
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = showOverflow,
+                        onDismissRequest = { showOverflow = false },
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text(editTitleLabel) },
+                            leadingIcon = { Icon(HugeIcons.PencilEdit01, null) },
+                            onClick = {
+                                showOverflow = false
+                                if (conversation.messageNodes.isNotEmpty()) {
+                                    titleState.open(conversation.title)
+                                } else {
+                                    toaster.show(
+                                        editTitleWarning,
+                                        type = ToastType.Warning,
+                                    )
+                                }
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Runtime Diagnostics") },
+                            leadingIcon = { Icon(HugeIcons.Activity01, null) },
+                            onClick = {
+                                showOverflow = false
+                                onOpenDiagnostics()
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(if (previewMode) "Exit Preview" else "Preview Mode") },
+                            leadingIcon = { Icon(HugeIcons.LeftToRightListBullet, null) },
+                            onClick = {
+                                showOverflow = false
+                                onClickMenu()
+                            },
+                        )
+                    }
+                }
+
+                Surface(
+                    onClick = onNewChat,
+                    shape = CircleShape,
+                    color = accent.copy(alpha = 0.14f),
+                    contentColor = accent,
+                ) {
+                    Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+                        Icon(
+                            HugeIcons.MessageAdd01,
+                            "New Chat",
+                            modifier = Modifier.size(18.dp),
                         )
                     }
                 }
             }
-        },
-        actions = {
-            IconButton(onClick = onOpenDiagnostics) {
-                Icon(HugeIcons.Activity01, "Runtime Diagnostics")
-            }
+        }
+    }
 
-            IconButton(
-                onClick = {
-                    onClickMenu()
-                }
-            ) {
-                Icon(if (previewMode) HugeIcons.Cancel01 else HugeIcons.LeftToRightListBullet, "Chat Options")
-            }
-
-            IconButton(
-                onClick = {
-                    onNewChat()
-                }
-            ) {
-                Icon(HugeIcons.MessageAdd01, "New Message")
-            }
-        },
-    )
     titleState.EditStateContent { title, onUpdate ->
         AlertDialog(
             onDismissRequest = {

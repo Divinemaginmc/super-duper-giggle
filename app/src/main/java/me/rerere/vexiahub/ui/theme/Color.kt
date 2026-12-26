@@ -173,33 +173,32 @@ object CustomColors {
     var black = false
 
     val topBarColors: TopAppBarColors
-        @Composable get() {
-            return if (!LocalDarkMode.current) TopAppBarDefaults.topAppBarColors(
-                containerColor = OledTokens.Surface,
-                scrolledContainerColor = OledTokens.SurfaceElevated
-            ) else TopAppBarDefaults.topAppBarColors(
-                containerColor = OledTokens.Surface,
-                scrolledContainerColor = OledTokens.SurfaceElevated,
-                titleContentColor = OledTokens.OnSurface,
-                navigationIconContentColor = OledTokens.OnSurface,
-                actionIconContentColor = OledTokens.OnSurface
-            )
-        }
+        @Composable get() = TopAppBarDefaults.topAppBarColors(
+            containerColor = CoreTokens.Canvas,
+            scrolledContainerColor = CoreTokens.Canvas,
+            titleContentColor = CoreTokens.Ink,
+            navigationIconContentColor = CoreTokens.Ink,
+            actionIconContentColor = CoreTokens.Ink,
+        )
 
     val cardColors: CardColors
         @Composable get() = CardDefaults.cardColors(
-            containerColor = if (LocalDarkMode.current) OledTokens.SurfaceElevated else colorScheme.surfaceContainer
+            containerColor = CoreTokens.Card,
+            contentColor = CoreTokens.Ink,
         )
 
     val cardColorsOnSurfaceContainer: CardColors
         @Composable get() = CardDefaults.cardColors(
-            containerColor = if (LocalDarkMode.current) OledTokens.SurfacePill else colorScheme.surfaceBright
+            containerColor = CoreTokens.Pill,
+            contentColor = CoreTokens.Ink,
         )
 
     val listItemColors: ListItemColors
         @Composable get() = ListItemDefaults.colors(
-            containerColor = if (LocalDarkMode.current) OledTokens.SurfaceElevated else colorScheme.surfaceBright,
-            headlineColor = if (LocalDarkMode.current) OledTokens.OnSurface else colorScheme.onSurface,
-            supportingColor = if (LocalDarkMode.current) OledTokens.OnSurfaceMuted else colorScheme.onSurfaceVariant,
+            containerColor = CoreTokens.Card,
+            headlineColor = CoreTokens.Ink,
+            supportingColor = CoreTokens.Muted,
+            trailingIconColor = CoreTokens.Muted,
+            leadingIconColor = CoreTokens.Ink,
         )
 }

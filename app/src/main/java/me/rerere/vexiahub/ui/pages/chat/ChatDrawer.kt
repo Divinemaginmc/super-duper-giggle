@@ -2,6 +2,8 @@ package me.rerere.vexiahub.ui.pages.chat
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,10 +14,14 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -43,6 +49,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
@@ -62,6 +71,8 @@ import me.rerere.hugeicons.stroke.Settings03
 import me.rerere.hugeicons.stroke.Sparkles
 import me.rerere.hugeicons.stroke.TransactionHistory
 import me.rerere.vexiahub.R
+import me.rerere.vexiahub.ui.theme.CoreMark
+import me.rerere.vexiahub.ui.theme.CoreTokens
 import me.rerere.vexiahub.Screen
 import me.rerere.vexiahub.data.datastore.Settings
 import me.rerere.vexiahub.data.model.Assistant
@@ -144,11 +155,13 @@ fun ChatDrawerContent(
     var showMenuPopup by remember { mutableStateOf(false) }
 
     ModalDrawerSheet(
-        modifier = Modifier.width(300.dp)
+        modifier = Modifier.width(300.dp),
+        drawerContainerColor = CoreTokens.Canvas,
+        drawerContentColor = CoreTokens.Ink,
     ) {
         Column(
-            modifier = Modifier.padding(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(CoreTokens.GutterMd),
+            verticalArrangement = Arrangement.spacedBy(CoreTokens.GutterMd),
         ) {
             if (settings.displaySetting.showUpdates && !isPlayStore) {
                 UpdateCard(vm)
@@ -159,13 +172,31 @@ fun ChatDrawerContent(
                 onClick = { navController.navigate(Screen.Backup) },
             )
 
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
+            ) {
+                CoreMark(diameter = 28.dp)
+                Text(
+                    text = "Vexia Core",
+                    color = CoreTokens.Ink,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.01).em,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+
             // 用户头像和昵称自定义区域
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterMd),
             ) {
                 UIAvatar(
                     name = settings.displaySetting.userNickname.ifBlank { stringResource(R.string.user_default_name) },
@@ -179,7 +210,7 @@ fun ChatDrawerContent(
                             )
                         )
                     },
-                    modifier = Modifier.size(50.dp),
+                    modifier = Modifier.size(36.dp),
                 )
 
                 Column(
@@ -211,9 +242,15 @@ fun ChatDrawerContent(
                         )
                     }
                     Greeting(
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelSmall.copy(color = CoreTokens.Muted),
                     )
                 }
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(CoreTokens.Success, CircleShape),
+                )
             }
 
             DrawerActions(navController = navController)
@@ -300,7 +337,7 @@ fun ChatDrawerContent(
                         )
                     },
                     label = {
-                        Text(stringResource(R.string.assistant_page_title))
+                        Text(stringResource(R.string.assistant_page_title), fontSize = 9.sp, color = CoreTokens.Muted, maxLines = 1)
                     },
                     onClick = {
                         navController.navigate(Screen.Assistant)
@@ -313,7 +350,7 @@ fun ChatDrawerContent(
                             Icon(HugeIcons.Sparkles, "Menu")
                         },
                         label = {
-                            Text(stringResource(R.string.menu))
+                            Text(stringResource(R.string.menu), fontSize = 9.sp, color = CoreTokens.Muted, maxLines = 1)
                         },
                         onClick = {
                             showMenuPopup = true
@@ -347,7 +384,7 @@ fun ChatDrawerContent(
                         Icon(HugeIcons.InLove, stringResource(R.string.favorite_page_title))
                     },
                     label = {
-                        Text(stringResource(R.string.favorite_page_title))
+                        Text(stringResource(R.string.favorite_page_title), fontSize = 9.sp, color = CoreTokens.Muted, maxLines = 1)
                     },
                     onClick = {
                         navController.navigate(Screen.Favorite)
@@ -359,7 +396,7 @@ fun ChatDrawerContent(
                         Icon(HugeIcons.ChartColumn, stringResource(R.string.chat_drawer_statistics))
                     },
                     label = {
-                        Text(stringResource(R.string.chat_drawer_statistics))
+                        Text(stringResource(R.string.chat_drawer_statistics), fontSize = 9.sp, color = CoreTokens.Muted, maxLines = 1)
                     },
                     onClick = {
                         navController.navigate(Screen.Stats)
@@ -372,7 +409,7 @@ fun ChatDrawerContent(
                     icon = {
                         Icon(HugeIcons.Settings03, null)
                     },
-                    label = { Text(stringResource(R.string.settings)) },
+                    label = { Text(stringResource(R.string.settings), fontSize = 9.sp, color = CoreTokens.Muted, maxLines = 1) },
                     onClick = {
                         navController.navigate(Screen.Setting)
                     },
@@ -469,63 +506,62 @@ fun ChatDrawerContent(
 
 @Composable
 private fun DrawerActions(navController: Navigator) {
-    Column {
-        // 搜索入口
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
+    ) {
         Surface(
             onClick = { navController.navigate(Screen.MessageSearch) },
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp),
-            shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                .weight(1f)
+                .shadow(
+                    elevation = 8.dp,
+                    shape = RoundedCornerShape(CoreTokens.PillRadius),
+                    ambientColor = CoreTokens.ShadowAmbient,
+                    spotColor = CoreTokens.ShadowSpot,
+                ),
+            shape = RoundedCornerShape(CoreTokens.PillRadius),
+            color = CoreTokens.Elevated,
+            contentColor = CoreTokens.Ink,
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 10.dp),
+                    .padding(horizontal = CoreTokens.GutterMd, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(CoreTokens.GutterSm),
             ) {
                 Icon(
                     imageVector = HugeIcons.Search01,
                     contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(16.dp),
+                    tint = CoreTokens.Muted,
                 )
                 Text(
                     text = stringResource(R.string.chat_page_search_chats),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 13.sp,
+                    color = CoreTokens.Muted,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
 
-        // 历史记录入口
         Surface(
             onClick = { navController.navigate(Screen.History) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp),
-            shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            shape = CircleShape,
+            color = CoreTokens.Elevated,
+            contentColor = CoreTokens.Muted,
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            Box(
+                modifier = Modifier.size(38.dp),
+                contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = HugeIcons.TransactionHistory,
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.chat_page_history),
                     modifier = Modifier.size(18.dp),
-                    tint = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = stringResource(R.string.chat_page_history),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
                 )
             }
         }
@@ -539,25 +575,25 @@ private fun DrawerAction(
     label: @Composable () -> Unit,
     onClick: () -> Unit,
 ) {
-    Surface(
-        onClick = onClick,
-        modifier = modifier,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        shape = CircleShape,
-        contentColor = MaterialTheme.colorScheme.onSurface,
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp, horizontal = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Tooltip(
-            tooltip = {
-                label()
-            }
+        Box(
+            modifier = Modifier
+                .size(30.dp)
+                .clip(CircleShape)
+                .background(Color.Transparent, CircleShape),
+            contentAlignment = Alignment.Center,
         ) {
-            Box(
-                modifier = Modifier
-                    .padding(10.dp)
-                    .size(20.dp),
-            ) {
-                icon()
-            }
+            icon()
+        }
+        Box(contentAlignment = Alignment.Center) {
+            label()
         }
     }
 }
@@ -571,13 +607,8 @@ private fun AssistantItem(
     Surface(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = if (isCurrentAssistant) {
-            MaterialTheme.colorScheme.surfaceVariant
-        } else {
-            MaterialTheme.colorScheme.surface
-        },
-        tonalElevation = if (isCurrentAssistant) 2.dp else 0.dp
+        shape = RoundedCornerShape(CoreTokens.CardRadius),
+        color = if (isCurrentAssistant) CoreTokens.Pill else CoreTokens.Card
     ) {
         Row(
             modifier = Modifier

@@ -1,10 +1,7 @@
 package me.rerere.vexiahub.ui.components.ui
 
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -24,7 +21,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,8 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEachIndexed
 import me.rerere.vexiahub.ui.theme.CustomColors
-import me.rerere.vexiahub.ui.theme.LocalDarkMode
-import me.rerere.vexiahub.ui.theme.OledTokens
+import me.rerere.vexiahub.ui.theme.CoreTokens
 
 private val CardGroupCorner = 12.dp
 private val CardGroupItemSpacing = 1.dp
@@ -104,17 +99,8 @@ private fun CardGroupListItem(
     val isFirst = index == 0
     val isLast = index == count - 1
 
-    val interactionSource = remember { MutableInteractionSource() }
-    val isPressed by interactionSource.collectIsPressedAsState()
-
-    val topCorner by animateDpAsState(
-        targetValue = if (isPressed || count == 1 || isFirst) CardGroupCorner else CardGroupInnerCorner,
-        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-    )
-    val bottomCorner by animateDpAsState(
-        targetValue = if (isPressed || count == 1 || isLast) CardGroupCorner else CardGroupInnerCorner,
-        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-    )
+    val topCorner = if (count == 1 || isFirst) CardGroupCorner else CardGroupInnerCorner
+    val bottomCorner = if (count == 1 || isLast) CardGroupCorner else CardGroupInnerCorner
 
     ListItem(
         headlineContent = item.headlineContent,
@@ -131,7 +117,7 @@ private fun CardGroupListItem(
             .then(
                 if (item.onClick != null) {
                     Modifier.clickable(
-                        interactionSource = interactionSource,
+                        interactionSource = null,
                         indication = LocalIndication.current,
                         onClick = item.onClick,
                     )
@@ -163,9 +149,8 @@ fun CardGroup(
 
     Column(modifier = modifier) {
         if (title != null) {
-            val labelColor = if (LocalDarkMode.current) OledTokens.OnSurfaceMuted else MaterialTheme.colorScheme.primary
-            CompositionLocalProvider(LocalContentColor provides labelColor) {
-                ProvideTextStyle(MaterialTheme.typography.labelMedium) {
+            CompositionLocalProvider(LocalContentColor provides CoreTokens.Muted) {
+                ProvideTextStyle(MaterialTheme.typography.labelMedium.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)) {
                     Box(modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 8.dp)) {
                         title()
                     }
@@ -206,15 +191,15 @@ private fun CardGroupPreview() {
                 title = { Text("About") },
             ) {
                 item(
-                    headlineContent = { Text("第一项") },
+                    headlineContent = { Text("First item") },
                 )
                 item(
-                    headlineContent = { Text("第二项") },
-                    supportingContent = { Text("支持文本") },
+                    headlineContent = { Text("Second item") },
+                    supportingContent = { Text("Supporting text") },
                 )
                 item(
                     onClick = {},
-                    headlineContent = { Text("第三项") },
+                    headlineContent = { Text("Third item") },
                     trailingContent = { Text("→") },
                 )
             }

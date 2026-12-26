@@ -19,26 +19,26 @@ data class UiSafetyDecision(
  */
 object SensitiveUiPolicy {
     private val passwordTerms = listOf(
-        "password", "passcode", "screen lock", "unlock code", "密码", "口令", "锁屏密码",
+        "password", "passcode", "screen lock", "unlock code", "\u5bc6\u7801", "\u53e3\u4ee4", "\u9501\u5c4f\u5bc6\u7801",
     )
     private val biometricTerms = listOf(
-        "biometric", "fingerprint", "face recognition", "face unlock", "生物识别", "指纹", "人脸识别",
+        "biometric", "fingerprint", "face recognition", "face unlock", "\u751f\u7269\u8bc6\u522b", "\u6307\u7eb9", "\u4eba\u8138\u8bc6\u522b",
     )
     private val paymentTerms = listOf(
         "payment", "pay now", "bank", "transfer", "remit",
-        "付款", "支付", "银行", "转账", "汇款",
+        "\u4ed8\u6b3e", "\u652f\u4ed8", "\u94f6\u884c", "\u8f6c\u8d26", "\u6c47\u6b3e",
     )
     private val destructiveTerms = listOf(
         "factory reset", "erase all data", "reset phone", "remove device admin",
-        "deactivate device administrator", "remove device owner", "恢复出厂", "清除所有数据",
-        "删除设备管理员", "停用设备管理", "移除设备所有者",
+        "deactivate device administrator", "remove device owner", "\u6062\u590d\u51fa\u5382", "\u6e05\u9664\u6240\u6709\u6570\u636e",
+        "\u5220\u9664\u8bbe\u5907\u7ba1\u7406\u5458", "\u505c\u7528\u8bbe\u5907\u7ba1\u7406", "\u79fb\u9664\u8bbe\u5907\u6240\u6709\u8005",
     )
     private val otpTerms = listOf(
-        "verification code", "one-time code", "one time code", "otp", "验证码", "校验码", "动态码",
+        "verification code", "one-time code", "one time code", "otp", "\u9a8c\u8bc1\u7801", "\u6821\u9a8c\u7801", "\u52a8\u6001\u7801",
     )
     private val confirmationTerms = listOf(
         "confirm", "submit", "continue", "verify", "pay", "transfer",
-        "确认", "提交", "继续", "验证", "支付", "转账",
+        "\u786e\u8ba4", "\u63d0\u4ea4", "\u7ee7\u7eed", "\u9a8c\u8bc1", "\u652f\u4ed8", "\u8f6c\u8d26",
     )
 
     fun check(

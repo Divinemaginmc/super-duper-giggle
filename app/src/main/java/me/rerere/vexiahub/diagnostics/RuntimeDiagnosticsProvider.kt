@@ -322,16 +322,16 @@ class RuntimeDiagnosticsProvider(
                 privileged = false,
                 autoApprove = false,
                 unrestricted = false,
-                detail = "未选择会话。请从聊天页打开诊断以检查该会话的真实权限。",
+                detail = "No conversation selected. Open diagnostics from the chat page to inspect this conversation's actual permissions.",
             )
         }
         val id = runCatching { Uuid.parse(conversationId) }.getOrNull()
-            ?: return RuntimePrivilegeDiagnostic.invalid("会话标识无效。")
+            ?: return RuntimePrivilegeDiagnostic.invalid("Invalid conversation ID.")
         val conversation = conversationRepository.getConversationById(id)
-            ?: return RuntimePrivilegeDiagnostic.invalid("会话不存在。")
+            ?: return RuntimePrivilegeDiagnostic.invalid("Conversation not found.")
         val assistant = settingsStore.settingsFlow.value.assistants
             .firstOrNull { it.id == conversation.assistantId }
-            ?: return RuntimePrivilegeDiagnostic.invalid("会话所属助手不存在。")
+            ?: return RuntimePrivilegeDiagnostic.invalid("The assistant for this conversation does not exist.")
         val resolved = DefaultPrivilegedSessionResolver.resolve(
             assistant = assistant,
             conversation = conversation,
@@ -343,9 +343,9 @@ class RuntimeDiagnosticsProvider(
             autoApprove = resolved.autoApproveTools,
             unrestricted = resolved.unrestrictedOverride,
             detail = if (resolved.isPrivileged) {
-                "${resolved.identityName}；来源 LocalChat；仅此会话获得扩展工具面。"
+                "${resolved.identityName}; source LocalChat; only this session receives the extended tool surface."
             } else {
-                "当前会话不是该助手指定的特权会话。"
+                "This conversation is not the privileged session designated for this assistant."
             },
         )
     }
@@ -429,75 +429,75 @@ internal fun buildRuntimeDiagnosticsSnapshot(
         items = listOf(
             RuntimeDiagnosticItem(
                 id = "privileged_session",
-                title = "特权会话",
+                title = "Privileged session",
                 status = privilegeStatus,
                 detail = state.privilege.detail,
             ),
             RuntimeDiagnosticItem(
                 id = "approval_policy",
-                title = "本轮审批与 unrestricted",
+                title = "This round's approval and unrestricted",
                 status = privilegeStatus,
-                detail = "自动审批=${state.privilege.autoApprove}；effectiveUnrestricted=${state.privilege.unrestricted}",
+                detail = "Auto-approve=${state.privilege.autoApprove}; effectiveUnrestricted=${state.privilege.unrestricted}",
             ),
             RuntimeDiagnosticItem(
                 id = "shizuku_bridge",
                 title = "Shizuku / Sui Bridge",
                 status = bridgeStatus,
-                detail = "权限=${state.bridgePermissionGranted}；活动命令=${state.activeBridgeCommands}",
+                detail = "Permission=${state.bridgePermissionGranted}; active commands=${state.activeBridgeCommands}",
                 fix = RuntimeDiagnosticFix.SHIZUKU_APP,
             ),
             RuntimeDiagnosticItem(
                 id = "user_service",
                 title = "UserService v2",
                 status = bridgeStatus,
-                detail = if (state.bridgeUserServiceConnected) "已连接" else "可用时按需连接；当前未绑定",
+                detail = if (state.bridgeUserServiceConnected) "Connected" else "Connect on demand when available; currently unbound",
                 fix = RuntimeDiagnosticFix.SHIZUKU_APP,
             ),
             RuntimeDiagnosticItem(
                 id = "shell_privilege",
-                title = "Shell / Root 权限级别",
+                title = "Shell / Root privilege level",
                 status = bridgeStatus,
-                detail = "当前级别=${state.bridgePrivilege}",
+                detail = "Current level=${state.bridgePrivilege}",
             ),
             RuntimeDiagnosticItem(
                 id = "workspace_processes",
-                title = "Workspace 长期进程",
+                title = "Workspace long-running processes",
                 status = workspaceStatus,
-                detail = "运行=${state.workspaceActiveCount}；恢复中=${state.workspaceRecoveringCount}；期望运行=${state.workspaceDesiredRunningCount}",
+                detail = "Running=${state.workspaceActiveCount}; recovering=${state.workspaceRecoveringCount}; desired running=${state.workspaceDesiredRunningCount}",
             ),
             RuntimeDiagnosticItem(
                 id = "workspace_wake_lock",
-                title = "Workspace 保持唤醒",
+                title = "Workspace keep-awake",
                 status = if (state.workspaceKeepAwakeCount > 0 && !state.workspaceWakeLockHeld) {
                     RuntimeDiagnosticStatus.SERVICE_OFFLINE
                 } else {
                     RuntimeDiagnosticStatus.READY
                 },
-                detail = "keepAwake 进程=${state.workspaceKeepAwakeCount}；实际 WakeLock=${state.workspaceWakeLockHeld}",
+                detail = "keepAwake processes=${state.workspaceKeepAwakeCount}; actual WakeLock=${state.workspaceWakeLockHeld}",
             ),
             RuntimeDiagnosticItem(
                 id = "accessibility",
-                title = "无障碍服务",
+                title = "Accessibility service",
                 status = enabledServiceDiagnosticStatus(state.accessibilityEnabled, state.accessibilityRunning),
-                detail = "系统已授权=${state.accessibilityEnabled}；服务已连接=${state.accessibilityRunning}",
+                detail = "System authorized=${state.accessibilityEnabled}; service connected=${state.accessibilityRunning}",
                 fix = RuntimeDiagnosticFix.ACCESSIBILITY_SETTINGS,
             ),
             RuntimeDiagnosticItem(
                 id = "notification_listener",
-                title = "通知监听服务",
+                title = "Notification listener service",
                 status = enabledServiceDiagnosticStatus(
                     state.notificationListenerEnabled,
                     state.notificationListenerRunning,
                 ),
-                detail = "系统已授权=${state.notificationListenerEnabled}；服务已连接=${state.notificationListenerRunning}",
+                detail = "System authorized=${state.notificationListenerEnabled}; service connected=${state.notificationListenerRunning}",
                 fix = RuntimeDiagnosticFix.NOTIFICATION_LISTENER_SETTINGS,
             ),
             RuntimeDiagnosticItem(
                 id = "app_notifications",
-                title = "App 通知权限",
+                title = "App notification permission",
                 status = if (state.appNotificationsEnabled) RuntimeDiagnosticStatus.READY
                     else RuntimeDiagnosticStatus.IMPLEMENTED_BUT_NOT_AUTHORIZED,
-                detail = "通知已允许=${state.appNotificationsEnabled}",
+                detail = "Notifications allowed=${state.appNotificationsEnabled}",
                 fix = RuntimeDiagnosticFix.NOTIFICATION_SETTINGS,
             ),
             RuntimeDiagnosticItem(
@@ -508,7 +508,7 @@ internal fun buildRuntimeDiagnosticsSnapshot(
                     !state.keyboardSelected -> RuntimeDiagnosticStatus.IMPLEMENTED_BUT_NOT_AUTHORIZED
                     else -> RuntimeDiagnosticStatus.READY
                 },
-                detail = "已安装=${state.keyboardInstalled}；当前输入法=${state.keyboardSelected}",
+                detail = "Installed=${state.keyboardInstalled}; current IME=${state.keyboardSelected}",
                 fix = RuntimeDiagnosticFix.INPUT_METHOD_SETTINGS,
             ),
             RuntimeDiagnosticItem(
@@ -519,7 +519,7 @@ internal fun buildRuntimeDiagnosticsSnapshot(
                     RuntimeTermuxState.NOT_AUTHORIZED -> RuntimeDiagnosticStatus.IMPLEMENTED_BUT_NOT_AUTHORIZED
                     RuntimeTermuxState.READY -> RuntimeDiagnosticStatus.READY
                 },
-                detail = "状态=${state.termuxState.name}",
+                detail = "Status=${state.termuxState.name}",
                 fix = RuntimeDiagnosticFix.TERMUX_APP,
             ),
             RuntimeDiagnosticItem(
@@ -530,25 +530,25 @@ internal fun buildRuntimeDiagnosticsSnapshot(
                 } else {
                     RuntimeDiagnosticStatus.READY
                 },
-                detail = if (state.emergencyStopActive) "已开启；新的高权限任务会被拒绝" else "未开启",
+                detail = if (state.emergencyStopActive) "Enabled; new high-privilege tasks will be rejected" else "Off",
             ),
             RuntimeDiagnosticItem(
                 id = "battery_optimization",
-                title = "电池优化",
+                title = "Battery optimization",
                 status = if (state.batteryOptimizationExempt) RuntimeDiagnosticStatus.READY
                     else RuntimeDiagnosticStatus.OEM_RESTRICTED,
-                detail = "已忽略电池优化=${state.batteryOptimizationExempt}",
+                detail = "Battery optimization exempt=${state.batteryOptimizationExempt}",
                 fix = RuntimeDiagnosticFix.BATTERY_OPTIMIZATION_SETTINGS,
             ),
             RuntimeDiagnosticItem(
                 id = "oem_background",
-                title = "荣耀 / 华为后台限制",
+                title = "Honor / Huawei background restrictions",
                 status = if (state.honorOrHuaweiDevice) RuntimeDiagnosticStatus.OEM_RESTRICTED
                     else RuntimeDiagnosticStatus.NOT_SUPPORTED,
                 detail = if (state.honorOrHuaweiDevice) {
-                    "设备厂商=${state.manufacturer}；系统没有公开 API 验证自启动、后台运行和最近任务锁定，请人工确认"
+                    "Manufacturer=${state.manufacturer}; the system exposes no public API to verify auto-start, background execution, or recent-task locking — please confirm manually"
                 } else {
-                    "当前设备不使用荣耀 / 华为专项检查"
+                    "This device does not use the Honor / Huawei specific checks"
                 },
                 fix = RuntimeDiagnosticFix.APPLICATION_DETAILS,
             ),

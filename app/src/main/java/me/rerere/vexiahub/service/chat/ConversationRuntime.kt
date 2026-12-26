@@ -622,7 +622,7 @@ class ConversationRuntime(
             onFailure = { it },
         )
         if (rewriteFailure != null) {
-            val reason = "这条补充暂时没能放到下一条，请稍后在恢复项中确认"
+            val reason = "This follow-up could not be queued; confirm it in recovery later"
             // Preserve the original steer payload for explicit recovery. A failed rewrite
             // must never crash the event loop or be finalized as an unrecoverable FAILED row.
             val terminalResult = durableQueue?.let { queue ->
@@ -1602,7 +1602,7 @@ class ConversationRuntime(
             .joinToString("\n") { it.text }
             .trim()
         if (text.isEmpty()) {
-            return SubmitResult.Rejected("只有附件的消息不能转成引导，请继续排队或选择打断")
+            return SubmitResult.Rejected("Attachment-only messages cannot steer; queue them or interrupt instead")
         }
 
         val steerCommand = SteerCommand(

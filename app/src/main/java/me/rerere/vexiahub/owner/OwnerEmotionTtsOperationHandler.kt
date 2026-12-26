@@ -195,7 +195,7 @@ class OwnerEmotionTtsOperationHandler(
         ?.filter { it.isNotBlank() }
         ?.take(3)
         ?.takeIf { it.size == 3 }
-        ?: listOf("开心地说：服务测试成功。", "平静地说：语音连接正常。", "难过地说：情绪参数测试完成。")
+        ?: listOf("Says cheerfully: service test succeeded.", "Says calmly: voice connection is normal.", "Says sadly: emotion parameter test complete.")
     private fun JsonObject.boolean(key: String) = this[key]?.jsonPrimitive?.contentOrNull?.toBooleanStrictOrNull()
     private fun failure(index: Int, type: String, code: String, message: String) =
         OwnerAppliedAction(OwnerActionResult(index, type, false, code, message.take(500)))

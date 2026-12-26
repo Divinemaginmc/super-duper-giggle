@@ -1,6 +1,5 @@
 package me.rerere.vexiahub.ui.theme
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,6 +30,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -46,19 +47,19 @@ import androidx.compose.ui.unit.sp
  * and three dynamic ambient lighting accents.
  */
 object OledTokens {
-    val Primary = Color(0xFFFFFFFF)
-    val OnPrimary = Color(0xFF000000)
-    val Surface = Color(0xFF000000)
-    val OnSurface = Color(0xFFF4F4F5)
-    val SurfaceElevated = Color(0xFF0D0D0F)
-    val OnSurfaceElevated = Color(0xFFF4F4F5)
-    val SurfacePill = Color(0xFF18181B)
-    val OnSurfacePill = Color(0xFFFAFAFA)
-    val SurfaceHover = Color(0xFF27272A)
-    val OnSurfaceMuted = Color(0xFFA1A1AA)
-    val OnSurfaceSubtle = Color(0xFF8E9192)
-    val Outline = Color(0xFF1F1F23)
-    val OutlineStrong = Color(0xFF2E2E34)
+    val Primary = Color(0xFFF4F6FA)
+    val OnPrimary = Color(0xFF090A0F)
+    val Surface = Color(0xFF090A0F)
+    val OnSurface = Color(0xFFF4F6FA)
+    val SurfaceElevated = Color(0xFF12141D)
+    val OnSurfaceElevated = Color(0xFFF4F6FA)
+    val SurfacePill = Color(0xFF1A1D29)
+    val OnSurfacePill = Color(0xFFF4F6FA)
+    val SurfaceHover = Color(0xFF232735)
+    val OnSurfaceMuted = Color(0xFF8B93A7)
+    val OnSurfaceSubtle = Color(0xFF6B7387)
+    val Outline = Color(0x14FFFFFF)       // rgba(255,255,255,0.08)
+    val OutlineStrong = Color(0x24FFFFFF) // rgba(255,255,255,0.14)
     val Success = Color(0xFF34D399)
     val OnSuccess = Color(0xFF000000)
     val Error = Color(0xFFFF897D)
@@ -68,16 +69,16 @@ object OledTokens {
     val SyntaxString = Color(0xFF34D399)
     val SyntaxNumber = Color(0xFFFBBF24)
     val SyntaxComment = Color(0xFF8E9192)
-    val ElectricCyan = Color(0xFF00F0FF)
-    val NeonViolet = Color(0xFF8A2BE2)
+    val ElectricCyan = Color(0xFF00E5FF)
+    val NeonViolet = Color(0xFF8B5CF6)
     val CoralGold = Color(0xFFFF6B4A)
 
-    val CardRadius = 12.dp
+    val CardRadius = 16.dp
     val PillRadius = 999.dp
     val GutterXs = 4.dp
     val GutterSm = 8.dp
-    val GutterMd = 12.dp
-    val GutterLg = 16.dp
+    val GutterMd = 14.dp
+    val GutterLg = 18.dp
     val GutterXl = 24.dp
 }
 
@@ -95,33 +96,35 @@ fun OledAmbientGlow(
     accent: OledAmbientAccent,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier = modifier.fillMaxSize()) {
-        val w = size.width
-        val h = size.height
-        if (w <= 0f || h <= 0f) return@Canvas
-        val cyan = if (accent == OledAmbientAccent.VIOLET) OledTokens.NeonViolet else OledTokens.ElectricCyan
-        drawRect(
-            brush = Brush.radialGradient(
-                colors = listOf(cyan.copy(alpha = 0.11f), Color.Transparent),
-                center = Offset(w * 0.12f, -h * 0.04f),
-                radius = maxOf(w, h) * 0.65f,
-            ),
-        )
-        drawRect(
-            brush = Brush.radialGradient(
-                colors = listOf(OledTokens.NeonViolet.copy(alpha = 0.10f), Color.Transparent),
-                center = Offset(w * 0.92f, h * 0.03f),
-                radius = maxOf(w, h) * 0.6f,
-            ),
-        )
-        drawRect(
-            brush = Brush.radialGradient(
-                colors = listOf(OledTokens.CoralGold.copy(alpha = 0.06f), Color.Transparent),
-                center = Offset(w * 0.5f, h * 1.04f),
-                radius = maxOf(w, h) * 0.55f,
-            ),
-        )
-    }
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .drawWithCache {
+                val w = size.width
+                val h = size.height
+                val primary = if (accent == OledAmbientAccent.VIOLET) {
+                    OledTokens.NeonViolet
+                } else {
+                    OledTokens.ElectricCyan
+                }
+                val topLeft = Brush.radialGradient(
+                    colors = listOf(primary.copy(alpha = 0.10f), Color.Transparent),
+                    center = Offset(w * 0.12f, -h * 0.04f),
+                    radius = maxOf(w, h) * 0.55f,
+                )
+                val topRight = Brush.radialGradient(
+                    colors = listOf(OledTokens.NeonViolet.copy(alpha = 0.09f), Color.Transparent),
+                    center = Offset(w * 0.92f, h * 0.03f),
+                    radius = maxOf(w, h) * 0.5f,
+                )
+                onDrawBehind {
+                    if (w > 0f && h > 0f) {
+                        drawRect(topLeft)
+                        drawRect(topRight)
+                    }
+                }
+            }
+    )
 }
 
 /** Stitch section label: compact, medium weight, muted. */
@@ -133,11 +136,11 @@ fun OledSectionLabel(
     Text(
         text = text,
         modifier = modifier.padding(horizontal = OledTokens.GutterXs),
-        color = OledTokens.OnSurfaceMuted,
+        color = CoreTokens.Muted,
         fontSize = 12.sp,
-        lineHeight = 14.sp,
-        fontWeight = FontWeight.Medium,
-        letterSpacing = 0.01.em,
+        lineHeight = 16.sp,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = 0.02.em,
     )
 }
 
@@ -150,14 +153,17 @@ fun OledCard(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .border(1.dp, OledTokens.Outline, RoundedCornerShape(OledTokens.CardRadius))
-            .clip(RoundedCornerShape(OledTokens.CardRadius)),
-        color = OledTokens.SurfaceElevated,
-        contentColor = OledTokens.OnSurfaceElevated,
+            .shadow(14.dp, RoundedCornerShape(CoreTokens.CardRadius), ambientColor = CoreTokens.ShadowAmbient, spotColor = CoreTokens.ShadowSpot)
+            .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
+            .clip(RoundedCornerShape(CoreTokens.CardRadius)),
+        color = CoreTokens.Card,
+        contentColor = CoreTokens.Ink,
         shadowElevation = 0.dp,
         tonalElevation = 0.dp,
     ) {
-        content()
+        Column(modifier = Modifier.fillMaxWidth()) {
+            content()
+        }
     }
 }
 
@@ -182,21 +188,21 @@ fun OledIdentityBlock(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(OledTokens.SurfacePill)
-                    .border(1.dp, OledTokens.Outline, CircleShape),
+                    .background(CoreTokens.Pill)
+                    .border(1.dp, CoreTokens.Outline, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = initials,
-                    color = OledTokens.OnSurface,
+                    color = CoreTokens.Ink,
                     fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
+                    fontWeight = FontWeight.SemiBold,
                 )
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    color = OledTokens.OnSurface,
+                    color = CoreTokens.Ink,
                     fontSize = 15.sp,
                     lineHeight = 20.sp,
                     fontWeight = FontWeight.Medium,
@@ -205,7 +211,7 @@ fun OledIdentityBlock(
                 )
                 Text(
                     text = subtitle,
-                    color = OledTokens.OnSurfaceMuted,
+                    color = CoreTokens.Muted,
                     fontSize = 13.sp,
                     lineHeight = 19.sp,
                     maxLines = 1,
@@ -214,13 +220,13 @@ fun OledIdentityBlock(
             }
             Text(
                 text = badge,
-                color = OledTokens.OnSurfacePill,
+                color = CoreTokens.Ink,
                 fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(OledTokens.PillRadius))
-                    .background(OledTokens.SurfacePill)
-                    .border(1.dp, OledTokens.Outline, RoundedCornerShape(OledTokens.PillRadius))
+                    .clip(RoundedCornerShape(CoreTokens.PillRadius))
+                    .background(CoreTokens.Pill)
+                    .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.PillRadius))
                     .padding(horizontal = OledTokens.GutterSm, vertical = OledTokens.GutterXs),
             )
         }
@@ -240,7 +246,7 @@ fun OledRadioRow(
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .background(if (selected) OledTokens.SurfacePill else Color.Transparent)
+            .background(if (selected) CoreTokens.Pill else Color.Transparent)
             .padding(OledTokens.GutterLg),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(OledTokens.GutterMd),
@@ -248,7 +254,7 @@ fun OledRadioRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = OledTokens.OnSurface,
+                color = CoreTokens.Ink,
                 fontSize = 15.sp,
                 lineHeight = 20.sp,
                 fontWeight = FontWeight.Medium,
@@ -257,7 +263,7 @@ fun OledRadioRow(
             )
             Text(
                 text = description,
-                color = OledTokens.OnSurfaceMuted,
+                color = CoreTokens.Muted,
                 fontSize = 13.sp,
                 lineHeight = 19.sp,
                 maxLines = 2,
@@ -282,8 +288,8 @@ fun OledPillSelector(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(OledTokens.PillRadius))
-            .background(OledTokens.SurfacePill)
-            .border(1.dp, OledTokens.Outline, RoundedCornerShape(OledTokens.PillRadius))
+            .background(CoreTokens.Pill)
+            .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.PillRadius))
             .padding(OledTokens.GutterXs),
         horizontalArrangement = Arrangement.spacedBy(OledTokens.GutterXs),
         verticalAlignment = Alignment.CenterVertically,
@@ -293,13 +299,13 @@ fun OledPillSelector(
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(OledTokens.PillRadius))
-                    .background(if (active) OledTokens.Primary else Color.Transparent)
+                    .background(if (active) CoreTokens.Primary else Color.Transparent)
                     .clickable { onSelected(index) }
                     .padding(horizontal = OledTokens.GutterMd, vertical = OledTokens.GutterXs),
             ) {
                 Text(
                     text = label,
-                    color = if (active) OledTokens.OnPrimary else OledTokens.OnSurfaceMuted,
+                    color = if (active) CoreTokens.OnPrimary else CoreTokens.Muted,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                 )
@@ -328,7 +334,7 @@ fun OledSwitchRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
-                color = OledTokens.OnSurface,
+                color = CoreTokens.Ink,
                 fontSize = 15.sp,
                 lineHeight = 23.sp,
                 maxLines = 1,
@@ -337,7 +343,7 @@ fun OledSwitchRow(
             if (description != null) {
                 Text(
                     text = description,
-                    color = OledTokens.OnSurfaceMuted,
+                    color = CoreTokens.Muted,
                     fontSize = 13.sp,
                     lineHeight = 19.sp,
                     maxLines = 1,
@@ -374,10 +380,10 @@ fun OledSliderRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(text = label, color = OledTokens.OnSurface, fontSize = 15.sp)
+            Text(text = label, color = CoreTokens.Ink, fontSize = 15.sp)
             Text(
                 text = formatValue(current),
-                color = OledTokens.OnSurface,
+                color = CoreTokens.Ink,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
             )
@@ -402,15 +408,15 @@ fun OledDestructiveButton(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(OledTokens.CardRadius))
-            .background(OledTokens.SurfaceElevated)
-            .border(1.dp, OledTokens.Outline, RoundedCornerShape(OledTokens.CardRadius))
+            .background(CoreTokens.Card)
+            .border(1.dp, CoreTokens.Outline, RoundedCornerShape(CoreTokens.CardRadius))
             .clickable(onClick = onClick)
             .padding(horizontal = OledTokens.GutterLg, vertical = OledTokens.GutterMd),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = text,
-            color = OledTokens.Error,
+            color = CoreTokens.Error,
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
         )

@@ -35,7 +35,7 @@ private const val VERIFICATION_CODE_CONTEXT_DISTANCE = 80
 
 private val verificationCodePattern = Regex("(?<!\\d)\\d{4,8}(?!\\d)")
 private val verificationContextPattern = Regex(
-    pattern = """验证码|校验码|动态码|一次性密码|短信码|安全码|(?i:verification\s*code|security\s*code|auth(?:entication)?\s*code|one[-\s]*time\s*(?:password|code)|passcode|\botp\b)""",
+    pattern = "\u9a8c\u8bc1\u7801|\u6821\u9a8c\u7801|\u52a8\u6001\u7801|\u4e00\u6b21\u6027\u5bc6\u7801|\u77ed\u4fe1\u7801|\u5b89\u5168\u7801|(?i:verification\\s*code|security\\s*code|auth(?:entication)?\\s*code|one[-\\s]*time\\s*(?:password|code)|passcode|\\botp\\b)",
 )
 
 /**
@@ -75,17 +75,17 @@ private fun rangeDistance(first: IntRange, second: IntRange): Int = when {
 }
 
 private val sensitiveNotificationTerms = listOf(
-    "支付", "付款", "转账", "汇款", "收款", "扣款", "银行", "交易",
+    "\u652f\u4ed8", "\u4ed8\u6b3e", "\u8f6c\u8d26", "\u6c47\u6b3e", "\u6536\u6b3e", "\u6263\u6b3e", "\u94f6\u884c", "\u4ea4\u6613",
     "payment", "bank", "transfer", "transaction", "purchase",
 )
 private val confirmationActionPattern = Regex(
-    pattern = """确认|确定|同意|允许|继续|支付|付款|转账|汇款|购买|授权|""" +
+    pattern = "\u786e\u8ba4|\u786e\u5b9a|\u540c\u610f|\u5141\u8bb8|\u7ee7\u7eed|\u652f\u4ed8|\u4ed8\u6b3e|\u8f6c\u8d26|\u6c47\u6b3e|\u8d2d\u4e70|\u6388\u6743|" +
         """\bconfirm\b|\bapprove\b|\bauthorize\b|\ballow\b|\bcontinue\b|""" +
         """\bpay\b|\btransfer\b|\bpurchase\b|\bbuy\b|\bsubmit\b|\byes\b""",
     option = RegexOption.IGNORE_CASE,
 )
 private val passiveActionPattern = Regex(
-    pattern = """取消|拒绝|关闭|稍后|查看|详情|打开|""" +
+    pattern = "\u53d6\u6d88|\u62d2\u7edd|\u5173\u95ed|\u7a0d\u540e|\u67e5\u770b|\u8be6\u60c5|\u6253\u5f00|" +
         """\bcancel\b|\bdeny\b|\bdecline\b|\bclose\b|\blater\b|""" +
         """\bview\b|\bdetails\b|\bopen\b""",
     option = RegexOption.IGNORE_CASE,

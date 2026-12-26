@@ -6,6 +6,13 @@ import me.rerere.hugeicons.stroke.Clipboard
 import me.rerere.hugeicons.stroke.LanguageCircle
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,6 +64,10 @@ import me.rerere.ai.provider.ModelType
 import me.rerere.vexiahub.R
 import me.rerere.vexiahub.ui.components.ai.ModelSelector
 import me.rerere.vexiahub.ui.components.nav.BackButton
+import me.rerere.vexiahub.ui.theme.CoreCard
+import me.rerere.vexiahub.ui.theme.CoreSectionLabel
+import me.rerere.vexiahub.ui.theme.CoreTokens
+import me.rerere.vexiahub.ui.theme.CustomColors
 import me.rerere.vexiahub.ui.context.LocalToaster
 import me.rerere.vexiahub.utils.getText
 import org.koin.androidx.compose.koinViewModel
@@ -84,11 +95,20 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
         }
     }
 
+    val outlineColor = CoreTokens.Outline
     Scaffold(
+        containerColor = CoreTokens.Canvas,
         topBar = {
             TopAppBar(
+                colors = CustomColors.topBarColors,
+                modifier = Modifier.drawBehind {
+                    drawRect(color = outlineColor, size = Size(size.width, 1.dp.toPx()))
+                },
                 title = {
-                    Text(stringResource(R.string.translator_page_title))
+                    Text(
+                        stringResource(R.string.translator_page_title),
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 20.sp),
+                    )
                 },
                 navigationIcon = {
                     BackButton()
@@ -131,11 +151,13 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // 输入区域
-            Column {
-                OutlinedTextField(
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                CoreSectionLabel("SOURCE")
+                CoreCard {
+                    OutlinedTextField(
                     value = inputText,
                     onValueChange = { vm.updateInputText(it) },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().padding(CoreTokens.GutterMd),
                     placeholder = { Text(stringResource(R.string.translator_page_input_placeholder)) },
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Color.Transparent,
@@ -143,10 +165,15 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
                         disabledBorderColor = Color.Transparent
                     ),
                     maxLines = 10,
-                    textStyle = MaterialTheme.typography.headlineSmall,
+                    textStyle = MaterialTheme.typography.titleMedium,
                 )
-
+                }
                 FilledTonalButton(
+                    colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(
+                        containerColor = CoreTokens.Pill,
+                        contentColor = CoreTokens.Ink,
+                    ),
+                    shape = RoundedCornerShape(999.dp),
                     onClick = {
                         scope.launch {
                             clipboard.getClipEntry()?.clipData?.getText()?.let {
@@ -169,25 +196,34 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
                             .fillMaxWidth()
                     )
                 } else {
-                    HorizontalDivider()
+                    HorizontalDivider(color = CoreTokens.Outline)
                 }
             }
 
             // 翻译结果
-            SelectionContainer {
-                Text(
-                    text = translatedText.ifEmpty {
-                        stringResource(R.string.translator_page_result_placeholder)
-                    },
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(8.dp)
-                )
+            CoreSectionLabel("TRANSLATION")
+            CoreCard {
+                SelectionContainer {
+                    Text(
+                        text = translatedText.ifEmpty {
+                            stringResource(R.string.translator_page_result_placeholder)
+                        },
+                        style = MaterialTheme.typography.titleMedium,
+                        color = if (translatedText.isEmpty()) CoreTokens.Muted else CoreTokens.Ink,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(CoreTokens.GutterLg)
+                    )
+                }
             }
 
             AnimatedVisibility(translatedText.isNotBlank()) {
                 FilledTonalButton(
+                    colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(
+                        containerColor = CoreTokens.Pill,
+                        contentColor = CoreTokens.Ink,
+                    ),
+                    shape = RoundedCornerShape(999.dp),
                     onClick = {
                         scope.launch {
                             clipboard.setClipEntry(
@@ -299,7 +335,13 @@ private fun BottomBar(
     onTranslate: () -> Unit,
     onCancelTranslation: () -> Unit
 ) {
+    val outlineColor = CoreTokens.Outline
     BottomAppBar(
+        containerColor = CoreTokens.Card,
+        contentColor = CoreTokens.Ink,
+        modifier = Modifier.drawBehind {
+            drawLine(outlineColor, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx())
+        },
         actions = {
             // 目标语言选择
             LanguageSelector(
@@ -316,8 +358,10 @@ private fun BottomBar(
                         onTranslate()
                     }
                 },
-                containerColor = BottomAppBarDefaults.bottomAppBarFabColor,
-                elevation = FloatingActionButtonDefaults.bottomAppBarFabElevation()
+                shape = RoundedCornerShape(12.dp),
+                containerColor = CoreTokens.Primary,
+                contentColor = CoreTokens.OnPrimary,
+                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp)
             ) {
                 if (!translating) {
                     Row(

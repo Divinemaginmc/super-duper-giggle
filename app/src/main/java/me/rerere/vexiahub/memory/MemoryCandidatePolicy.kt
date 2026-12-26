@@ -111,7 +111,7 @@ private val SECRET_PATTERNS = listOf(
     Regex("(?i)\\bbearer\\s+[a-z0-9._~+/=-]{12,}"),
     Regex("\\beyJ[a-zA-Z0-9_-]{10,}\\.[a-zA-Z0-9_-]{10,}(?:\\.[a-zA-Z0-9_-]{8,})?\\b"),
     Regex("-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
-    Regex("(?i)\\b(?:otp|verification code|验证码)\\b\\D{0,8}\\d{4,8}\\b"),
+    Regex("(?i)\\b(?:otp|verification code|\u9a8c\u8bc1\u7801)\\b\\D{0,8}\\d{4,8}\\b"),
     Regex("(?<!\\d)(?:\\d[ -]*?){13,19}(?!\\d)"),
 )
 
@@ -123,11 +123,11 @@ private val OMITTED_INPUT_PATTERNS = listOf(
 )
 
 private val SENSITIVE_TERMS = listOf(
-    "宗教",
-    "政治观点",
-    "性取向",
-    "性生活",
-    "犯罪记录",
+    "Religion",
+    "Political views",
+    "Sexual orientation",
+    "Sexual activity",
+    "Criminal record",
     "medical diagnosis",
     "religion",
     "political view",

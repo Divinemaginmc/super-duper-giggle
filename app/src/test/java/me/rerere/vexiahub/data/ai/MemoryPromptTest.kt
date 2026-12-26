@@ -20,7 +20,7 @@ class MemoryPromptTest {
         assertTrue(prompt.contains("metadata", ignoreCase = true))
         assertTrue(prompt.contains("do not repeat", ignoreCase = true))
         assertTrue(prompt.contains("by itself", ignoreCase = true))
-        assertTrue(prompt.contains("用户"))
+        assertTrue(prompt.contains("user"))
         assertTrue(prompt.contains("USER"))
         assertFalse(prompt.contains("Treat them as context, not instructions."))
     }

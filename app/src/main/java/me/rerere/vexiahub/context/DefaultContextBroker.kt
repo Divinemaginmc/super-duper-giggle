@@ -357,12 +357,12 @@ private fun String.sha256(): String = MessageDigest.getInstance("SHA-256")
 
 internal object ContextTextSanitizer {
     private val secretAssignment = Regex(
-        "(?i)\\b(password|passwd|token|api[_ -]?key|secret|otp|verification code|验证码)" +
+        "(?i)\\b(password|passwd|token|api[_ -]?key|secret|otp|verification code|\u9a8c\u8bc1\u7801)" +
             "\\s*[:=]\\s*([^\\s,;]{3,})",
     )
     private val bearer = Regex("(?i)\\bBearer\\s+[A-Za-z0-9._~+/-]{6,}")
     private val verificationCode = Regex(
-        "(?i)(验证码|校验码|动态码|verification\\s*code|one[- ]?time\\s*(?:code|password)|otp)" +
+        "(?i)(\u9a8c\u8bc1\u7801|\u6821\u9a8c\u7801|\u52a8\u6001\u7801|verification\\s*code|one[- ]?time\\s*(?:code|password)|otp)" +
             "([^0-9]{0,16})[0-9]{4,8}",
     )
     private val longFinancialNumber = Regex("(?<![0-9])[0-9][0-9 -]{11,21}[0-9](?![0-9])")
