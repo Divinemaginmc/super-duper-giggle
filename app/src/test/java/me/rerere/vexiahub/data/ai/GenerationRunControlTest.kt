@@ -115,9 +115,9 @@ class GenerationRunControlTest {
         val prepared = prepareSecondUserProviderMessages(listOf(secondUser, ordinary))
         val prefix = prepared.first().parts.first() as UIMessagePart.Text
 
-        assertTrue(prefix.text.contains("[第二用户消息]"))
-        assertTrue(prefix.text.contains("发送者身份：七姐 第二用户"))
-        assertTrue(prefix.text.contains("不是当前会话操作者"))
+        assertTrue(prefix.text.contains("[Second User message]"))
+        assertTrue(prefix.text.contains("Sender: Qi Jie Second User"))
+        assertTrue(prefix.text.contains("not the current operator"))
         assertEquals("请继续整理这个项目", prepared.first().parts.last().let {
             (it as UIMessagePart.Text).text
         })
@@ -239,7 +239,7 @@ class GenerationRunControlTest {
         assertEquals(MessageRole.USER, message?.role)
         val text = message?.parts?.single() as UIMessagePart.Text
         assertTrue(text.text.contains(note.text))
-        assertTrue(text.text.contains("停止尚未开始的旧计划步骤"))
+        assertTrue(text.text.contains("stop any old-plan steps that have not started yet"))
         assertEquals(null, buildSteeringUserGuidanceMessage(emptyList()))
     }
 

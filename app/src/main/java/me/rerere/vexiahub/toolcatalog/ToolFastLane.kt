@@ -49,11 +49,11 @@ object ToolFastLaneBundles {
         val normalized = userText.lowercase()
         return when {
             normalized.containsAny(
-                "Phone status", "Status summary", "Full status overview", "Device status", "phone status", "device status",
+                "\u624b\u673a\u72b6\u6001", "\u72b6\u6001\u603b\u7ed3", "\u72b6\u6001\u5168\u89c8", "\u8bbe\u5907\u72b6\u6001", "phone status", "device status",
             ) -> PHONE_STATUS_FULL
 
             normalized.containsAny(
-                "voice-clone", "voice clone", "Voice cloning", "Clone voice", "Emotional TTS", "emotiontts",
+                "voice-clone", "voice clone", "\u97f3\u8272\u514b\u9686", "\u514b\u9686\u58f0\u97f3", "\u60c5\u611ftts", "emotiontts",
             ) -> VOICE_CLONE
 
             else -> null
@@ -99,29 +99,29 @@ object ToolShortcutRelevance {
         val exact = terms.count { term -> searchable.contains(term) }
         val categoryBoost = when {
             shortcut.categoryPath.contains("Command line", ignoreCase = true) &&
-                terms.any { it in setOf("shell", "Terminal", "Command", "linux", "termux", "ssh") } -> 6
+                terms.any { it in setOf("shell", "\u7ec8\u7aef", "\u547d\u4ee4", "linux", "termux", "ssh") } -> 6
             shortcut.categoryPath.contains("Files", ignoreCase = true) &&
-                terms.any { it in setOf("file", "File", "Write", "Delete", "Save") } -> 6
+                terms.any { it in setOf("file", "\u6587\u4ef6", "\u5199\u5165", "\u5220\u9664", "\u4fdd\u5b58") } -> 6
             shortcut.categoryPath.contains("Media", ignoreCase = true) &&
-                terms.any { it in setOf("tts", "Voice", "Audio", "Read aloud", "Play") } -> 6
+                terms.any { it in setOf("tts", "\u8bed\u97f3", "\u97f3\u9891", "\u6717\u8bfb", "\u64ad\u653e") } -> 6
             else -> 0
         }
         return exact * 10 + categoryBoost + shortcut.useCount.coerceAtMost(5).toInt()
     }
 
     private fun expandedTerms(query: String): Set<String> = buildSet {
-        if (query.contains("write") || query.contains("Save") || query.contains("Edit")) {
+        if (query.contains("\u5199") || query.contains("\u4fdd\u5b58") || query.contains("\u7f16\u8f91")) {
             addAll(listOf("write", "edit", "copy", "file"))
         }
-        if (query.contains("delete") || query.contains("Clean up")) {
+        if (query.contains("\u5220") || query.contains("\u6e05\u7406")) {
             addAll(listOf("delete", "remove", "file"))
         }
-        if (query.contains("Terminal") || query.contains("Command") || query.contains("shell")) {
+        if (query.contains("\u7ec8\u7aef") || query.contains("\u547d\u4ee4") || query.contains("shell")) {
             addAll(listOf("shell", "workspace", "termux", "linux", "ssh"))
         }
-        if (query.contains("Voice") || query.contains("Read aloud") || query.contains("Play")) {
+        if (query.contains("\u8bed\u97f3") || query.contains("\u6717\u8bfb") || query.contains("\u64ad\u653e")) {
             addAll(listOf("tts", "audio", "media", "speech"))
         }
-        if (query.contains("File")) add("file")
+        if (query.contains("\u6587\u4ef6")) add("file")
     }
 }

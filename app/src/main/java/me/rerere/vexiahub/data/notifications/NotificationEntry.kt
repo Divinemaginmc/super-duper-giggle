@@ -75,17 +75,17 @@ private fun rangeDistance(first: IntRange, second: IntRange): Int = when {
 }
 
 private val sensitiveNotificationTerms = listOf(
-    "payment", "payment", "Transfer", "remittance", "receiving payment", "debit", "Bank", "Transaction",
+    "\u652f\u4ed8", "\u4ed8\u6b3e", "\u8f6c\u8d26", "\u6c47\u6b3e", "\u6536\u6b3e", "\u6263\u6b3e", "\u94f6\u884c", "\u4ea4\u6613",
     "payment", "bank", "transfer", "transaction", "purchase",
 )
 private val confirmationActionPattern = Regex(
-    pattern = """confirm|OK|agree|allow|continue|payment|pay|transfer|remit|purchase|authorize|""" +
+    pattern = """\u786e\u8ba4|\u786e\u5b9a|\u540c\u610f|\u5141\u8bb8|\u7ee7\u7eed|\u652f\u4ed8|\u4ed8\u6b3e|\u8f6c\u8d26|\u6c47\u6b3e|\u8d2d\u4e70|\u6388\u6743|""" +
         """\bconfirm\b|\bapprove\b|\bauthorize\b|\ballow\b|\bcontinue\b|""" +
         """\bpay\b|\btransfer\b|\bpurchase\b|\bbuy\b|\bsubmit\b|\byes\b""",
     option = RegexOption.IGNORE_CASE,
 )
 private val passiveActionPattern = Regex(
-    pattern = """cancel|decline|close|later|view|details|open|""" +
+    pattern = """\u53d6\u6d88|\u62d2\u7edd|\u5173\u95ed|\u7a0d\u540e|\u67e5\u770b|\u8be6\u60c5|\u6253\u5f00|""" +
         """\bcancel\b|\bdeny\b|\bdecline\b|\bclose\b|\blater\b|""" +
         """\bview\b|\bdetails\b|\bopen\b""",
     option = RegexOption.IGNORE_CASE,

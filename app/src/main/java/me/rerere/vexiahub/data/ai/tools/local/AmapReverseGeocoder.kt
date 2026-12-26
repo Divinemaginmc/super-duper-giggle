@@ -162,7 +162,7 @@ internal object AmapResponseParser {
             isExact = false,
             coordinateDisclosure = CoordinateDisclosure.CONFIGURED_EXTERNAL,
             explicitExternalProvider = true,
-            attribution = "Amap",
+            attribution = "\u9ad8\u5fb7\u5730\u56fe",
             requestedLanguage = request.languageTag,
         ).normalized()
         return if (address.hasUsableAddressField()) {

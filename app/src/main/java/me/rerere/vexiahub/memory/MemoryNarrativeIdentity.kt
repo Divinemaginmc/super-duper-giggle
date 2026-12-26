@@ -54,6 +54,6 @@ fun resolveMemoryNarrativeIdentity(
 private fun String.normalizedNarrativeName(): String =
     trim().filterNot(Char::isISOControl).take(MAX_MEMORY_NARRATIVE_NAME_CHARS)
 
-const val DEFAULT_MEMORY_NARRATIVE_SELF_NAME = "you"
-const val DEFAULT_MEMORY_NARRATIVE_COMPANION_NAME = "Conversation partner"
+const val DEFAULT_MEMORY_NARRATIVE_SELF_NAME = "\u4f60"
+const val DEFAULT_MEMORY_NARRATIVE_COMPANION_NAME = "\u5bf9\u8bdd\u5bf9\u8c61"
 const val MAX_MEMORY_NARRATIVE_NAME_CHARS = 80

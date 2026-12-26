@@ -17,32 +17,32 @@ object DeterministicTemporalParser {
     private val isoDateTimePrefix = Regex("^\\d{4}-\\d{2}-\\d{2}T.+$")
     private val isoLookingPrefix = Regex("^\\d{4}-.*$")
     private val relativeExpressions = setOf(
-        "today",
-        "this morning",
-        "tonight",
-        "tomorrow",
-        "tomorrow morning",
-        "tomorrow evening",
-        "the day after tomorrow",
-        "this week",
-        "next week",
-        "this month",
-        "next month",
-        "next month",
-        "this Monday",
-        "this Tuesday",
-        "this Wednesday",
-        "this Thursday",
-        "this Friday",
-        "this Saturday",
-        "this Sunday",
-        "next Monday",
-        "next Tuesday",
-        "next Wednesday",
-        "next Thursday",
-        "next Friday",
-        "next Saturday",
-        "next Sunday",
+        "\u4eca\u5929",
+        "\u4eca\u65e9",
+        "\u4eca\u665a",
+        "\u660e\u5929",
+        "\u660e\u65e9",
+        "\u660e\u665a",
+        "\u540e\u5929",
+        "\u672c\u5468",
+        "\u4e0b\u5468",
+        "\u672c\u6708",
+        "\u4e0b\u6708",
+        "\u4e0b\u4e2a\u6708",
+        "\u672c\u5468\u4e00",
+        "\u672c\u5468\u4e8c",
+        "\u672c\u5468\u4e09",
+        "\u672c\u5468\u56db",
+        "\u672c\u5468\u4e94",
+        "\u672c\u5468\u516d",
+        "\u672c\u5468\u65e5",
+        "\u4e0b\u5468\u4e00",
+        "\u4e0b\u5468\u4e8c",
+        "\u4e0b\u5468\u4e09",
+        "\u4e0b\u5468\u56db",
+        "\u4e0b\u5468\u4e94",
+        "\u4e0b\u5468\u516d",
+        "\u4e0b\u5468\u65e5",
     )
 
     fun parse(request: TemporalParseRequest): TemporalParseResult {
@@ -86,39 +86,39 @@ object DeterministicTemporalParser {
     ): TemporalParseResult {
         val sourceDate = Instant.ofEpochMilli(sourceTimestampEpochMs).atZone(zone).toLocalDate()
         val resolved = when (expression) {
-            "today" -> dateWindow(sourceDate, zone) to TemporalPrecision.DATE
-            "tomorrow" -> dateWindow(sourceDate.plusDays(1), zone) to TemporalPrecision.DATE
-            "the day after tomorrow" -> dateWindow(sourceDate.plusDays(2), zone) to TemporalPrecision.DATE
-            "this morning" -> partOfDayWindow(sourceDate, LocalTime.of(6, 0), LocalTime.NOON, zone) to
+            "\u4eca\u5929" -> dateWindow(sourceDate, zone) to TemporalPrecision.DATE
+            "\u660e\u5929" -> dateWindow(sourceDate.plusDays(1), zone) to TemporalPrecision.DATE
+            "\u540e\u5929" -> dateWindow(sourceDate.plusDays(2), zone) to TemporalPrecision.DATE
+            "\u4eca\u65e9" -> partOfDayWindow(sourceDate, LocalTime.of(6, 0), LocalTime.NOON, zone) to
                 TemporalPrecision.PART_OF_DAY
-            "tonight" -> partOfDayWindow(
+            "\u4eca\u665a" -> partOfDayWindow(
                 sourceDate,
                 LocalTime.of(18, 0),
                 LocalTime.MIDNIGHT,
                 zone,
                 endOnNextDay = true,
             ) to TemporalPrecision.PART_OF_DAY
-            "tomorrow morning" -> partOfDayWindow(
+            "\u660e\u65e9" -> partOfDayWindow(
                 sourceDate.plusDays(1),
                 LocalTime.of(6, 0),
                 LocalTime.NOON,
                 zone,
             ) to TemporalPrecision.PART_OF_DAY
-            "tomorrow evening" -> partOfDayWindow(
+            "\u660e\u665a" -> partOfDayWindow(
                 sourceDate.plusDays(1),
                 LocalTime.of(18, 0),
                 LocalTime.MIDNIGHT,
                 zone,
                 endOnNextDay = true,
             ) to TemporalPrecision.PART_OF_DAY
-            "this week" -> weekWindow(sourceDate, plusWeeks = 0, zone) to TemporalPrecision.WEEK
-            "next week" -> weekWindow(sourceDate, plusWeeks = 1, zone) to TemporalPrecision.WEEK
-            "this month" -> monthWindow(sourceDate, plusMonths = 0, zone) to TemporalPrecision.MONTH
-            "next month", "next month" ->
+            "\u672c\u5468" -> weekWindow(sourceDate, plusWeeks = 0, zone) to TemporalPrecision.WEEK
+            "\u4e0b\u5468" -> weekWindow(sourceDate, plusWeeks = 1, zone) to TemporalPrecision.WEEK
+            "\u672c\u6708" -> monthWindow(sourceDate, plusMonths = 0, zone) to TemporalPrecision.MONTH
+            "\u4e0b\u6708", "\u4e0b\u4e2a\u6708" ->
                 monthWindow(sourceDate, plusMonths = 1, zone) to TemporalPrecision.MONTH
             else -> {
-                val nextWeek = expression.startsWith("next week")
-                val dayText = expression.removePrefix(if (nextWeek) "next week" else "this week")
+                val nextWeek = expression.startsWith("\u4e0b\u5468")
+                val dayText = expression.removePrefix(if (nextWeek) "\u4e0b\u5468" else "\u672c\u5468")
                 val dayOffset = chineseWeekdayOffset(dayText)
                     ?: return request.unknown(TemporalParseReason.UNSUPPORTED_EXPRESSION)
                 val monday = sourceDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
@@ -300,13 +300,13 @@ object DeterministicTemporalParser {
     }
 
     private fun chineseWeekdayOffset(text: String): Int? = when (text) {
-        "one" -> 0
-        "two" -> 1
-        "three" -> 2
-        "four" -> 3
-        "five" -> 4
-        "six" -> 5
-        "day" -> 6
+        "\u4e00" -> 0
+        "\u4e8c" -> 1
+        "\u4e09" -> 2
+        "\u56db" -> 3
+        "\u4e94" -> 4
+        "\u516d" -> 5
+        "\u65e5" -> 6
         else -> null
     }
 }
