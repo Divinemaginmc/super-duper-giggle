@@ -437,7 +437,7 @@ fun ChatInput(
                             exit = fadeOut(),
                         ) {
                             IconButton(
-                                onClick = toggleAsr,
+                                onClick = { toggleAsr() },
                                 modifier = Modifier.size(40.dp),
                             ) {
                                 Icon(
@@ -470,7 +470,7 @@ fun ChatInput(
                             CompositionLocalProvider(LocalContentColor provides CoreTokens.OnPrimary) {
                                 AsrButton(
                                     state = asrState,
-                                    onClick = toggleAsr,
+                                    onClick = { toggleAsr() },
                                 )
                             }
                         }

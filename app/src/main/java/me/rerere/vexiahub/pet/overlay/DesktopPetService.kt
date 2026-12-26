@@ -820,7 +820,7 @@ class DesktopPetService : Service() {
         val conversationId = assistant.privilegedConversationId ?: return
         if (!sidecarAllowed) {
             dialogueOverlay?.restoreInput(text)
-            dialogueOverlay?.setStatus("Second User is working on a task; you can use "Hand off to Second User" to queue it instead.", error = true)
+            dialogueOverlay?.setStatus("Second User is working on a task; you can use \"Hand off to Second User\" to queue it instead.", error = true)
             return
         }
         if (interactionJob?.isActive == true) {
@@ -880,7 +880,7 @@ class DesktopPetService : Service() {
                             if (mode == PetHandoffMode.AUTO) {
                                 autoHandoffId = updated.turns.lastOrNull()?.handoffRequestId
                             } else if (generated.handoff != null) {
-                                dialogueOverlay?.setStatus("Handoff draft prepared; tap "Hand off to Second User" when ready.")
+                                dialogueOverlay?.setStatus("Handoff draft prepared; tap \"Hand off to Second User\" when ready.")
                             } else {
                                 dialogueOverlay?.setStatus("Pet replied")
                             }
